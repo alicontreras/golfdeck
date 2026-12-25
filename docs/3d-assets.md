@@ -57,7 +57,7 @@ Fonts were obtained from the Fontsource npm packages (`@fontsource-variable/*`, 
 
 ## Logo files (original, outlined SVG)
 
-Each pilot ships its own logo family, generated as outlined SVG paths (no font dependency at render time) and iterating the two main letters G and D:
+The existing deck monogram (`docs/reference/golfdeck-logo.png`: compact rounded-square GD split by a narrow gap) is the conceptual reference, not a shape to trace. Each pilot ships its own logo family, generated as outlined SVG paths (no font dependency at render time) and iterating the two main letters G and D as a paired monogram:
 
 - `pilots/01-despliegue/`: GD monogram in Big Shoulders with an orange awning flap and deck line.
 - `pilots/02-hora-dorada/`: GD monogram built from a sunset arc (G) and a butter sun bowl (D) on a horizon.

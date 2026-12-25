@@ -18,6 +18,7 @@ Read this file first. Stop at the end of phase 1 and each phase 2 round. Spanish
 - Reference renders copied from the pitch material to `docs/reference/`: `trailer-open-front.png`, `trailer-evening.png`, `food-truck.png`. Reference only, never published.
 - Reviewer sent extra physical references mid-phase (real mobile units: branded box trailers with fold-out side panels and steps). Used as physical-form reference only; not added to the repo, not published.
 - Reviewer clarified the logo must iterate the two main letters **G** and **D**; the pitch-deck "GD" monogram is not reused or traced. Each pilot has an original outlined GD logo family (lockup, symbol, wordmark, light/dark, favicon).
+- `docs/reference/golfdeck-logo.png` (existing deck monogram: a compact rounded-square GD split by a narrow gap, monoline) was added to the worktree's references as the conceptual starting point. None of the four logos copies its shapes; each reinterprets a paired, shared-silhouette GD: framed condensed GD + awning (01), geometric sun G + D sharing one horizon (02), expanded GD inside a rounded riso tile (03), didone italic GD with an exit dot (04). If the reviewer wants a closer geometric homage to the rounded-square split, it can be applied to the chosen direction in Phase 2.
 - Reviewer added a zero-AI-slop rule set mid-phase. All four pilots were reworked against it (see "Rework after zero-AI-slop review").
 
 ## Phase 1 direction lines
