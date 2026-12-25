@@ -28,6 +28,9 @@ The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js ge
 | `festoon_lights` | Code-built catenary strings with instanced bulbs and glow sprites | idem |
 | `ball` | Code-built sphere with flight path | idem |
 | Environment | Low-poly trees, hills, ground disc, sun glow sprites, dust points, per-pilot CSS sky | Dusk sky/HDR environment, soft shadows, bloom |
+| `course_vegetation` (04, `fx.course`) | Instanced pines, cypresses and broadleaf trees (trunk, cone and icosahedron instances), back tree line low on the left and taller on the right, flank and feature trees, bushes, fescue tufts | Custom tree models or billboard-scanned vegetation |
+| `course_features` (04, `fx.course`) | Translucent fairway ribbon, four putting greens with fringe, hole, rim, pole and fluttering red flag, seven sand bunkers with lip, pond with warm canvas reflection and stones, rolling mounds and far hills | Baked course heightmap and texture |
+| `course_props` (04, `fx.course`) | Parked cream and dark-green golf cart (roof, posts, seats, wheels, hubs) and yardage sign "HOYO 7 · PAR 4 · 184 m" (canvas texture, forest board, gold border) | Realistic props from CC0 models |
 
 No model files were downloaded, so no third-party 3D asset licence applies at this stage. If Phase 3 adds any CC0 model, its source URL, author and licence will be recorded here before use.
 

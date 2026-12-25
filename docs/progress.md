@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 4 complete, committed locally. Still waiting for the reviewer's typography choice (casting now has 11 candidates) and for "guía aprobada".** Phase 3 must not start until then.
+Phase 2 — refine the chosen direction. **Round 5 complete, committed locally. Still waiting for the reviewer's typography choice (casting now has 11 candidates) and for "guía aprobada".** Phase 3 must not start until then.
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25 (round 4)
+2026-12-25 (round 5)
 
 ## Working rules (short)
 
@@ -134,6 +134,26 @@ Reviewer feedback: "de tipografía ponme más ejemplos del estilo de la B." B is
 - `verify.mjs`: 11 pages × 4 widths: 0 problems; fallbacks and scroll forward/back still pass.
 - Visual review at 1440 of the round-3 header, all five new casting cards, recommendation block; live previews checked for Source Serif 4 and Literata on the dark stage caption.
 
+## Phase 2, round 5 — real golf-course setting and mobile opening parity
+
+Reviewer feedback: "ahora me gusta mucho mas el inicio, buena idea. Pero el fondo curratelo un poco y hazlo mas como si fuese un campo de golf, mete mas elementos tipicos de un campo de golf pero no quites todos los arboles para que no luzca vacio. Y para movil quiero que se vea también el mismo inicio". Only the 3D background of pilot 04 and the mobile opening layout were touched; copy, typography casting and sections remain as in round 4.
+
+- **Golf-course dressing** (`pilots/shared/scene.js`, new `FX.course` mode, enabled only for pilot 04 in `main.js` and keeping the old generic trees for other pilots):
+  - Instanced tree system (one draw call per family): pines, cypresses and broadleaf trees built from trunk, cone and icosahedron instances. Back tree line kept low and far on the left so the hero title still sits on clean sky, taller on the right; flank trees on both sides; five feature trees near the lawn. Bushes and fescue tufts in the rough.
+  - Fairway ribbon (lighter translucent green shape over the mowing stripes), four putting greens with fringe, hole, rim, pole and red flags that flutter in `update()`, and seven sand bunkers with a warm lip.
+  - Pond in the right-centre of the course with a canvas warm-sky reflection, plants bank and three stones; rolling mounds and distant hills behind the tree line.
+  - Yardage sign near the left flank ("HOYO 7 · PAR 4 · 184 m", canvas texture on a forest-green board with gold border) and a parked cream and dark-green golf cart beside the left green.
+  - New palette tokens for the course: `flag`, `sand`, `waterTop`, `waterBottom`, `fairwayLight`, `greenLight`, `greenFringe`, `hillMid`.
+- **Truck arrival start:** travel offset reduced from 9.5 to 8.0 so the truck is already partly visible in the opening frame on mobile too.
+- **Mobile opening matches desktop:** the ≤1020 px hero rules no longer pin the title to the bottom or add the cream gradient veil. The title block sits top-left on the golden sky over the course, as on desktop, with portrait camera keys retuned (`fitP: 9.8`, `aimP: 1.9` for stage 1) so the truck and course sit below the text. The opening brand reveal plays unchanged on mobile and now reveals the same scene.
+
+### Verification (round 5)
+
+- `verify.mjs`: 11 pages × 320/390/768/1440: **0 problems** (overflow, links, images, console errors, failed requests); fallbacks and forward/back scroll still pass.
+- Spot-check of live font previews (`fraunces`, `newsreader`, `literata`, `caslon` × 320/390/1440): no overflow, no console errors, `data-tipo` applied, `intro=0` skipped.
+- Visual review at 1440×900: opening frame (t = 0.005, truck partly in frame), stage 1 (0.118), stage 2 (0.30), finale (0.865, 0.975); intro frames at 1.2 s, 1.7 s and 2.9 s.
+- Visual review at 390×844: opening frame, stage 1, stage 2, intro frames (1.2 s and 3.0 s) and a timed check of the intro state on mobile (lockup centred → flies to header → state cleared by ~1.7 s, no console errors).
+
 ## Next action
 
-Wait for the reviewer to pick a display typeface from the eleven candidates in `docs/brand/tipografias.html` (or ask for more). Then apply the chosen face: regenerate GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.
+Wait for the reviewer to pick a display typeface from the eleven candidates in `docs/brand/tipografias.html` (or ask for more), and for any further feedback on the golf-course setting and mobile opening. When a face is chosen: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again. Phase 3 only starts after the reviewer writes "guía aprobada".

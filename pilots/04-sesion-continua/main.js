@@ -148,7 +148,7 @@ initTrailer({
   root: document.querySelector("[data-trailer]"),
   sceneConfig: {
     intro: "truck",
-    fx: { turf: true, sun: false, dust: true, trees: true },
+    fx: { turf: true, sun: false, dust: true, trees: true, course: true },
     palette: {
       glass: "#4a6472",
       shell: "#12211b",
@@ -208,6 +208,14 @@ initTrailer({
       golferCap: "#f2ead8",
       club: "#c8ccd6",
       ball: "#fff8ea",
+      flag: "#c8503c",
+      sand: "#efd6a4",
+      waterTop: "#ffe9c2",
+      waterBottom: "#dfa771",
+      fairwayLight: "#6aa061",
+      greenLight: "#7bb06a",
+      greenFringe: "#3f7448",
+      hillMid: "#4f7450",
     },
     light: {
       exposure: 1.12,
@@ -235,8 +243,8 @@ initTrailer({
     },
     camera: {
       keys: [
-        { t: 0.0, look: [-2.9, 1.95, 0.25], lookP: [-2.6, 1.95, 0.25], az: 17, el: 5.5, fit: 15.6, fitP: 7.4, aim: 1.35, aimP: 1.15 },
-        { t: 0.11, look: [-2.9, 1.95, 0.25], lookP: [-2.6, 1.95, 0.25], az: 17, el: 5.5, fit: 15.6, fitP: 7.4, aim: 1.35, aimP: 1.15 },
+        { t: 0.0, look: [-2.9, 1.95, 0.25], lookP: [-2.95, 1.95, 0.25], az: 17, el: 5.5, fit: 15.6, fitP: 9.8, aim: 1.35, aimP: 1.9 },
+        { t: 0.11, look: [-2.9, 1.95, 0.25], lookP: [-2.95, 1.95, 0.25], az: 17, el: 5.5, fit: 15.6, fitP: 9.8, aim: 1.35, aimP: 1.9 },
         { t: 0.30, look: [-2.2, 1.85, 1.2], lookP: [-2.2, 1.85, 1.2], az: 10, el: 8.5, fit: 15.2, fitP: 9.4, aim: 0.8, aimP: -0.3 },
         { t: 0.38, look: [-2.48, 2.15, 0.35], lookP: [-2.48, 2.15, 0.35], az: 3, el: 3.5, fit: 9.2, fitP: 5.9, aim: 0.2, aimP: -0.3 },
         { t: 0.46, look: [-2.5, 2.25, 0.15], lookP: [-2.5, 2.25, 0.15], az: -2, el: 1.8, fit: 6.9, fitP: 4.0, aim: 0.25, aimP: -0.35 },

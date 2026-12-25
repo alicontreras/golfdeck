@@ -45,7 +45,7 @@ initTrailer({
   root: document.querySelector("[data-trailer]"),
   sceneConfig: {
     intro: "truck",                 // optional: truck drives in, then cab/wheels/axles vanish
-    fx: { turf: true, sun: false }, // optional generated mowed-lawn texture; disable 3D sun if CSS draws it
+    fx: { turf: true, sun: false, course: false }, // mowed-lawn texture, 3D sun, golf-course dressing (course: true for pilot 04)
     palette: { shell, accent, led, ground, turfLight, turfDark, plaza: null, ... },
     light: { exposure, keyColor, key, fillColor, rim, ... },
     livery: { lockup: "logo-lockup-dark.svg", symbol: "logo-symbol-dark.svg", ... },
@@ -88,6 +88,10 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 ## Typography casting (Phase 2, round 2)
 
 `pilots/04-sesion-continua/web.html?tipo=<slug>` previews each candidate display face live on the sample page. Slugs: `fraunces` (default), `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`, `literata`, `sourceserif`, `petrona`, `spectral`, `baskervville`. Add `&intro=0` to skip the opening brand reveal. Overrides live in `pilots/04-sesion-continua/font-options.css`; the comparison board is `docs/brand/tipografias.html`. Candidate fonts are in `pilots/shared/fonts/`.
+
+## Golf-course setting (Phase 2, round 5)
+
+`fx.course: true` (pilot 04 only) replaces the generic tree loop with a full golf-course dressing built from instanced meshes in `pilots/shared/scene.js`: pines, cypresses and broadleaf trees (tree line low on the left, taller on the right, flank and feature trees), bushes and fescue tufts, a translucent fairway ribbon, four greens with fluttering red flags, seven sand bunkers, a pond with a warm canvas reflection, mounds and far hills, a yardage sign and a parked golf cart. Course colours come from the palette (`flag`, `sand`, `waterTop`, `waterBottom`, `fairwayLight`, `greenLight`, `greenFringe`, `hillMid`). The truck arrival offset is 8.0 so it is partly in frame at t = 0 on mobile. Portrait camera keys in pilot 04 give mobile the same opening composition as desktop: title top-left on the sky, course and truck below.
 
 ## Opening brand reveal (Phase 2, round 3)
 

@@ -143,7 +143,7 @@ Rules: italic Fraunces is for emphasis inside a title (one phrase, not a whole p
 - **Vertical rhythm:** sections `clamp(60px, 8vw, 116px)` top and bottom; headers to content 28–44 px.
 - **Radii:** buttons and small chips are pills (999 px); cards, tickets and passes 10–14 px; inputs in Phase 3 will use 10 px. Hairlines 1–1.5 px.
 - **Elevation:** no glass, no blurred cards. Depth comes from solid colour blocks (forest on ivory, gold band on ivory, night footer) and soft directional shadows on tickets only.
-- **Composition rules:** the hero title sits in the golden sky top-left; stage captions sit bottom-left over a forest gradient; the closing stage is a solid end-credits card; content alternates ivory → forest green → ivory → gold → night. No two consecutive sections share the same background or grid.
+- **Composition rules:** the hero title sits in the golden sky top-left on desktop and mobile alike; stage captions sit bottom-left over a forest gradient; the closing stage is a solid end-credits card; content alternates ivory → forest green → ivory → gold → night. No two consecutive sections share the same background or grid.
 
 ---
 
@@ -174,7 +174,7 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 
 ## 8. Photography and 3D art direction
 
-**Style.** Golden-hour documentary: warm low sun, long soft shadows, real people enjoying themselves, deep green mown lawn, black trailer as a quiet anchor. Elegant and candid, never stiff, never country-club cliché (no cigars, no tartan, no trophy posing).
+**Style.** Golden-hour documentary: warm low sun, long soft shadows, real people enjoying themselves, deep green mown lawn, black trailer as a quiet anchor. The setting is a golf course, not an empty field: tree lines and cypresses, fairway, greens with red flags, pale bunkers, a pond catching the warm sky, a parked golf cart and a yardage board. Elegant and candid, never stiff, never country-club cliché (no cigars, no tartan, no trophy posing).
 
 **Subjects and light.** Guests between 28 and 60, mixed, dressed for a smart garden party (linen, navy, cream, olive, terracotta); some holding a drink; faces lit by warm sun or screen glow. Trailer interior lit by warm LEDs; screen bright with a green course under a blue sky.
 
@@ -189,7 +189,7 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 4. Social: guests on sofas with lanterns, sun low behind trees.
 5. Portrait: founder Álvaro Pazos González (to be supplied).
 
-3D scene direction: realistic hard-surface trailer and food truck; real-looking stylised people; lawn with mowing stripes; warm sky and sun; bloom on LEDs and screens. The greybox in `pilots/shared/scene.js` is the reference for staging and timing.
+3D scene direction: realistic hard-surface trailer and food truck; real-looking stylised people; mown lawn with mowing stripes dressed as a golf course (instanced pines, cypresses and broadleaf trees, fairway ribbon, four greens with red flags, seven bunkers, pond and stones, distant hills, parked cart and yardage sign); warm sky and sun; bloom on LEDs and screens. Trees are never cleared out entirely: the setting should feel like a members' course at golden hour, with the left sky kept quieter for the title. The greybox in `pilots/shared/scene.js` is the reference for staging and timing.
 
 ---
 
@@ -211,7 +211,7 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 
 **Scroll film (6 beats):**
 
-1. `0.00–0.13` The truck arrives across the lawn and parks.
+1. `0.00–0.13` The truck arrives across the course and parks; behind it, trees, flags, bunkers, pond and the parked cart set the scene.
 2. `0.13–0.34` Cab, wheels, axles and fenders vanish in a warm dissolve; the side panel lifts into an awning, the deck and steps unfold, LEDs warm up.
 3. `0.34–0.54` Impact screen unrolls and powers on, data screens, hitting mat, launch monitor, projector, golf bags.
 4. `0.54–0.72` Golfer walks in, swings; ball flies; flight arc and data draw on the screen.

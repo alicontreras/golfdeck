@@ -1753,28 +1753,18 @@ button {
 }
 
 @media (max-width: 1020px) {
+  /* same opening composition as desktop: brand slogan in the golden sky, course below */
   .p4-hero {
-    top: auto;
-    bottom: clamp(120px, 17vh, 170px);
+    top: clamp(72px, 9.6vh, 96px);
+    bottom: auto;
     left: var(--pad);
     right: var(--pad);
     width: auto;
     transform: translateY(calc((1 - var(--on, 1)) * 20px));
   }
 
-  .stage--hero::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 72%;
-    background: linear-gradient(180deg, rgba(242, 231, 208, 0) 0%, rgba(242, 231, 208, 0.86) 38%, rgba(242, 231, 208, 0.97) 100%);
-    pointer-events: none;
-  }
-
   .p4-title {
-    font-size: clamp(48px, 8.4vw, 78px);
+    font-size: clamp(46px, 7.4vw, 72px);
   }
 }
 
@@ -1878,17 +1868,27 @@ button {
   }
 
   .p4-hero {
-    bottom: 74px;
+    top: 72px;
+    bottom: auto;
   }
 
   .p4-title {
-    font-size: clamp(42px, 12.8vw, 62px);
-    margin-bottom: 10px;
+    font-size: clamp(40px, 11.8vw, 56px);
+    margin-bottom: 8px;
   }
 
   .p4-sub {
-    font-size: 15px;
-    margin-bottom: 16px;
+    font-size: 14.5px;
+    margin-bottom: 14px;
+    max-width: 34ch;
+  }
+
+  .p4-hero .p4-actions {
+    gap: 4px 14px;
+  }
+
+  .p4-hero .p4-ghost {
+    padding: 8px 4px;
   }
 
   .p4-credits-line {

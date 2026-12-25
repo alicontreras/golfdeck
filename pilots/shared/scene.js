@@ -75,6 +75,14 @@ const DEFAULT_PALETTE = {
   glass: "#3d5663",
   turfLight: null,
   turfDark: null,
+  flag: "#c8503c",
+  sand: "#efd6a4",
+  waterTop: "#ffe9c2",
+  waterBottom: "#dfa771",
+  fairwayLight: "#6aa061",
+  greenLight: "#7bb06a",
+  greenFringe: "#3f7448",
+  hillMid: "#4f7450",
 };
 
 const DEFAULT_LIGHT = {
@@ -989,7 +997,7 @@ export async function createScene({ canvas, root, config = {} }) {
     world.add(plaza);
   }
 
-  if (FX.trees) {
+  if (FX.trees && !FX.course) {
     const rng = mulberry32(1234);
     const roundGeo = new THREE.IcosahedronGeometry(1, 1);
     const pineGeo = new THREE.ConeGeometry(1, 2, 7);
@@ -1044,6 +1052,447 @@ export async function createScene({ canvas, root, config = {} }) {
       hill.scale.set(sx, sy, sz);
       hill.position.set(hx, hy, hz);
       world.add(hill);
+    }
+  }
+
+  const flags = [];
+  if (FX.course) {
+    /* ---- golf-course dressing: fairway, greens with flags, bunkers, pond, tree line, cart and sign ---- */
+    const rng = mulberry32(90210);
+    const q = new THREE.Quaternion();
+    const m4 = new THREE.Matrix4();
+    const vp = new THREE.Vector3();
+    const vs = new THREE.Vector3();
+    const eul = new THREE.Euler();
+    const col = (hex) => new THREE.Color(hex);
+    const folBase = col(P.tree);
+    const folA = folBase.clone().lerp(col(P.plant || "#4f7f56"), 0.34);
+    const folB = folBase.clone().lerp(col(P.plant || "#4f7f56"), 0.62);
+    const folC = folBase.clone().lerp(col("#0c1c14"), 0.28);
+    const trunkCol = col("#5c4934");
+    const pineB = [];
+    const blobB = [];
+    const trunkB = [];
+    const bladeB = [];
+
+    const addTrunkT = (x, z, h, r) => trunkB.push({ x, y: h * 0.34, z, sx: r, sy: h * 0.68, sz: r, color: trunkCol });
+    const addPine = (x, z, h, tint = 0) => {
+      addTrunkT(x, z, h, 0.2 + h * 0.022);
+      const tiers = h > 6.4 ? 4 : 3;
+      for (let k = 0; k < tiers; k += 1) {
+        const f = k / (tiers - 1);
+        const tierH = h * (0.44 - f * 0.12);
+        const tierR = h * (0.24 - f * 0.1);
+        pineB.push({
+          x: x + (rng() - 0.5) * 0.05,
+          y: h * (0.45 + f * 0.36),
+          z,
+          sx: tierR,
+          sy: tierH * 0.5,
+          sz: tierR,
+          ry: rng() * 3,
+          color: k % 2 ? (tint ? folB : folA) : tint ? folA : folC,
+        });
+      }
+    };
+    const addCypress = (x, z, h) => {
+      addTrunkT(x, z, h * 0.5, 0.15);
+      pineB.push({ x, y: h * 0.6, z, sx: h * 0.105, sy: h * 0.39, sz: h * 0.105, color: folC });
+      pineB.push({ x, y: h * 0.8, z, sx: h * 0.075, sy: h * 0.24, sz: h * 0.075, color: folA });
+    };
+    const addBroad = (x, z, h) => {
+      addTrunkT(x, z, h * 0.86, 0.2 + h * 0.02);
+      const r = h * 0.3;
+      const offs = [
+        [0, 0.68, 0, 1, 0],
+        [-0.55, 0.6, 0.18, 0.78, 1],
+        [0.56, 0.62, -0.14, 0.76, 0],
+        [0.1, 0.84, 0.1, 0.66, 1],
+        [-0.2, 0.56, -0.42, 0.66, 2],
+      ];
+      for (const [ox, oy, oz, sc, ci] of offs) {
+        blobB.push({
+          x: x + ox * r * 1.3,
+          y: oy * h,
+          z: z + oz * r * 1.3,
+          sx: r * sc * 1.18,
+          sy: r * sc * 0.92,
+          sz: r * sc * 1.06,
+          ry: rng() * 3,
+          color: ci === 1 ? folB : ci === 2 ? folC : folA,
+        });
+      }
+    };
+    const addBush = (x, z, r, ci = 0) => {
+      blobB.push({ x, y: r * 0.62, z, sx: r * 1.45, sy: r * 0.82, sz: r * 1.18, ry: rng() * 3, color: ci ? folB : folA });
+    };
+
+    // back tree line: kept low on the left so the hero title sits on clean sky, taller on the right
+    const backCount = compact ? 20 : 28;
+    for (let i = 0; i < backCount; i += 1) {
+      const x = -27 + (i / (backCount - 1)) * 56 + (rng() - 0.5) * 1.6;
+      const leftZone = x < 0.8;
+      const z = (leftZone ? -17.5 : -15.5) - rng() * 4.5;
+      const r = rng();
+      if (r < 0.5) addPine(x, z, leftZone ? 3.0 + rng() * 1.3 : 4.2 + rng() * 2.4, rng() > 0.5 ? 1 : 0);
+      else if (r < 0.8) addCypress(x, z, leftZone ? 3.2 + rng() * 1.3 : 4.4 + rng() * 2.0);
+      else addBroad(x, z, leftZone ? 2.6 + rng() * 1.0 : 3.6 + rng() * 1.6);
+    }
+    // mid flanks (keep the central fairway open)
+    for (const [x, z, h, t] of [
+      [-13.2, -5.6, 3.8, 1],
+      [-15.8, -7.6, 4.6, 0],
+      [-12.4, -9.2, 3.6, 2],
+      [-17.6, -5.2, 4.4, 2],
+      [-16.4, -10.4, 4.8, 1],
+      [8.2, -6.8, 4.4, 3],
+      [9.4, -7.8, 3.6, 2],
+      [11.4, -5.4, 5.4, 0],
+      [13.0, -8.6, 5.6, 1],
+      [10.4, -10.2, 4.8, 3],
+      [15.2, -6.2, 5.2, 2],
+      [6.8, -11.6, 4.8, 0],
+      [-6.4, -13.6, 3.6, 2],
+      [-1.6, -14.6, 3.4, 0],
+    ]) {
+      if (t === 0) addPine(x, z, h, rng() > 0.5 ? 1 : 0);
+      else if (t === 1) addCypress(x, z, h);
+      else if (t === 2) addBroad(x, z, h);
+      else addCypress(x, z, h * 0.92);
+    }
+    // feature trees near the lawn (kept off the hero text area on the left)
+    addPine(4.9, -3.8, 4.4, 0);
+    addBroad(-8.8, -5.2, 2.9);
+    addCypress(7.5, -9.4, 5.2);
+    addCypress(8.9, -9.9, 4.6);
+
+    // low bushes and rough
+    for (const [x, z, r, ci] of [
+      [-11.6, -3.1, 0.46, 0],
+      [-9.0, -6.8, 0.52, 1],
+      [-5.4, -8.8, 0.5, 0],
+      [-1.2, -9.8, 0.48, 1],
+      [3.6, -9.8, 0.54, 0],
+      [7.0, -5.8, 0.44, 1],
+      [9.6, -3.4, 0.42, 0],
+      [-6.6, -6.6, 0.4, 1],
+      [2.6, -3.5, 0.38, 0],
+      [6.0, 1.4, 0.4, 0],
+    ]) {
+      addBush(x, z, r, ci);
+    }
+    // fescue tufts
+    const bladeCols = [folB, col("#8f9158"), folA];
+    for (const [cx, cz, count] of [
+      [-10.6, -1.9, 8],
+      [-6.4, -2.7, 7],
+      [-3.3, -4.9, 6],
+      [-0.5, -3.5, 5],
+      [3.5, -4.0, 6],
+      [4.4, -6.7, 7],
+      [6.9, -7.3, 8],
+      [7.9, -9.0, 8],
+      [-1.9, -8.3, 7],
+      [-9.9, -8.5, 6],
+      [1.4, -9.3, 6],
+      [-11.9, -5.7, 7],
+      [-4.9, -10.2, 7],
+      [10.6, -3.9, 6],
+    ]) {
+      for (let i = 0; i < count; i += 1) {
+        const s = 0.7 + rng() * 0.9;
+        bladeB.push({
+          x: cx + (rng() - 0.5) * 1.1,
+          y: 0.19 * s,
+          z: cz + (rng() - 0.5) * 0.8,
+          sx: s,
+          sy: s * 1.25,
+          sz: s,
+          ry: rng() * 3,
+          rx: (rng() - 0.5) * 0.35,
+          rz: (rng() - 0.5) * 0.35,
+          color: bladeCols[i % bladeCols.length],
+        });
+      }
+    }
+
+    const makeInstanced = (geo, items, cast) => {
+      if (!items.length) return null;
+      const mat = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.95, metalness: 0 });
+      const im = new THREE.InstancedMesh(geo, mat, items.length);
+      items.forEach((it, i) => {
+        eul.set(it.rx || 0, it.ry || 0, it.rz || 0);
+        q.setFromEuler(eul);
+        vp.set(it.x, it.y, it.z);
+        vs.set(it.sx, it.sy, it.sz);
+        m4.compose(vp, q, vs);
+        im.setMatrixAt(i, m4);
+        if (it.color) im.setColorAt(i, it.color);
+      });
+      im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.castShadow = Boolean(cast);
+      im.receiveShadow = false;
+      im.frustumCulled = false;
+      world.add(im);
+      return im;
+    };
+    makeInstanced(new THREE.CylinderGeometry(0.72, 1, 1, 6), trunkB, true);
+    makeInstanced(new THREE.ConeGeometry(1, 2, 8), pineB, true);
+    makeInstanced(new THREE.IcosahedronGeometry(1, 1), blobB, true);
+    makeInstanced(new THREE.ConeGeometry(0.065, 0.42, 5), bladeB, false);
+
+    // fairway ribbon (lighter, lets the mowing stripes show through)
+    const fairwayPts = [
+      [-12.8, -1.4], [-8.4, -1.5], [-5.0, -2.0], [-2.8, -2.9], [-1.2, -4.0], [0.6, -4.7],
+      [2.6, -4.9], [3.6, -6.2], [1.8, -7.7], [-1.4, -7.0], [-4.6, -5.6], [-8.2, -4.4], [-12.8, -3.6],
+    ];
+    const fairwayShape = new THREE.Shape();
+    fairwayPts.forEach(([x, z], i) => {
+      if (i === 0) fairwayShape.moveTo(x, -z);
+      else fairwayShape.lineTo(x, -z);
+    });
+    fairwayShape.closePath();
+    const fairwayMesh = new THREE.Mesh(
+      new THREE.ShapeGeometry(fairwayShape),
+      new THREE.MeshStandardMaterial({
+        color: col(P.fairwayLight || "#6aa061"),
+        roughness: 1,
+        transparent: true,
+        opacity: 0.55,
+        depthWrite: false,
+      })
+    );
+    fairwayMesh.rotation.x = -Math.PI / 2;
+    fairwayMesh.position.y = 0.012;
+    fairwayMesh.receiveShadow = true;
+    world.add(fairwayMesh);
+
+    // putting greens with flags
+    const sandMat = std(P.sand || "#efd6a4", { roughness: 1 });
+    const sandLipMat = std("#c9b27c", { roughness: 1 });
+    const greenMat = std(P.greenLight || "#7bb06a", { roughness: 1 });
+    const fringeMat = std(P.greenFringe || "#3f7448", { roughness: 1 });
+    const holeMat = std("#15261c", { roughness: 1 });
+    const cupMat = std("#f6efdf", { roughness: 0.7 });
+    const poleMat = std("#f6efdf", { roughness: 0.45, metalness: 0.2 });
+    const flagMat = std(P.flag || "#c8503c", { roughness: 0.8, side: THREE.DoubleSide });
+    const addGreen = (x, z, rx, rz, rot, flagH) => {
+      const fringe = mesh(new THREE.CircleGeometry(1, 36), fringeMat, x, 0.018, z, false, true);
+      fringe.rotation.x = -Math.PI / 2;
+      fringe.rotation.z = rot;
+      fringe.scale.set(rx * 1.22, rz * 1.22, 1);
+      fringe.castShadow = false;
+      world.add(fringe);
+      const green = mesh(new THREE.CircleGeometry(1, 36), greenMat, x, 0.024, z, false, true);
+      green.rotation.x = -Math.PI / 2;
+      green.rotation.z = rot;
+      green.scale.set(rx, rz, 1);
+      green.castShadow = false;
+      world.add(green);
+      const hx = x + 0.22;
+      const hz = z + 0.08;
+      const hole = mesh(new THREE.CircleGeometry(0.11, 16), holeMat, hx, 0.03, hz, false, false);
+      hole.rotation.x = -Math.PI / 2;
+      world.add(hole);
+      const rim = mesh(new THREE.RingGeometry(0.1, 0.135, 16), cupMat, hx, 0.032, hz, false, false);
+      rim.rotation.x = -Math.PI / 2;
+      world.add(rim);
+      const pole = mesh(new THREE.CylinderGeometry(0.02, 0.026, flagH, 8), poleMat, hx, flagH / 2 + 0.02, hz);
+      world.add(pole);
+      const fg = new THREE.BufferGeometry();
+      fg.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, 0, -0.4, 0, 0.64, -0.2, 0], 3));
+      fg.setIndex([0, 1, 2]);
+      fg.computeVertexNormals();
+      const flag = new THREE.Mesh(fg, flagMat);
+      flag.position.set(hx, flagH - 0.03, hz);
+      flag.rotation.y = -0.35;
+      flag.castShadow = true;
+      world.add(flag);
+      flags.push({ flag, base: -0.35, phase: x * 0.6 + z * 0.25 });
+    };
+    addGreen(-7.9, -2.7, 1.95, 1.25, 0.25, 2.6);
+    addGreen(1.3, -5.7, 2.1, 1.3, -0.2, 2.75);
+    addGreen(8.1, -4.7, 1.95, 1.25, 0.15, 2.6);
+    addGreen(-2.8, -11.2, 1.75, 1.1, 0.1, 2.45);
+
+    // bunkers
+    const moundGeo = new THREE.SphereGeometry(1, 16, 8);
+    const addBunker = (x, z, rx, rz, rot = 0) => {
+      const lip = mesh(moundGeo, sandLipMat, x, 0.0, z, false, true);
+      lip.rotation.y = rot;
+      lip.scale.set(rx * 1.14, 0.07, rz * 1.14);
+      lip.castShadow = false;
+      world.add(lip);
+      const sand = mesh(moundGeo, sandMat, x, 0.03, z, false, true);
+      sand.rotation.y = rot;
+      sand.scale.set(rx, 0.16, rz);
+      sand.castShadow = false;
+      world.add(sand);
+    };
+    addBunker(-9.7, -1.9, 1.1, 0.62, 0.3);
+    addBunker(-6.1, -3.3, 0.72, 0.46, -0.2);
+    addBunker(2.9, -4.9, 1.15, 0.66, 0.2);
+    addBunker(-0.4, -6.5, 0.78, 0.48, -0.3);
+    addBunker(6.4, -5.6, 0.95, 0.56, 0.25);
+    addBunker(-4.1, -5.4, 1.0, 0.56, 0.1);
+    addBunker(9.7, -3.7, 0.62, 0.4, 0.4);
+
+    // pond with a warm sky reflection
+    {
+      const wc = document.createElement("canvas");
+      wc.width = 256;
+      wc.height = 256;
+      const wctx = wc.getContext("2d");
+      const wg = wctx.createLinearGradient(0, 0, 0, 256);
+      wg.addColorStop(0, P.waterTop || "#ffe9c2");
+      wg.addColorStop(0.55, "#f3c88f");
+      wg.addColorStop(1, P.waterBottom || "#dfa771");
+      wctx.fillStyle = wg;
+      wctx.fillRect(0, 0, 256, 256);
+      wctx.fillStyle = "rgba(255,255,255,0.22)";
+      for (const [yy, ww] of [[56, 130], [92, 90], [124, 150], [160, 70]]) {
+        wctx.beginPath();
+        wctx.ellipse(128, yy, ww * 0.5, 3, 0, 0, Math.PI * 2);
+        wctx.fill();
+      }
+      const wtex = new THREE.CanvasTexture(wc);
+      wtex.colorSpace = THREE.SRGBColorSpace;
+      const bank = mesh(new THREE.CircleGeometry(1, 40), std("#3c5f43", { roughness: 1 }), 5.4, 0.014, -8.9, false, true);
+      bank.rotation.x = -Math.PI / 2;
+      bank.rotation.z = 0.25;
+      bank.scale.set(3.05, 1.6, 1);
+      bank.castShadow = false;
+      world.add(bank);
+      const pond = mesh(
+        new THREE.CircleGeometry(1, 40),
+        new THREE.MeshBasicMaterial({ map: wtex, toneMapped: false, fog: true }),
+        5.4,
+        0.02,
+        -8.9,
+        false,
+        false
+      );
+      pond.rotation.x = -Math.PI / 2;
+      pond.rotation.z = 0.25;
+      pond.scale.set(2.8, 1.4, 1);
+      world.add(pond);
+      // a couple of warm stones on the bank
+      for (const [sx, sz, sr] of [
+        [3.0, -7.9, 0.28],
+        [7.9, -8.2, 0.24],
+        [6.2, -10.2, 0.3],
+      ]) {
+        const stone = mesh(new THREE.IcosahedronGeometry(1, 1), std("#b9a487", { roughness: 1 }), sx, sr * 0.35, sz, false, true);
+        stone.scale.set(sr * 1.3, sr * 0.75, sr);
+        world.add(stone);
+      }
+    }
+
+    // rolling mounds and distant hills
+    for (const [hx, hy, hz, sx, sy, sz] of [
+      [-15, -1.3, -20, 10, 2.2, 4],
+      [-2, -1.5, -22.5, 12, 2.7, 4],
+      [11, -1.3, -21, 9, 2.1, 4],
+      [24, -1.5, -22, 12, 2.5, 4],
+    ]) {
+      const mound = mesh(new THREE.IcosahedronGeometry(1, 1), std(P.hillMid || "#4f7450", { roughness: 1 }), hx, hy, hz, false, false);
+      mound.scale.set(sx, sy, sz);
+      mound.castShadow = false;
+      world.add(mound);
+    }
+    for (const [hx, hy, hz, sx, sy, sz] of [
+      [-19, -1.6, -31, 16, 3.8, 5],
+      [0, -1.8, -35, 20, 4.6, 5],
+      [20, -1.4, -32, 15, 3.4, 5],
+      [40, -1.6, -34, 17, 4.8, 5],
+    ]) {
+      const hill = mesh(new THREE.IcosahedronGeometry(1, 1), M.hill, hx, hy, hz, false, false);
+      hill.scale.set(sx, sy, sz);
+      hill.castShadow = false;
+      world.add(hill);
+    }
+
+    // yardage sign
+    {
+      const sc2 = document.createElement("canvas");
+      sc2.width = 512;
+      sc2.height = 320;
+      const sctx = sc2.getContext("2d");
+      sctx.fillStyle = "#132a22";
+      sctx.fillRect(0, 0, 512, 320);
+      sctx.strokeStyle = "#c9a24a";
+      sctx.lineWidth = 12;
+      sctx.strokeRect(20, 20, 472, 280);
+      sctx.fillStyle = "#f5eddd";
+      sctx.textAlign = "center";
+      sctx.textBaseline = "middle";
+      sctx.font = '700 118px Georgia, "Times New Roman", serif';
+      sctx.fillText("HOYO 7", 256, 132);
+      sctx.fillStyle = "#e2bc72";
+      sctx.font = "600 44px system-ui, sans-serif";
+      sctx.fillText("PAR 4  ·  184 m", 256, 238);
+      const stex = new THREE.CanvasTexture(sc2);
+      stex.colorSpace = THREE.SRGBColorSpace;
+      const sign = new THREE.Group();
+      sign.position.set(-6.45, 0, 0.8);
+      sign.rotation.y = 0.2;
+      sign.add(mesh(new THREE.CylinderGeometry(0.045, 0.055, 1.15, 8), std("#5c4934", { roughness: 0.9 }), 0, 0.575, 0));
+      sign.add(mesh(new RoundedBoxGeometry(0.98, 0.62, 0.06, 2, 0.025), std("#132a22", { roughness: 0.7 }), 0, 1.36, 0));
+      const face = mesh(
+        new THREE.PlaneGeometry(0.94, 0.58),
+        new THREE.MeshBasicMaterial({ map: stex, toneMapped: false, fog: true }),
+        0,
+        1.36,
+        0.033,
+        false,
+        false
+      );
+      sign.add(face);
+      world.add(sign);
+    }
+
+    // parked golf cart near the left green
+    {
+      const cart = new THREE.Group();
+      cart.position.set(-8.95, 0, -1.05);
+      cart.rotation.y = 0.55;
+      const cartBody = std("#efe3cc", { roughness: 0.6, metalness: 0.1 });
+      const cartDark = std("#1b2f27", { roughness: 0.7 });
+      cart.add(mesh(new RoundedBoxGeometry(1.85, 0.3, 0.98, 2, 0.09), cartBody, 0, 0.52, 0));
+      cart.add(mesh(new RoundedBoxGeometry(0.62, 0.22, 0.94, 2, 0.08), cartBody, 0.55, 0.74, 0));
+      cart.add(mesh(new RoundedBoxGeometry(0.08, 0.24, 1.9, 2, 0.02), M.accent, 0.94, 0.62, 0, false, false));
+      cart.add(mesh(new RoundedBoxGeometry(0.72, 0.62, 0.92, 2, 0.07), cartDark, -0.42, 0.92, 0));
+      cart.add(mesh(new RoundedBoxGeometry(0.3, 0.42, 0.92, 2, 0.06), cartDark, -0.86, 0.98, 0));
+      // roof + posts
+      cart.add(mesh(new RoundedBoxGeometry(1.78, 0.08, 1.06, 2, 0.04), cartDark, -0.08, 1.86, 0));
+      for (const [px, pz] of [
+        [0.72, 0.46],
+        [0.72, -0.46],
+        [-0.84, 0.46],
+        [-0.84, -0.46],
+      ]) {
+        cart.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.92, 6), cartDark, px, 1.4, pz));
+      }
+      // steering column
+      const col2 = mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 6), cartDark, 0.36, 0.95, 0.22);
+      col2.rotation.x = 0.5;
+      cart.add(col2);
+      // wheels
+      for (const [wx, wz] of [
+        [0.62, 0.54],
+        [0.62, -0.54],
+        [-0.62, 0.54],
+        [-0.62, -0.54],
+      ]) {
+        const w = mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.16, 14), M.tire, wx, 0.23, wz);
+        w.rotation.x = Math.PI / 2;
+        cart.add(w);
+        const hub = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.17, 10), M.chrome, wx, 0.23, wz, false);
+        hub.rotation.x = Math.PI / 2;
+        cart.add(hub);
+      }
+      world.add(cart);
     }
   }
 
@@ -2114,7 +2563,7 @@ export async function createScene({ canvas, root, config = {} }) {
     /* --- stage 1: the truck drives in, then its cab, wheels and axles vanish --- */
     if (arrival) {
       const drive = easeOutCubic(seg(p1, 0.0, 1.0));
-      const travel = (1 - drive) * 9.5;
+      const travel = (1 - drive) * 8.0;
       trailer.position.x = TRAILER_X + travel;
       const spin = travel / 0.36;
       for (const wg of rigWheels) wg.rotation.z = -spin;
@@ -2332,6 +2781,10 @@ export async function createScene({ canvas, root, config = {} }) {
     }
     festoonData.bulbs.instanceMatrix.needsUpdate = true;
     festoonData.bulbs.visible = fs > 0.01;
+
+    for (const f of flags) {
+      f.flag.rotation.y = f.base + Math.sin(time * 1.6 + f.phase) * 0.14 + Math.sin(time * 2.7 + f.phase * 1.3) * 0.05;
+    }
 
     // sun + dust + atmosphere
     glowMats.sun.opacity = 0.5 + 0.32 * smoothstep(0.6, 0.95, tt) + Math.sin(time * 0.4) * 0.015;
