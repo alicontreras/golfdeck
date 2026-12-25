@@ -1,0 +1,99 @@
+/* Typography casting previews for the Sesión Continua sample page (Phase 2, round 2).
+   Default (no data-tipo attribute) is Fraunces. Add ?tipo=newsreader|caslon|dmserif|bodoni|gloock to web.html. */
+
+body[data-tipo="newsreader"] {
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --wonk: "opsz" 72;
+  --wonk-mid: "opsz" 40;
+}
+
+body[data-tipo="caslon"] {
+  --font-display: "Libre Caslon Display", "Caslon", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="dmserif"] {
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="bodoni"] {
+  --font-display: "Bodoni Moda", "Didot", Georgia, "Times New Roman", serif;
+  --wonk: "opsz" 96;
+  --wonk-mid: "opsz" 48;
+}
+
+body[data-tipo="gloock"] {
+  --font-display: "Gloock", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="caslon"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong),
+body[data-tipo="gloock"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong),
+body[data-tipo="dmserif"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) {
+  font-weight: 400 !important;
+}
+
+body[data-tipo="caslon"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em,
+body[data-tipo="gloock"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em {
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+body[data-tipo="dmserif"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em {
+  font-weight: 400 !important;
+}
+
+body[data-tipo="bodoni"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) {
+  font-weight: 760 !important;
+}
+
+body[data-tipo="bodoni"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em {
+  font-weight: 680 !important;
+}
+
+body[data-tipo="newsreader"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) {
+  font-weight: 640 !important;
+}
+
+body[data-tipo="newsreader"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em {
+  font-weight: 540 !important;
+}
+
+/* review-mode pill shown only when a candidate is active */
+.tipo-badge {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--bosque);
+  color: var(--crema);
+  border: 1.5px solid rgba(201, 162, 74, 0.7);
+  box-shadow: 0 14px 30px -14px rgba(11, 29, 23, 0.7);
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.tipo-badge:hover {
+  background: var(--oro);
+  color: var(--bosque);
+}
+
+@media (max-width: 640px) {
+  .tipo-badge {
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}

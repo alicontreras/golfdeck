@@ -53,6 +53,12 @@ Every family is stored under `pilots/shared/fonts/<family>/` with its `OFL.txt`.
 | DM Mono (400, 500) | 03 labels | `fonts/dm-mono/` |
 | Fraunces (variable, wght + opsz + SOFT + WONK; roman + italic) | 04 display (chosen direction) and pilots index | `fonts/fraunces/` |
 | Instrument Sans (variable, wght + wdth; roman + italic) | 04 body/credits | `fonts/instrument-sans/` |
+| Libre Caslon Display (400; roman only) | 04 typography casting candidate (round 2) | `fonts/libre-caslon-display/` |
+| DM Serif Display (400; roman + italic) | 04 typography casting candidate (round 2) | `fonts/dm-serif-display/` |
+| Gloock (400; roman only) | 04 typography casting candidate (round 2) | `fonts/gloock/` |
+| Bodoni Moda (variable, wght + opsz; roman + italic) | 04 typography casting candidate, heavy weight (round 2) | `fonts/bodoni-moda/` |
+
+The casting candidates are only used by `docs/brand/tipografias.html` and the `?tipo=` live preview on `pilots/04-sesion-continua/web.html` (`font-options.css`). Once the reviewer picks the display face, the unused candidates are removed from `fonts.css` and the folders deleted.
 
 Fonts were obtained from the Fontsource npm packages (`@fontsource-variable/*`, `@fontsource/*`) and copied as latin WOFF2 files. Licences were verified as SIL OFL 1.1.
 

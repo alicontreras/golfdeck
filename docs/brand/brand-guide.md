@@ -104,6 +104,8 @@ Notes: `--oro` is never used for small text on ivory (2.1:1, decorative only). O
 
 ## 4. Typography
 
+> **Round 2 status:** the reviewer likes the direction but is not fully convinced by Fraunces. A casting page (`docs/brand/tipografias.html`) shows six candidates in context (Fraunces, Newsreader, Libre Caslon Display, DM Serif Display, Bodoni Moda 760, Gloock) and each one can be previewed live on the sample page with `web.html?tipo=<slug>`. The typography section below documents Fraunces, the current default, until the reviewer chooses. Once chosen, logo, tokens, guide and fonts are updated accordingly.
+
 **Display: Fraunces** (variable: weight, optical size 9–144, SOFT, WONK; roman + italic; SIL OFL 1.1). Chosen because the reviewer liked the editorial warmth of this face on the pilots index and asked to replace the thin Bodoni Moda of v1. Fraunces has body, soft terminals and a distinctive italic that carries emotion without losing legibility on dark or on bright sky. Settings: `font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1` for display; `"opsz" 72, "SOFT" 40, "WONK" 1` for mid sizes. Roman weights 520–620; italic hero words 500–540.
 
 **Text and UI: Instrument Sans** (variable weight 400–700, width 75–100%; roman + italic; SIL OFL 1.1). Neutral, precise and quiet; it never competes with Fraunces. Overlines and kickers use weight 600 at 11 px, letter-spacing 0.18 em, uppercase.

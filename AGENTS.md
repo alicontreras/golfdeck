@@ -19,6 +19,6 @@ Instructions for any agent working in this repository. Read `docs/progress.md` f
 
 ## Current phase
 
-**Phase 2, round 1 complete — awaiting reviewer feedback.** The chosen direction is Sesión Continua (`pilots/04-sesion-continua`), refined for a premium golf audience: golden-hour palette and lawn, Fraunces + Instrument Sans, truck-arrival intro, better figures, short Isra Bravo-style copy. Brand guide in `docs/brand/brand-guide.md` and `docs/brand/index.html`.
+**Phase 2, round 2 complete — waiting for the reviewer to choose the display typeface.** Direction: Sesión Continua (`pilots/04-sesion-continua`). Round 1 refined palette (golden hour), scene (truck arrival, better figures), copy and layout. Round 2 opened typography: casting board at `docs/brand/tipografias.html`, live previews at `web.html?tipo=fraunces|newsreader|caslon|dmserif|bodoni|gloock`. Default is still Fraunces.
 
-Do not start Phase 3 until the reviewer writes "guía aprobada". Apply only what the next feedback covers and keep what the reviewer liked. Status, decisions, rejected options and verification results are in `docs/progress.md`.
+Do not start Phase 3 until the reviewer writes "guía aprobada". Apply only what the next feedback covers and keep what the reviewer liked. Status, decisions and verification results are in `docs/progress.md`.

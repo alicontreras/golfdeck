@@ -37,3 +37,7 @@ Status after Phase 2, round 1 (direction: Sesión Continua). Nothing here should
 - 3D: people/golfer and hard surfaces are still procedural Three.js in the pilot. Phase 3 replaces them with the realistic scene; no paid generator is used. Any CC0 asset will be listed with source and licence in `docs/3d-assets.md`.
 - Copy review: the refined copy uses Isra Bravo's structural principles (short sentences, rhythm, one idea per line, no neediness) at a sober volume. It contains no figures, clients, testimonials, dates or availability. Game durations, people-per-hour and formats come from the brief.
 - Illustrative 3D screen values (hole 7, par 4, 142 km/h, 12,4°, 178 m, 184 m) and leaderboard initials remain props of the simulated product interface, not claims.
+
+## Phase 2, round 2 — typography decision pending
+
+The reviewer likes the direction but is not convinced by Fraunces. A casting board (`docs/brand/tipografias.html`) shows six candidates (Fraunces, Newsreader, Libre Caslon Display, DM Serif Display, Bodoni Moda 760, Gloock) and each one can be previewed live at `pilots/04-sesion-continua/web.html?tipo=<slug>`. Pending: the reviewer's choice. Once chosen, logo (GD + wordmark) is regenerated in that face, tokens and brand guide are updated, and the unused candidate fonts are removed. The casting fonts are self-hosted OFL and listed in `docs/3d-assets.md`.

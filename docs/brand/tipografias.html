@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfDeck — Casting tipográfico · Sesión Continua</title>
+  <meta name="description" content="Seis candidatas tipográficas para GolfDeck, probadas en contexto: cielo dorado, verde bosque, palabra y glifos.">
+  <link rel="icon" type="image/svg+xml" href="../../pilots/04-sesion-continua/favicon.svg">
+  <link rel="stylesheet" href="../../pilots/shared/fonts.css">
+  <style>
+    :root {
+      --bosque: #132a22;
+      --bosque-2: #1b3a2f;
+      --noche: #0b1d17;
+      --crema: #f5eddd;
+      --oro: #c9a24a;
+      --oro-claro: #e2bc72;
+      --bronce: #7d5a1b;
+      --campo: #356a48;
+      --linea: rgba(19, 42, 34, 0.2);
+      --linea-clara: rgba(245, 237, 221, 0.22);
+      --suave: rgba(19, 42, 34, 0.68);
+      --suave-claro: rgba(245, 237, 221, 0.76);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fd: "Fraunces", Georgia, serif;
+      --fb: "Instrument Sans", system-ui, sans-serif;
+      --pad: clamp(18px, 3.6vw, 56px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--bosque);
+      font-family: var(--fb);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--bronce);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1220px, calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+    }
+
+    /* sticky bar */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 237, 221, 0.96);
+      border-bottom: 1px solid rgba(19, 42, 34, 0.16);
+    }
+
+    .top__in {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .top__brand img {
+      height: 26px;
+      width: auto;
+    }
+
+    .top__brand span {
+      font: 600 10.5px/1.2 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--suave);
+    }
+
+    .top__back {
+      font: 600 10.5px/1 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+      white-space: nowrap;
+    }
+
+    .top__back:hover {
+      color: var(--bronce);
+      border-color: var(--oro);
+    }
+
+    /* intro */
+    .intro {
+      padding: clamp(40px, 6vw, 84px) 0 clamp(24px, 3.4vw, 44px);
+    }
+
+    .overline {
+      margin: 0 0 12px;
+      font: 600 11px/1.4 var(--fb);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--fd);
+      font-weight: 620;
+      font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1;
+      font-size: clamp(44px, 6.4vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.022em;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 520;
+      color: var(--bronce);
+    }
+
+    .intro__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px clamp(28px, 5vw, 72px);
+      align-items: end;
+    }
+
+    .intro p.lead {
+      margin: 0;
+      max-width: 48ch;
+      font-size: clamp(15.5px, 1.3vw, 18px);
+      line-height: 1.56;
+      color: rgba(19, 42, 34, 0.86);
+    }
+
+    .intro p.lead strong {
+      color: var(--bosque);
+      font-weight: 600;
+    }
+
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 22px 0 0;
+      list-style: none;
+    }
+
+    .jump a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 42, 34, 0.26);
+      text-decoration: none;
+      font: 600 13px/1 var(--fb);
+      background: rgba(251, 246, 234, 0.7);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .jump a:hover {
+      background: var(--bosque);
+      color: var(--crema);
+      border-color: var(--bosque);
+      transform: translateY(-1px);
+    }
+
+    .jump a i {
+      font-style: normal;
+      font: 600 10px/1 var(--fb);
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+    }
+
+    /* option cards */
+    .cast {
+      display: grid;
+      gap: clamp(20px, 2.6vw, 34px);
+      padding-bottom: clamp(40px, 5vw, 72px);
+    }
+
+    .opt {
+      border: 1px solid var(--linea);
+      border-radius: 18px;
+      background: #fbf6ea;
+      overflow: hidden;
+      scroll-margin-top: 74px;
+    }
+
+    .opt__head {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) minmax(0, 1.05fr) auto;
+      gap: 12px 24px;
+      align-items: center;
+      padding: 18px 24px 18px 22px;
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .opt__letter {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1.5px solid var(--bosque);
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--bosque);
+    }
+
+    .opt__name {
+      margin: 0;
+      font-family: var(--fd);
+      font-weight: 580;
+      font-variation-settings: "opsz" 72, "SOFT" 40, "WONK" 1;
+      font-size: clamp(24px, 2.4vw, 34px);
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
+
+    .opt__meta {
+      margin: 4px 0 0;
+      font: 500 12px/1.45 var(--fb);
+      letter-spacing: 0.03em;
+      color: var(--suave);
+    }
+
+    .opt__meta b {
+      font-weight: 600;
+      color: var(--bronce);
+    }
+
+    .opt__vibe {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: rgba(19, 42, 34, 0.86);
+    }
+
+    .opt__tag {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--oro);
+      color: var(--bosque);
+      font: 600 10px/1 var(--fb);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .opt__tag--ghost {
+      background: transparent;
+      border: 1px solid rgba(19, 42, 34, 0.28);
+      color: var(--suave);
+    }
+
+    /* typographic variables per candidate */
+    .t-fraunces { --tf: "Fraunces", Georgia, serif; --tfw: 620; --tfi: 520; --tfvs: "opsz" 144, "SOFT" 50, "WONK" 1; --tfit: italic; }
+    .t-newsreader { --tf: "Newsreader", Georgia, serif; --tfw: 640; --tfi: 540; --tfvs: "opsz" 72; --tfit: italic; }
+    .t-caslon { --tf: "Libre Caslon Display", "Caslon", Georgia, serif; --tfw: 400; --tfi: 400; --tfvs: normal; --tfit: normal; }
+    .t-dmserif { --tf: "DM Serif Display", Georgia, serif; --tfw: 400; --tfi: 400; --tfvs: normal; --tfit: italic; }
+    .t-bodoni { --tf: "Bodoni Moda", "Didot", Georgia, serif; --tfw: 760; --tfi: 680; --tfvs: "opsz" 96; --tfit: italic; }
+    .t-gloock { --tf: "Gloock", Georgia, serif; --tfw: 400; --tfi: 400; --tfvs: normal; --tfit: normal; }
+
+    .tf-display {
+      font-family: var(--tf);
+      font-weight: var(--tfw);
+      font-variation-settings: var(--tfvs);
+    }
+
+    .tf-display em {
+      font-style: var(--tfit);
+      font-weight: var(--tfi);
+      font-variation-settings: var(--tfvs);
+    }
+
+    /* mock hero on golden sky */
+    .mock {
+      position: relative;
+      padding: clamp(22px, 3vw, 40px) clamp(20px, 3.4vw, 48px) clamp(26px, 3.2vw, 44px);
+      background:
+        radial-gradient(circle clamp(22px, 2.6vw, 38px) at 82% 34%, #fff5de 0 97%, rgba(255, 245, 222, 0) 100%),
+        radial-gradient(40% 46% at 82% 34%, rgba(255, 228, 168, 0.9) 0%, rgba(255, 216, 150, 0.35) 48%, rgba(255, 216, 150, 0) 74%),
+        linear-gradient(180deg, #f2e7d0 0%, #f4daae 26%, #eec489 52%, #e8b475 78%, #eec994 100%);
+      color: var(--bosque);
+      overflow: hidden;
+    }
+
+    .mock__kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font: 600 10.5px/1.4 var(--fb);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .mock__kicker i {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--oro);
+    }
+
+    .mock__title {
+      margin: 0 0 10px;
+      font-size: clamp(46px, 6.4vw, 96px);
+      line-height: 0.94;
+      letter-spacing: -0.022em;
+    }
+
+    .mock__title em {
+      color: var(--bronce);
+    }
+
+    .mock__sub {
+      margin: 0 0 18px;
+      max-width: 40ch;
+      font-size: clamp(14.5px, 1.2vw, 17px);
+      line-height: 1.55;
+      color: rgba(19, 42, 34, 0.86);
+    }
+
+    .mock__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .mock__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--oro);
+      border: 1.5px solid rgba(19, 42, 34, 0.35);
+      color: var(--bosque);
+      font: 600 14px/1 var(--fb);
+    }
+
+    .mock__ghost {
+      font: 600 14px/1 var(--fb);
+      color: var(--bosque);
+      border-bottom: 1.5px solid var(--bronce);
+      padding-bottom: 4px;
+    }
+
+    /* dark band + wordmark + glyphs */
+    .opt__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .mock-dark {
+      padding: clamp(20px, 2.6vw, 34px) clamp(20px, 3vw, 42px);
+      background:
+        radial-gradient(70% 90% at 100% 0%, rgba(201, 162, 74, 0.16), transparent 60%),
+        var(--bosque);
+      color: var(--crema);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mock-dark .mock__kicker {
+      color: rgba(245, 237, 221, 0.84);
+    }
+
+    .mock-dark .mock__kicker span {
+      color: var(--oro-claro);
+    }
+
+    .mock-dark__line {
+      margin: 0;
+      font-size: clamp(27px, 2.9vw, 44px);
+      line-height: 1.06;
+      letter-spacing: -0.012em;
+    }
+
+    .mock-dark__line em {
+      color: var(--oro-claro);
+    }
+
+    .mock-dark__note {
+      margin: 6px 0 0;
+      font: 400 13.5px/1.5 var(--fb);
+      color: rgba(245, 237, 221, 0.8);
+    }
+
+    .opt__side {
+      padding: clamp(20px, 2.6vw, 34px) clamp(20px, 3vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #fbf6ea;
+    }
+
+    .wm-mock {
+      display: flex;
+      align-items: baseline;
+      gap: 0.04em;
+      font-family: var(--tf);
+      font-variation-settings: var(--tfvs);
+      font-weight: var(--tfw);
+      font-size: clamp(34px, 3.6vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--bosque);
+    }
+
+    .wm-mock em {
+      font-style: var(--tfit);
+      font-weight: var(--tfi);
+    }
+
+    .wm-mock i {
+      display: inline-block;
+      width: 0.13em;
+      height: 0.13em;
+      margin-left: 0.1em;
+      border-radius: 50%;
+      background: var(--bronce);
+    }
+
+    .glyphs {
+      font-family: var(--tf);
+      font-variation-settings: var(--tfvs);
+      font-weight: var(--tfi);
+      font-size: clamp(20px, 1.8vw, 27px);
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: rgba(19, 42, 34, 0.86);
+      word-break: break-word;
+    }
+
+    .glyphs b {
+      font-weight: var(--tfw);
+      color: var(--bosque);
+    }
+
+    .glyphs small {
+      display: block;
+      margin-bottom: 4px;
+      font: 600 9.5px/1 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    /* verdict */
+    .opt__foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 14px 28px;
+      align-items: center;
+      padding: 16px 24px 16px 22px;
+      border-top: 1px solid var(--linea);
+    }
+
+    .verdict {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(19, 42, 34, 0.86);
+    }
+
+    .verdict b {
+      display: block;
+      margin-bottom: 2px;
+      font: 600 9.5px/1.4 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .verdict.no b {
+      color: var(--suave);
+    }
+
+    .opt__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--bosque);
+      color: var(--crema);
+      text-decoration: none;
+      font: 600 13px/1 var(--fb);
+      white-space: nowrap;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .opt__cta:hover {
+      background: var(--oro);
+      color: var(--bosque);
+      transform: translateY(-1px);
+    }
+
+    /* recommendation */
+    .pick {
+      margin-bottom: clamp(40px, 5vw, 72px);
+      padding: clamp(26px, 3.4vw, 44px);
+      border-radius: 18px;
+      background:
+        radial-gradient(60% 90% at 100% 0%, rgba(201, 162, 74, 0.2), transparent 60%),
+        var(--bosque);
+      color: var(--crema);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .pick .overline {
+      color: var(--oro-claro);
+    }
+
+    .pick h2 {
+      margin: 0 0 10px;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1;
+      font-size: clamp(30px, 3.6vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -0.018em;
+    }
+
+    .pick h2 em {
+      font-style: italic;
+      color: var(--oro-claro);
+    }
+
+    .pick p {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: rgba(245, 237, 221, 0.86);
+    }
+
+    .pick p strong {
+      color: var(--crema);
+      font-weight: 600;
+    }
+
+    .pick ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--linea-clara);
+    }
+
+    .pick li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--linea-clara);
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(245, 237, 221, 0.88);
+    }
+
+    .pick li b {
+      color: var(--oro-claro);
+      font-weight: 600;
+    }
+
+    footer.foot {
+      padding: 20px 0 34px;
+      background: var(--noche);
+      color: rgba(245, 237, 221, 0.66);
+      font: 500 11px/1.6 var(--fb);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer.foot .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1020px) {
+      .opt__head {
+        grid-template-columns: 44px minmax(0, 1fr);
+      }
+
+      .opt__vibe {
+        grid-column: 2;
+      }
+
+      .opt__tag {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .opt__body {
+        grid-template-columns: 1fr;
+      }
+
+      .opt__foot {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .opt__cta {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+
+      .intro__grid,
+      .pick {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top__brand span {
+        display: none;
+      }
+
+      .opt__head {
+        padding: 16px 16px 14px;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 8px 12px;
+      }
+
+      .opt__letter {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+      }
+
+      .mock,
+      .mock-dark,
+      .opt__side {
+        padding: 20px 16px;
+      }
+
+      .opt__foot {
+        grid-template-columns: 1fr;
+        padding: 14px 16px 16px;
+      }
+
+      .mock__title {
+        font-size: clamp(40px, 12.6vw, 60px);
+      }
+
+      .mock-dark__line {
+        font-size: clamp(25px, 8vw, 34px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .jump a,
+      .opt__cta,
+      .top__back {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="top__brand" href="index.html">
+        <img src="../../pilots/04-sesion-continua/logo-lockup-light.svg" alt="GolfDeck" width="509" height="108">
+        <span>Casting tipográfico</span>
+      </a>
+      <a class="top__back" href="index.html">← Guía de marca</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <p class="overline">Fase 2 · Ronda 2 · Sesión Continua</p>
+      <div class="intro__grid">
+        <h1>Seis serif <em>para GolfDeck.</em></h1>
+        <p class="lead">La dirección gusta, pero la tipografía actual (Fraunces) no termina de convencer. Aquí van <strong>cinco alternativas y la actual</strong>, todas OFL y autoalojadas. Cada una se prueba en contexto real: titular sobre cielo dorado, subtítulo sobre verde bosque, palabra y glifos. <strong>Cada tarjeta tiene un botón para verla aplicada a la página de muestra entera.</strong> El logotipo del remolque y del food truck sigue en Fraunces hasta que elijas: el cambio de familia afecta a titulares y textos; el logotipo se rehace después.</p>
+      </div>
+      <ul class="jump" aria-label="Ir a cada candidata">
+        <li><a href="#fraunces"><i>A</i> Fraunces <span>· actual</span></a></li>
+        <li><a href="#newsreader"><i>B</i> Newsreader</a></li>
+        <li><a href="#caslon"><i>C</i> Libre Caslon Display</a></li>
+        <li><a href="#dmserif"><i>D</i> DM Serif Display</a></li>
+        <li><a href="#bodoni"><i>E</i> Bodoni Moda 760</a></li>
+        <li><a href="#gloock"><i>F</i> Gloock</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="cast">
+      <!-- A · FRAUNCES -->
+      <article class="opt t-fraunces" id="fraunces">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">A</span>
+          <div>
+            <h2 class="opt__name">Fraunces</h2>
+            <p class="opt__meta"><b>Actual</b> · variable (peso, óptica, SOFT, WONK) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Editorial cálida y con guiño. Los remates suaves y el «wonk» le dan personalidad de revista independiente. Es la más simpática de la lista; también la que más se ha visto en webs recientes.</p>
+          <span class="opt__tag opt__tag--ghost">En uso ahora</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Cercana, legible en todos los tamaños, cursiva con mucho carácter y ya montada en logotipo, hoja y web.</p>
+          <p class="verdict no"><b>En contra</b>Tan reconocible como «de moda»: acerca la marca a un tono indie, no al de un club serio.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=fraunces" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <!-- B · NEWSREADER -->
+      <article class="opt t-newsreader" id="newsreader">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">B</span>
+          <div>
+            <h2 class="opt__name">Newsreader</h2>
+            <p class="opt__meta">Variable (peso, óptica 6–72) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Revista de referencia. Serif periodística, sobria y muy elegante, con una cursiva fina que enfatiza sin gritar. Menos decorativa que Fraunces y más seria, sin caer en el clasicismo de club.</p>
+          <span class="opt__tag">Editorial sobria</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Sobria y premium de verdad. Funciona igual de bien en cielo claro que sobre verde bosque. Cursiva auténtica.</p>
+          <p class="verdict no"><b>En contra</b>Menos espectacular en tamaños XXL: el titular impresiona menos que un didone.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=newsreader" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <!-- C · LIBRE CASLON DISPLAY -->
+      <article class="opt t-caslon" id="caslon">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">C</span>
+          <div>
+            <h2 class="opt__name">Libre Caslon Display</h2>
+            <p class="opt__meta">Un solo peso (400) · sin cursiva real · OFL</p>
+          </div>
+          <p class="opt__vibe">La serif inglesa del club. Mayúsculas y minúsculas con mucha autoridad, aire de periódico de referencia y de sala de socios. Es la opción más «seria» de la lista, sin sonar antigua.</p>
+          <span class="opt__tag">Club serio</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Gravedad y gusto clásico inmediatos. El logotipo en Caslon gana muchísimo. Público de golf e inversores lo leen como «marca establecida».</p>
+          <p class="verdict no"><b>En contra</b>Sin cursiva real: las palabras de énfasis solo cambian de color. Pide un diseño más clásico, menos cinematográfico.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=caslon" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <!-- D · DM SERIF DISPLAY -->
+      <article class="opt t-dmserif" id="dmserif">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">D</span>
+          <div>
+            <h2 class="opt__name">DM Serif Display</h2>
+            <p class="opt__meta">Un peso (400) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Didone moderna con cuerpo. Alto contraste pero trazos gruesos, cálida y rotunda; la cursiva tiene mucha personalidad. Es el cartel de cine elegante sin la delgadez de la Bodoni.</p>
+          <span class="opt__tag">Cartel rotundo</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Se lee muy bien sobre oscuro y sobre cielo. Tiene fuerza de cartel y la cursiva es preciosa. Un solo peso simplifica el sistema.</p>
+          <p class="verdict no"><b>En contra</b>Es un único peso: en tamaños pequeños de título (24–28 px) pierde finura. Solo sirve para titulares.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=dmserif" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <!-- E · BODONI MODA 760 -->
+      <article class="opt t-bodoni" id="bodoni">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">E</span>
+          <div>
+            <h2 class="opt__name">Bodoni Moda 760</h2>
+            <p class="opt__meta">Variable (peso 400–900, óptica 6–96) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">La Bodoni de la primera versión, ahora en peso 760 y óptica 96. Recupera el cine clásico y la alta costura con trazos con cuerpo, leíbles sobre verde oscuro y sobre cielo claro.</p>
+          <span class="opt__tag">Cine clásico</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>La más cinematográfica y «de lujo». El contraste didone es inconfundible y la cursiva es espectacular.</p>
+          <p class="verdict no"><b>En contra</b>Los filetes finos siguen desapareciendo en tamaños pequeños y en pantallas de móvil. Pide pesos altos siempre.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=bodoni" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <!-- F · GLOOCK -->
+      <article class="opt t-gloock" id="gloock">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">F</span>
+          <div>
+            <h2 class="opt__name">Gloock</h2>
+            <p class="opt__meta">Un peso (400) · sin cursiva real · OFL</p>
+          </div>
+          <p class="opt__vibe">Serif de cartel con carácter retro. Remates afilados, proporciones altas y un punto setentero que la hace muy reconocible. La más arriesgada y la más «de autor».</p>
+          <span class="opt__tag">Cartel de autor</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Muy distintiva: convierte cada titular en un cartel. Difícil de confundir con otra marca.</p>
+          <p class="verdict no"><b>En contra</b>Sin cursiva real y con un solo peso. Arriesga sonar a destilería o cartel de feria más que a golf premium.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=gloock" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+    </div>
+
+    <section class="pick" aria-labelledby="pick-title">
+      <div>
+        <p class="overline">Mi lectura</p>
+        <h2 id="pick-title">Tres finalistas <em>y una recomendación.</em></h2>
+        <p>Si el objetivo es <strong>seriedad y gusto sin parecer una web de moda</strong>, la apuesta más segura es <strong>Libre Caslon Display</strong> para titulares, con Instrument Sans para todo lo demás y el énfasis resuelto en color. Es la que mejor encaja con un público de golf e inversores exigente.</p>
+        <p>Si quieres mantener la <strong>cursiva con emoción</strong> y un aire más de cine, la mejor relación riesgo/premio es <strong>DM Serif Display</strong>: rotunda, legible y con una cursiva preciosa. <strong>Bodoni Moda 760</strong> es la opción más lujosa si te gusta el contraste didone y aceptas pesos altos. <strong>Newsreader</strong> es la más elegante en contexto oscuro.</p>
+      </div>
+      <ul>
+        <li><b>Si eliges Caslon:</b> GD y palabra se rehacen en Caslon; los énfasis pasan a color oro/bronce sin cursiva.</li>
+        <li><b>Si eliges DM Serif:</b> el logotipo en cursiva gana mucho; el sistema queda en un solo peso.</li>
+        <li><b>Si eliges Bodoni 760 o Newsreader:</b> casi todo el sistema actual se mantiene cambiando familia y pesos.</li>
+        <li><b>Si eliges Gloock:</b> úsala solo en titulares grandes; el resto del sistema no cambia.</li>
+        <li>Sea cual sea, actualizo logotipo, hoja de marca, guía y tokens, y borro las fuentes descartadas.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>GolfDeck · Casting tipográfico · Sesión Continua</span>
+      <span>Golf Anywhere. Llevamos el golf donde está la gente.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -84,3 +84,7 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 - Fonts for pilot 04: Fraunces + Instrument Sans. Bodoni Moda files were removed. Fraunces is also used by `pilots/index.html` and `docs/brand/index.html`.
 - `scene.js` improvements: truck-arrival rig (`intro`), mowed-lawn texture (`fx.turf`), ground and plaza meshes actually added to the world, tapered-limb golfer and crowd builders.
 - Copy voice follows Isra Bravo's structural principles at a sober volume; see `docs/brand/brand-guide.md` section 10.
+
+## Typography casting (Phase 2, round 2)
+
+`pilots/04-sesion-continua/web.html?tipo=<slug>` previews each candidate display face live on the sample page. Slugs: `fraunces` (default), `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`. Overrides live in `pilots/04-sesion-continua/font-options.css`; the comparison board is `docs/brand/tipografias.html`. Candidate fonts are in `pilots/shared/fonts/`.

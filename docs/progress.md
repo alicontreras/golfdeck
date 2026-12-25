@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 1 complete, committed locally, awaiting reviewer feedback.** Phase 3 must not start until the reviewer writes "guía aprobada".
+Phase 2 — refine the chosen direction. **Round 2 complete, committed locally, awaiting the reviewer's typography choice.** Phase 3 must not start until the reviewer writes "guía aprobada".
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25
+2026-12-25 (round 2)
 
 ## Working rules (short)
 
@@ -73,6 +73,29 @@ Read this file first. Stop at the end of phase 1 and each phase 2 round. Spanish
 - [x] Wrote `docs/brand/brand-guide.md` and `docs/brand/index.html`; verified 0 problems and 0 contrast failures.
 - [x] Updated docs (pending, 3d-assets, README, pilots README, AGENTS); commit locally and stop.
 
+## Phase 2, round 2 — typography casting
+
+Reviewer feedback: "vale me gusta pero la tipografía esa no me convence del todo, quiero que me muestres más ejemplos." Only typography was touched; palette, scene, copy, layout and brand guide remain as in round 1.
+
+- Added five display-face candidates plus the current Fraunces, all OFL and self-hosted:
+  - A. Fraunces (current)
+  - B. Newsreader (variable, true italic) — editorial sobria
+  - C. Libre Caslon Display (400, no italic) — club serio
+  - D. DM Serif Display (400, true italic) — cartel rotundo
+  - E. Bodoni Moda 760 (variable, true italic, opsz 96) — cine clásico con cuerpo
+  - F. Gloock (400, no italic) — cartel de autor
+- New casting board `docs/brand/tipografias.html`: intro, jump chips, and one block per candidate showing a mock hero on the golden sky, a caption on forest green, the wordmark lockup mock, a glyph strip, pros/cons and a "Probar en la página" button. Closes with my reading and recommendation (Libre Caslon Display as safest serious option; DM Serif Display as best cinematic option with italic; Bodoni 760 as most luxurious; Newsreader as most elegant on dark).
+- Live preview: `pilots/04-sesion-continua/web.html?tipo=fraunces|newsreader|caslon|dmserif|bodoni|gloock` swaps the display family, weights, optical settings and italic handling through `font-options.css`, and shows a small review pill linking back to the board. Default stays Fraunces. The 3D livery logos stay in Fraunces until a face is chosen (stated on the board).
+- Fonts vendored: Libre Caslon Display, DM Serif Display, Gloock, Bodoni Moda (re-added), all with OFL texts. Newsreader was already vendored.
+- Brand guide (.md and visual) links to the casting page and marks typography as open pending choice.
+
+### Verification (round 2)
+
+- `verify.mjs`: 11 pages (pilots index, 4 sheets, 4 sample pages, brand guide, casting board) × 320/390/768/1440: 0 problems (no overflow, broken links/images, console errors or failed requests).
+- 24 live previews (6 candidates × 4 widths) on `web.html?tipo=`: no overflow, no console errors, `data-tipo` applied, review pill present.
+- Visual review at 1440 of all six casting blocks, cover, recommendation block and mobile cover; live previews checked for Newsreader, Caslon, DM Serif and Bodoni.
+- Tree-shake pending: unused candidates will be removed once the reviewer chooses.
+
 ## Next action
 
-Wait for the reviewer: feedback on round 1. In the round-1 message the sitemap proposal and the single request for contact data, domain and hosting are included. Apply only what the feedback covers; ask for "guía aprobada" before Phase 3.
+Wait for the reviewer to pick a display typeface from the casting board (or ask for more examples). Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.

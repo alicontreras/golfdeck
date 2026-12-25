@@ -1,3 +1,25 @@
+const TIPOS = {
+  fraunces: "Fraunces",
+  newsreader: "Newsreader",
+  caslon: "Libre Caslon Display",
+  dmserif: "DM Serif Display",
+  bodoni: "Bodoni Moda 760",
+  gloock: "Gloock",
+};
+const tipo = new URLSearchParams(window.location.search).get("tipo");
+if (tipo && TIPOS[tipo]) {
+  document.body.dataset.tipo = tipo;
+  if (tipo !== "fraunces") {
+    const badge = document.createElement("a");
+    badge.className = "tipo-badge";
+    badge.href = "../../docs/brand/tipografias.html";
+    badge.target = "_blank";
+    badge.rel = "noopener";
+    badge.textContent = `Tipografía de prueba: ${TIPOS[tipo]} · Cambiar`;
+    document.body.appendChild(badge);
+  }
+}
+
 import { initTrailer } from "../shared/trailer.js";
 
 initTrailer({
