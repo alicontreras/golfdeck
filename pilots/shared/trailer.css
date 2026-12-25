@@ -1,0 +1,108 @@
+/* Shared scroll-trailer mechanics. Pilots style their own overlays and static cards. */
+
+.trailer {
+  position: relative;
+  --trailer-length: 720vh;
+  --progress: 0;
+  --sky: #1b1630;
+}
+
+.trailer__pin {
+  display: none;
+}
+
+.trailer.is-loading .trailer__pin,
+.trailer.is-live .trailer__pin {
+  display: block;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--sky);
+  isolation: isolate;
+}
+
+.trailer.is-live .trailer__pin {
+  position: sticky;
+  top: 0;
+}
+
+.trailer.is-live {
+  height: var(--trailer-length);
+}
+
+.trailer.is-loading .static-stages,
+.trailer.is-live .static-stages {
+  display: none;
+}
+
+.trailer__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: pan-y;
+}
+
+.trailer.is-ready .trailer__canvas {
+  opacity: 1;
+}
+
+.trailer__stages {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  opacity: var(--on, 0);
+  pointer-events: none;
+}
+
+.stage[data-active="true"] {
+  pointer-events: none;
+}
+
+.stage a,
+.stage button {
+  pointer-events: auto;
+}
+
+.stage[data-active="false"] {
+  visibility: hidden;
+}
+
+/* Static fallback: visible by default, hidden while the live scene runs. */
+.static-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trailer.is-static .trailer__pin {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailer__canvas {
+    transition: none;
+  }
+}

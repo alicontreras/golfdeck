@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trailer greybox harness</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="trailer.css">
+  <style>
+    html, body { margin: 0; background: #0e0f14; }
+    .trailer {
+      --sky: linear-gradient(180deg, #141a45 0%, #3c3675 30%, #a04f78 48%, #ff8a52 59%, #ffc07a 62%, #2a1c2e 62.3%, #150f1b 100%);
+    }
+    .stage-copy {
+      position: absolute; left: 44px; bottom: 44px; margin: 0;
+      color: #fff; font: 700 30px "Familjen Grotesk", sans-serif;
+      opacity: var(--on);
+    }
+    .static-stages { padding: 40px; color: #fff; font: 16px "Familjen Grotesk", sans-serif; line-height: 1.6; }
+    .hud { position: absolute; right: 24px; top: 24px; color: #fff; font: 12px "DM Mono", monospace; z-index: 3; }
+  </style>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <section class="trailer" data-trailer>
+    <div class="trailer__pin">
+      <canvas class="trailer__canvas" aria-hidden="true"></canvas>
+      <div class="trailer__stages">
+        <article class="stage" data-stage="1" data-active="true" style="--on:1"><p class="stage-copy">01 · Llega como una caja negra.</p></article>
+        <article class="stage" data-stage="2" data-active="false" style="--on:0"><p class="stage-copy">02 · Se abre. Y ya no es un remolque.</p></article>
+        <article class="stage" data-stage="3" data-active="false" style="--on:0"><p class="stage-copy">03 · Dentro, un campo de golf profesional.</p></article>
+        <article class="stage" data-stage="4" data-active="false" style="--on:0"><p class="stage-copy">04 · Un golpe. La bola vuela en pantalla.</p></article>
+        <article class="stage" data-stage="5" data-active="false" style="--on:0"><p class="stage-copy">05 · La noche se llena.</p></article>
+        <article class="stage" data-stage="6" data-active="false" style="--on:0"><p class="stage-copy">06 · Golf Anywhere.</p></article>
+      </div>
+    </div>
+    <ol class="static-stages">
+      <li>01 · Llega como una caja negra.</li>
+      <li>02 · Se abre. Y ya no es un remolque.</li>
+      <li>03 · Dentro, un campo de golf profesional.</li>
+      <li>04 · Un golpe. La bola vuela en pantalla.</li>
+      <li>05 · La noche se llena.</li>
+      <li>06 · Golf Anywhere.</li>
+    </ol>
+  </section>
+  <script type="module">
+    import { initTrailer } from "./trailer.js";
+    window.__GOLFDECK_DEBUG__ = true;
+    initTrailer({
+      root: document.querySelector("[data-trailer]"),
+      sceneConfig: { palette: { fog: "#7a4a63" } },
+    });
+  </script>
+</body>
+</html>

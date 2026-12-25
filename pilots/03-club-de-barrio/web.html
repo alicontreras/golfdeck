@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfDeck — Club de Barrio · Página de muestra</title>
+  <meta name="description" content="GolfDeck lleva un simulador profesional de golf a tu evento dentro de un remolque que se despliega. Juegos rápidos, competición y liga.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="../shared/trailer.css">
+  <link rel="stylesheet" href="pilot.css">
+  <script type="importmap">{ "imports": { "three": "../shared/vendor/three/three.module.js" } }</script>
+</head>
+<body class="p3 page">
+  <a class="skip" href="#juegos">Saltar al contenido</a>
+
+  <section class="trailer trailer--p3" data-trailer aria-label="Club de Barrio: el remolque de GolfDeck se abre y se convierte en club, conducido por el scroll">
+    <div class="trailer__pin">
+      <div class="p3-sky" aria-hidden="true"></div>
+      <canvas class="trailer__canvas" aria-hidden="true"></canvas>
+      <div class="p3-scrim" aria-hidden="true"></div>
+
+      <header class="p3-nav">
+        <a class="p3-nav__brand" href="index.html" aria-label="GolfDeck — ver la hoja de marca">
+          <img src="logo-lockup-dark.svg" alt="GolfDeck" width="612" height="118">
+        </a>
+        <nav class="p3-nav__links" aria-label="Principal">
+          <a href="index.html">Marca</a>
+          <a href="#juegos">Juegos</a>
+          <a href="#pedir">Pedir</a>
+          <a class="p3-btn p3-btn--yellow p3-btn--sm" href="#pedir">Pide GolfDeck</a>
+        </nav>
+      </header>
+
+      <div class="trailer__stages">
+        <article class="stage stage--hero" data-stage="1" data-active="true" style="--on:1">
+          <div class="p3-hero">
+            <p class="p3-tag"><span>01</span> Llega cerrado. Parece una caja negra.</p>
+            <h1 class="p3-title">Golf<br><span>Anywhere.</span></h1>
+            <p class="p3-sub">Llevamos el golf donde está la gente. Un simulador profesional dentro de un remolque que se despliega en tu evento.</p>
+            <div class="p3-actions">
+              <a class="p3-btn p3-btn--yellow" href="#pedir">Pide GolfDeck para tu evento</a>
+              <button class="p3-btn p3-btn--ghost" type="button" data-goto-stage="2">Ver cómo se abre <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+          <p class="p3-ribbon" aria-hidden="true">Sin sede fija · Golf Anywhere</p>
+        </article>
+
+        <article class="stage stage--line" data-stage="2" data-active="false" style="--on:0">
+          <div class="p3-line-copy">
+            <p class="p3-tag"><span>02</span> Se abre el club</p>
+            <p class="p3-line">Toldo, cubierta y luces. <mark>El club ya está aquí.</mark></p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="3" data-active="false" style="--on:0">
+          <div class="p3-line-copy">
+            <p class="p3-tag"><span>03</span> Dentro del remolque</p>
+            <p class="p3-line">Pantalla, datos y césped. <mark>Fin del mito.</mark></p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="4" data-active="false" style="--on:0">
+          <div class="p3-line-copy">
+            <p class="p3-tag"><span>04</span> Tu primera bola</p>
+            <p class="p3-line">Un golpe. La bola vuela y <mark>la pantalla lo celebra.</mark></p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="5" data-active="false" style="--on:0">
+          <div class="p3-line-copy">
+            <p class="p3-tag"><span>05</span> Hora punta</p>
+            <p class="p3-line">Sofás, farolillos, tortilla y caña. <mark>El club se llena.</mark></p>
+          </div>
+        </article>
+
+        <article class="stage stage--cta" data-stage="6" data-active="false" style="--on:0">
+          <div class="p3-line-copy">
+            <p class="p3-tag"><span>06</span> Golf Anywhere</p>
+            <p class="p3-line p3-line--cta">Pide GolfDeck <mark>para tu evento.</mark></p>
+            <p class="p3-cta-sub">Montamos el club donde lo necesites: simulador, juegos, competición y zona social.</p>
+            <div class="p3-actions">
+              <a class="p3-btn p3-btn--yellow" href="#pedir">Pide GolfDeck para tu evento</a>
+              <button class="p3-btn p3-btn--ghost" type="button" data-goto-stage="1">Volver al principio <span aria-hidden="true">↑</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="p3-hud" aria-hidden="true">
+        <div class="p3-hud__dots">
+          <button type="button" class="p3-hud__dot" data-goto-stage="1" data-stage-dot="1" tabindex="-1">1</button>
+          <button type="button" class="p3-hud__dot" data-goto-stage="2" data-stage-dot="2" tabindex="-1">2</button>
+          <button type="button" class="p3-hud__dot" data-goto-stage="3" data-stage-dot="3" tabindex="-1">3</button>
+          <button type="button" class="p3-hud__dot" data-goto-stage="4" data-stage-dot="4" tabindex="-1">4</button>
+          <button type="button" class="p3-hud__dot" data-goto-stage="5" data-stage-dot="5" tabindex="-1">5</button>
+          <button type="button" class="p3-hud__dot" data-goto-stage="6" data-stage-dot="6" tabindex="-1">6</button>
+        </div>
+        <div class="p3-hud__bar"><span data-progress-bar></span></div>
+      </div>
+    </div>
+
+    <div class="static-stages">
+      <div class="p3-static-top">
+        <img src="logo-lockup-dark.svg" alt="GolfDeck" width="612" height="118">
+        <a class="p3-btn p3-btn--yellow" href="#pedir">Pide GolfDeck para tu evento</a>
+      </div>
+      <p class="p3-static-lead">Golf <span>Anywhere.</span></p>
+      <p class="p3-static-sub">Llevamos el golf donde está la gente.</p>
+      <ol class="p3-static-list">
+        <li><span>1</span><div><strong>Llega cerrado. Parece una caja negra.</strong><p>Un remolque, de pie, con la noche empezando.</p></div></li>
+        <li><span>2</span><div><strong>Se abre el club.</strong><p>El lateral se levanta como toldo, la cubierta y la escalera se despliegan y se encienden las tiras de luz.</p></div></li>
+        <li><span>3</span><div><strong>Pantalla, datos y césped. Fin del mito.</strong><p>Pantalla de impacto, pantallas de datos, zona de golpeo, proyector y golf bag.</p></div></li>
+        <li><span>4</span><div><strong>Un golpe y la pantalla lo celebra.</strong><p>El jugador golpea y la bola vuela por la pantalla con sus datos en tiempo real.</p></div></li>
+        <li><span>5</span><div><strong>Sofás, farolillos, tortilla y caña.</strong><p>La gente ocupa la zona social y el food truck de tortilla enciende su ventana.</p></div></li>
+        <li><span>6</span><div><strong>Golf Anywhere.</strong><p>El club está completo. Pide GolfDeck para tu evento.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <main>
+    <div class="p3-marquee" aria-hidden="true">
+      <div class="p3-marquee__track">
+        <span>Juega</span><i>◆</i><span>Gana</span><i>◆</i><span>Repite</span><i>◆</i><span>Golf Anywhere</span><i>◆</i><span>Sin sede fija</span><i>◆</i>
+        <span>Juega</span><i>◆</i><span>Gana</span><i>◆</i><span>Repite</span><i>◆</i><span>Golf Anywhere</span><i>◆</i><span>Sin sede fija</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="p3-section" id="juegos" aria-labelledby="games-title">
+      <header class="p3-head">
+        <div>
+          <p class="p3-eyebrow p3-eyebrow--blue"><span aria-hidden="true">◆</span> Juegos y formatos</p>
+          <h2 id="games-title" class="p3-h2">Juega. Gana.<br><span>Repite.</span></h2>
+        </div>
+        <p class="p3-lede">Cinco juegos de alta rotación para que nadie se quede mirando. Uno a tres minutos por persona, relevo rápido y la siguiente bola ya está en el tee. Si nunca has cogido un palo, mejor: aquí se viene a probar.</p>
+      </header>
+
+      <div class="p3-board" role="table" aria-label="Juegos rápidos: bolas, duración y personas por hora">
+        <div class="p3-board__head" role="row">
+          <span role="columnheader">Nº</span>
+          <span role="columnheader">Juego</span>
+          <span role="columnheader">Bolas y duración</span>
+          <span role="columnheader">Personas / hora</span>
+        </div>
+        <div class="p3-board__row" role="row" style="--tilt:-1.1deg">
+          <span class="p3-board__num" role="cell">01</span>
+          <span class="p3-board__name" role="cell">Long Drive</span>
+          <span role="cell">2–4 bolas · 2–4 min</span>
+          <span class="p3-board__stat" role="cell">15–30</span>
+        </div>
+        <div class="p3-board__row" role="row" style="--tilt:0.7deg">
+          <span class="p3-board__num" role="cell">02</span>
+          <span class="p3-board__name" role="cell">Closest to the Pin</span>
+          <span role="cell">3 bolas · 2–3 min</span>
+          <span class="p3-board__stat" role="cell">20–25</span>
+        </div>
+        <div class="p3-board__row" role="row" style="--tilt:-0.6deg">
+          <span class="p3-board__num" role="cell">03</span>
+          <span class="p3-board__name" role="cell">Hoyo en Uno</span>
+          <span role="cell">1 bola · 45–60 s</span>
+          <span class="p3-board__stat" role="cell">50–60</span>
+        </div>
+        <div class="p3-board__row" role="row" style="--tilt:1deg">
+          <span class="p3-board__num" role="cell">04</span>
+          <span class="p3-board__name" role="cell">Ruleta de la Suerte</span>
+          <span role="cell">Mini-reto · 1–3 min</span>
+          <span class="p3-board__stat" role="cell">20–25</span>
+        </div>
+        <div class="p3-board__row" role="row" style="--tilt:-0.8deg">
+          <span class="p3-board__num" role="cell">05</span>
+          <span class="p3-board__name" role="cell">Diana de Precisión</span>
+          <span role="cell">3 bolas · 2–3 min</span>
+          <span class="p3-board__stat" role="cell">20–25</span>
+        </div>
+      </div>
+      <p class="p3-note">Tiempos orientativos: se ajustan al nivel, la afluencia y el formato de cada evento.</p>
+
+      <div class="p3-formats">
+        <article class="p3-card p3-card--yellow">
+          <p class="p3-card__tag">Competición · 3–25 min</p>
+          <h3>Torneo 2 vs 2 y Long Drive <em>en modo evento</em>.</h3>
+          <p>Match play rápido por parejas con cuadro eliminatorio: 15–25 minutos por partido. En modo evento, dos bolas por persona y unos 30 participantes por hora.</p>
+        </article>
+        <article class="p3-card p3-card--cream">
+          <p class="p3-card__tag">Liga GolfDeck · Temporada</p>
+          <h3>Varias jornadas, ranking y <em>premio final</em>.</h3>
+          <p>La Liga GolfDeck alarga la competición toda la temporada: ranking acumulado y premio final. Para empresas, clubes y patrocinadores que quieren revancha.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="p3-kits" aria-labelledby="kits-title">
+      <header class="p3-kits__head">
+        <p class="p3-eyebrow"><span aria-hidden="true">◆</span> Personalización de marca</p>
+        <h2 id="kits-title" class="p3-h2 p3-h2--light">La misma unidad,<br><span class="p3-hl-red">infinitas equipaciones.</span></h2>
+        <p class="p3-kits__intro">Vestimos el club con tus colores: exterior, pantallas, juegos, premios, zona social y contenido. La misma unidad, tu marca.</p>
+      </header>
+      <ul class="p3-kits__grid">
+        <li><strong>Exterior</strong><span class="p3-kit__desc">Vinilado, colores y presencia de marca en el remolque.</span></li>
+        <li><strong>Entorno digital</strong><span class="p3-kit__desc">Pantallas, leaderboard, naming y gráficas.</span></li>
+        <li><strong>Experiencia</strong><span class="p3-kit__desc">Elección de juegos y formato.</span></li>
+        <li><strong>Premios</strong><span class="p3-kit__desc">Producto, merchandising y sorteos.</span></li>
+        <li><strong>Zona social</strong><span class="p3-kit__desc">Hospitality, mobiliario, comida y bebida.</span></li>
+        <li><strong>Contenido</strong><span class="p3-kit__desc">Foto, vídeo, redes sociales y captación.</span></li>
+      </ul>
+      <div class="p3-kit-examples">
+        <p>Equipaciones de ejemplo (marcas ficticias):</p>
+        <ul>
+          <li style="--tilt:-2deg">Nórdica FM</li>
+          <li style="--tilt:1.5deg">Kilo Burger</li>
+          <li style="--tilt:-1deg">Club Alameda</li>
+        </ul>
+      </div>
+      <p class="p3-truckline"><strong>¿Y la comida?</strong> Food truck de tortilla con tres grifos de cerveza y zona social, cuando el evento lo pide: torneos y clubes, empresas, fan zones y activaciones de marca.</p>
+    </section>
+
+    <section class="p3-cta" id="pedir" aria-labelledby="cta-title">
+      <div class="p3-cta__star" aria-hidden="true">
+        <svg viewBox="0 0 96 96"><path d="M48 2 L58 32 L86 16 L68 42 L96 50 L66 56 L80 86 L54 66 L48 96 L42 66 L16 86 L30 56 L0 50 L28 42 L10 16 L38 32 Z" fill="currentColor"/></svg>
+      </div>
+      <p class="p3-eyebrow p3-eyebrow--light"><span aria-hidden="true">◆</span> Pedir GolfDeck</p>
+      <h2 id="cta-title" class="p3-cta__title">Pide GolfDeck<br><span>para tu evento.</span></h2>
+      <div class="p3-cta__cols">
+        <p class="p3-cta__text">Cuéntanos qué evento tienes en mente: tipo de evento, ciudad, fecha aproximada y aforo previsto. Te contestamos con la configuración que mejor encaja y las formas de contratación posibles.</p>
+        <div class="p3-cta__action">
+          <a class="p3-btn p3-btn--yellow p3-btn--lg" href="mailto:%5BEMAIL_CONTACTO%5D?subject=GolfDeck%20para%20mi%20evento">Escríbenos y pide propuesta <span aria-hidden="true">→</span></a>
+          <dl class="p3-contact">
+            <div><dt>Email</dt><dd>[EMAIL_CONTACTO]</dd></div>
+            <div><dt>Teléfono</dt><dd>[TELEFONO]</dd></div>
+            <div><dt>Base</dt><dd>Madrid</dd></div>
+          </dl>
+        </div>
+      </div>
+      <ul class="p3-ways">
+        <li><span>01</span><strong>Acuerdo anual</strong><p>Varias activaciones al año.</p></li>
+        <li><span>02</span><strong>Por evento</strong><p>Un fee por activación.</p></li>
+        <li><span>03</span><strong>Patrocinado</strong><p>Marca + GolfDeck + organizador.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="p3-footer">
+    <div>
+      <img src="logo-lockup-dark.svg" alt="GolfDeck" width="612" height="118">
+      <p>Golf Anywhere. Llevamos el golf donde está la gente.</p>
+    </div>
+    <div class="p3-footer__meta">
+      <p>[RAZON_SOCIAL] · [CIF] · Madrid</p>
+      <p><a href="index.html">Hoja de marca</a> · <a href="../index.html">Todos los pilots</a></p>
+      <p>Pilot 03 · Club de Barrio — Fase 1</p>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

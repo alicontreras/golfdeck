@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfDeck — Hora Dorada · Página de muestra</title>
+  <meta name="description" content="GolfDeck lleva un simulador profesional de golf a tu evento dentro de un remolque que se despliega. Juegos rápidos, competición, liga y food truck opcional.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="../shared/trailer.css">
+  <link rel="stylesheet" href="pilot.css">
+  <script type="importmap">{ "imports": { "three": "../shared/vendor/three/three.module.js" } }</script>
+</head>
+<body class="p2 page">
+  <a class="skip" href="#juegos">Saltar al contenido</a>
+
+  <section class="trailer trailer--p2" data-trailer aria-label="Hora Dorada: el remolque de GolfDeck se abre y se convierte en festival, conducido por el scroll">
+    <div class="trailer__pin">
+      <div class="p2-sky" aria-hidden="true"></div>
+      <canvas class="trailer__canvas" aria-hidden="true"></canvas>
+      <div class="p2-scrim" aria-hidden="true"></div>
+
+      <header class="p2-nav">
+        <a class="p2-nav__brand" href="index.html" aria-label="GolfDeck — ver la hoja de marca"><img src="logo-lockup-dark.svg" alt="GolfDeck" width="529" height="114"></a>
+        <nav class="p2-nav__links" aria-label="Principal">
+          <a href="index.html">Marca</a>
+          <a href="#juegos">Juegos</a>
+          <a href="#pedir">Pedir</a>
+          <a class="p2-pill p2-pill--small" href="#pedir">Pide GolfDeck</a>
+        </nav>
+      </header>
+
+      <div class="trailer__stages">
+        <article class="stage stage--hero" data-stage="1" data-active="true" style="--on:1">
+          <div class="p2-hero">
+            <p class="p2-kicker"><span>01</span> Todo empieza con una caja negra.</p>
+            <h1 class="p2-title">Golf<br><em>Anywhere.</em></h1>
+            <p class="p2-sub">Llevamos el golf donde está la gente. Un simulador profesional llega en remolque y, al abrirse, se convierte en tu evento.</p>
+            <div class="p2-actions">
+              <a class="p2-pill" href="#pedir">Pide GolfDeck para tu evento</a>
+              <button class="p2-ghost" type="button" data-goto-stage="2">Asómate a la hora dorada <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="2" data-active="false" style="--on:0">
+          <div class="p2-line-copy">
+            <p class="p2-kicker"><span>02</span> El remolque se abre</p>
+            <p class="p2-line">El lateral sube: toldo, cubierta y <em>luz cálida</em>.</p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="3" data-active="false" style="--on:0">
+          <div class="p2-line-copy">
+            <p class="p2-kicker"><span>03</span> El simulador</p>
+            <p class="p2-line">Dentro te espera un campo de golf <em>con datos en tiempo real</em>.</p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="4" data-active="false" style="--on:0">
+          <div class="p2-line-copy">
+            <p class="p2-kicker"><span>04</span> El golpe</p>
+            <p class="p2-line">Un golpe. La bola vuela y <em>la pantalla lo cuenta</em>.</p>
+          </div>
+        </article>
+
+        <article class="stage stage--line" data-stage="5" data-active="false" style="--on:0">
+          <div class="p2-line-copy">
+            <p class="p2-kicker"><span>05</span> La hora dorada</p>
+            <p class="p2-line">Sofás, luces, tortilla y <em>cerveza fría</em>.</p>
+          </div>
+        </article>
+
+        <article class="stage stage--cta" data-stage="6" data-active="false" style="--on:0">
+          <div class="p2-line-copy">
+            <p class="p2-kicker"><span>06</span> Golf Anywhere</p>
+            <p class="p2-line p2-line--cta">Pide GolfDeck <em>para tu evento</em>.</p>
+            <p class="p2-cta-sub">Cuéntanos qué tienes en mente y preparamos la puesta de largo: simulador, juegos y zona social.</p>
+            <div class="p2-actions">
+              <a class="p2-pill" href="#pedir">Pide GolfDeck para tu evento</a>
+              <button class="p2-ghost" type="button" data-goto-stage="1">Volver a empezar <span aria-hidden="true">↑</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="p2-hud" aria-hidden="true">
+        <div class="p2-hud__arcs">
+          <button type="button" class="p2-hud__dot" data-goto-stage="1" data-stage-dot="1" tabindex="-1">01</button>
+          <button type="button" class="p2-hud__dot" data-goto-stage="2" data-stage-dot="2" tabindex="-1">02</button>
+          <button type="button" class="p2-hud__dot" data-goto-stage="3" data-stage-dot="3" tabindex="-1">03</button>
+          <button type="button" class="p2-hud__dot" data-goto-stage="4" data-stage-dot="4" tabindex="-1">04</button>
+          <button type="button" class="p2-hud__dot" data-goto-stage="5" data-stage-dot="5" tabindex="-1">05</button>
+          <button type="button" class="p2-hud__dot" data-goto-stage="6" data-stage-dot="6" tabindex="-1">06</button>
+        </div>
+        <div class="p2-hud__bar"><span data-progress-bar></span></div>
+      </div>
+    </div>
+
+    <div class="static-stages">
+      <div class="p2-static-top">
+        <img src="logo-lockup-dark.svg" alt="GolfDeck" width="529" height="114">
+        <a class="p2-pill" href="#pedir">Pide GolfDeck para tu evento</a>
+      </div>
+      <p class="p2-static-lead">Golf <em>Anywhere.</em></p>
+      <p class="p2-static-sub">Llevamos el golf donde está la gente.</p>
+      <ol class="p2-static-list">
+        <li><span>01</span><div><strong>Todo empieza con una caja negra.</strong><p>Un remolque cerrado, de pie, al caer la tarde.</p></div></li>
+        <li><span>02</span><div><strong>El lateral sube.</strong><p>Se vuelve toldo, la cubierta y la escalera se despliegan y las tiras de luz se encienden.</p></div></li>
+        <li><span>03</span><div><strong>Dentro, el campo.</strong><p>Pantalla de impacto, pantallas de datos, zona de golpeo con césped técnico, proyector y golf bag.</p></div></li>
+        <li><span>04</span><div><strong>Un golpe y la pantalla lo cuenta.</strong><p>El jugador golpea y la trayectoria vuela por la pantalla con sus datos en tiempo real.</p></div></li>
+        <li><span>05</span><div><strong>Sofás, luces, tortilla y cerveza fría.</strong><p>La noche se llena de gente, mesas bajas, farolillos, plantas y el food truck.</p></div></li>
+        <li><span>06</span><div><strong>Golf Anywhere.</strong><p>El festival está completo. Pide GolfDeck para tu evento.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <main>
+    <div class="p2-band">
+      <p class="p2-band__claim">Golf Anywhere. <em>Llevamos el golf donde está la gente.</em></p>
+    </div>
+
+    <section class="p2-section p2-games" id="juegos" aria-labelledby="games-title">
+      <header class="p2-games__head">
+        <p class="p2-eyebrow">Juegos y formatos</p>
+        <h2 id="games-title">Empieza a jugar <em>en un minuto</em>.</h2>
+        <p class="p2-lede">Cinco juegos pensados para que nadie espere de pie: se juega en uno a tres minutos, se pasa el relevo y entra la siguiente persona. Da igual si es la primera vez que coges un palo.</p>
+      </header>
+
+      <ol class="p2-menu">
+        <li>
+          <span class="p2-menu__num">01</span>
+          <div class="p2-menu__game"><strong>Long Drive</strong><span>2–4 bolas · 2–4 min</span></div>
+          <div class="p2-menu__rate"><strong>15–30</strong><span>personas / hora</span></div>
+        </li>
+        <li>
+          <span class="p2-menu__num">02</span>
+          <div class="p2-menu__game"><strong>Closest to the Pin</strong><span>3 bolas · 2–3 min</span></div>
+          <div class="p2-menu__rate"><strong>20–25</strong><span>personas / hora</span></div>
+        </li>
+        <li>
+          <span class="p2-menu__num">03</span>
+          <div class="p2-menu__game"><strong>Hoyo en Uno</strong><span>1 bola · 45–60 s</span></div>
+          <div class="p2-menu__rate"><strong>50–60</strong><span>personas / hora</span></div>
+        </li>
+        <li>
+          <span class="p2-menu__num">04</span>
+          <div class="p2-menu__game"><strong>Ruleta de la Suerte</strong><span>Mini-reto · 1–3 min</span></div>
+          <div class="p2-menu__rate"><strong>20–25</strong><span>personas / hora</span></div>
+        </li>
+        <li>
+          <span class="p2-menu__num">05</span>
+          <div class="p2-menu__game"><strong>Diana de Precisión</strong><span>3 bolas · 2–3 min</span></div>
+          <div class="p2-menu__rate"><strong>20–25</strong><span>personas / hora</span></div>
+        </li>
+      </ol>
+      <p class="p2-note">Los tiempos son orientativos y se ajustan al nivel, la afluencia y el formato de cada evento.</p>
+
+      <div class="p2-formats">
+        <article>
+          <p class="p2-eyebrow">Competición · 3–25 min</p>
+          <h3>Torneo 2 vs 2 y Long Drive <em>en modo evento</em>.</h3>
+          <p>Match play rápido por parejas con cuadro eliminatorio: 15–25 minutos por partido. En modo evento, dos bolas por persona y unos 30 participantes por hora.</p>
+        </article>
+        <article>
+          <p class="p2-eyebrow">Liga GolfDeck · Temporada</p>
+          <h3>Varias jornadas, un ranking <em>y un premio final</em>.</h3>
+          <p>La Liga GolfDeck reparte la competición a lo largo de la temporada, con ranking acumulado y premio final. Pensada para empresas, clubes y patrocinadores.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="p2-truck" aria-labelledby="truck-title">
+      <div class="p2-truck__copy">
+        <p class="p2-eyebrow">Food truck opcional</p>
+        <h2 id="truck-title">La sobremesa <em>también juega</em>.</h2>
+        <p>Food truck de tortilla con tres grifos de cerveza y zona social. Se activa solo cuando aporta valor: torneos y clubes, empresas, fan zones y activaciones de marca.</p>
+      </div>
+      <ul class="p2-truck__list" aria-label="Lo que añade el food truck">
+        <li><span>01</span>Tortilla</li>
+        <li><span>02</span>Tres grifos de cerveza</li>
+        <li><span>03</span>Zona social</li>
+      </ul>
+    </section>
+
+    <section class="p2-section p2-custom" aria-labelledby="custom-title">
+      <header class="p2-custom__head">
+        <p class="p2-eyebrow">Personalización de marca</p>
+        <h2 id="custom-title">La misma unidad, <em>infinitas activaciones</em>.</h2>
+      </header>
+      <ul class="p2-custom__grid">
+        <li><strong>Exterior</strong><span>Vinilado, colores y presencia de marca.</span></li>
+        <li><strong>Entorno digital</strong><span>Pantallas, leaderboard, naming y gráficas.</span></li>
+        <li><strong>Experiencia</strong><span>Elección de juegos y formato.</span></li>
+        <li><strong>Premios</strong><span>Producto, merchandising y sorteos.</span></li>
+        <li><strong>Zona social</strong><span>Hospitality, mobiliario, comida y bebida.</span></li>
+        <li><strong>Contenido</strong><span>Foto, vídeo, redes sociales y captación.</span></li>
+      </ul>
+      <p class="p2-custom__note">Ejemplos ficticios de personalización: <span>Nórdica FM</span> <span>Kilo Burger</span> <span>Club Alameda</span> — marcas inventadas para mostrar el concepto.</p>
+    </section>
+
+    <section class="p2-cta" id="pedir" aria-labelledby="cta-title">
+      <div class="p2-cta__sun" aria-hidden="true"></div>
+      <div class="p2-cta__inner">
+        <div class="p2-cta__head">
+          <p class="p2-eyebrow p2-eyebrow--light">Pedir GolfDeck</p>
+          <h2 id="cta-title">Pide GolfDeck <em>para tu evento</em>.</h2>
+        </div>
+        <div class="p2-cta__side">
+          <p class="p2-cta__text">Cuéntanos qué evento tienes en mente: tipo de evento, ciudad, fecha aproximada y aforo previsto. Te respondemos con la configuración que mejor encaja y con las formas de contratación posibles.</p>
+          <div class="p2-cta__actions">
+            <a class="p2-pill p2-pill--butter" href="mailto:%5BEMAIL_CONTACTO%5D?subject=GolfDeck%20para%20mi%20evento">Escríbenos y pide propuesta <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="p2-contact">
+            <div><dt>Email</dt><dd>[EMAIL_CONTACTO]</dd></div>
+            <div><dt>Teléfono</dt><dd>[TELEFONO]</dd></div>
+            <div><dt>Base</dt><dd>Madrid</dd></div>
+          </dl>
+        </div>
+        <ul class="p2-ways" aria-label="Formas de contratación">
+          <li><span>01</span><strong>Acuerdo anual</strong><p>Varias activaciones a lo largo del año con la misma unidad y tu marca.</p></li>
+          <li><span>02</span><strong>Por evento</strong><p>Una activación puntual con un fee por evento.</p></li>
+          <li><span>03</span><strong>Patrocinado</strong><p>Tu marca, GolfDeck y el organizador suman fuerzas.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p2-footer">
+    <div>
+      <img src="logo-lockup-light.svg" alt="GolfDeck" width="529" height="114">
+      <p>Golf Anywhere. Llevamos el golf donde está la gente.</p>
+    </div>
+    <div class="p2-footer__meta">
+      <p>[RAZON_SOCIAL] · [CIF] · Madrid</p>
+      <p><a href="index.html">Hoja de marca</a> · <a href="../index.html">Todos los pilots</a></p>
+      <p>Pilot 02 · Hora Dorada — Fase 1</p>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

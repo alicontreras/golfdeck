@@ -1,0 +1,106 @@
+/* Shared "logo family" strip used on the four brand sheets:
+   lockup on light, symbol light/dark, wordmark light/dark, favicon at 32 and 16 px. */
+
+.logo-family {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.05fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.logo-tile {
+  margin: 0;
+  min-width: 0;
+  min-height: 66px;
+  padding: 6px 7px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1.5px solid var(--lf-border, rgba(20, 17, 15, 0.35));
+  background: var(--lf-tile, transparent);
+}
+
+.logo-tile img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: 22px;
+  object-fit: contain;
+}
+
+.logo-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+.logo-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  min-width: 0;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.logo-chip--light {
+  background: var(--lf-light, #f2ede3);
+  color: var(--lf-ink, #14110f);
+}
+
+.logo-chip--dark {
+  background: var(--lf-dark, #14110f);
+}
+
+.logo-chip img {
+  height: 21px;
+  width: auto;
+}
+
+.logo-chip img.is-wm {
+  height: 14px;
+}
+
+.logo-chip img.is-fav {
+  height: 16px;
+  width: 16px;
+}
+
+.logo-chip img.is-fav32 {
+  height: 32px;
+  width: 32px;
+}
+
+.logo-chip--lock img.logo-tile__lock {
+  height: 26px;
+}
+
+.logo-chip--lock {
+  min-height: 32px;
+}
+
+.logo-chip--lock img {
+  height: 26px;
+}
+
+.logo-tile figcaption {
+  font: 500 9.5px/1.15 var(--lf-mono, "JetBrains Mono", ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.logo-tile figcaption strong {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@media (max-width: 520px) {
+  .logo-family {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesión Continua — GolfDeck · Identidad 04/04</title>
+  <meta name="description" content="Propuesta de identidad para GolfDeck: Sesión Continua. El espectáculo nocturno que convierte cualquier sitio en el plan de la noche.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="../shared/fonts.css">
+  <link rel="stylesheet" href="../shared/logo-family.css">
+  <link rel="stylesheet" href="pilot.css">
+</head>
+<body class="p4 sheet">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="p4-brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="p4-sheet-top">
+    <p class="p4-credit">GolfDeck presenta · Identidad <strong>04 / 04</strong> · Sesión Continua</p>
+    <nav class="p4-sheet-top__nav" aria-label="Navegación de la propuesta">
+      <a class="p4-credit-link" href="../index.html">← Todos los pilots</a>
+      <a class="p4-btn p4-btn--sm" href="web.html">Ver página de muestra <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="p4-sheet-main">
+    <section class="p4-sheet-hero" aria-labelledby="dir-title">
+      <p class="p4-overline">Dirección 04 — Identidad</p>
+      <h1 id="dir-title">Sesión <em>Continua</em></h1>
+      <p class="p4-concept"><strong>Concepto.</strong> GolfDeck es el espectáculo nocturno que convierte cualquier sitio en el plan de la noche: una pantalla que brilla, una bola que sale del marco y una sesión que no quiere acabar.</p>
+    </section>
+
+    <section class="p4-band" aria-label="Sistema de marca">
+      <article class="p4-cell">
+        <h2 class="p4-cell-title"><span>01</span> Paleta</h2>
+        <ul class="p4-swatches">
+          <li><i style="--c:#0C0F26"></i><strong>Azul medianoche</strong><code>#0C0F26</code><em>Fondo principal.</em></li>
+          <li><i style="--c:#05060F"></i><strong>Negro butaca</strong><code>#05060F</code><em>Fondos y contraste.</em></li>
+          <li><i style="--c:#D7FF52"></i><strong>Lima pantalla</strong><code>#D7FF52</code><em>CTA, foco, datos.</em></li>
+          <li><i style="--c:#FFC46B"></i><strong>Ámbar bombilla</strong><code>#FFC46B</code><em>Luz cálida y detalles.</em></li>
+          <li><i style="--c:#E9E7F5"></i><strong>Blanco pantalla</strong><code>#E9E7F5</code><em>Texto principal.</em></li>
+        </ul>
+      </article>
+
+      <article class="p4-cell">
+        <h2 class="p4-cell-title"><span>02</span> Tipografía</h2>
+        <p class="p4-aa" aria-hidden="true">Aa <em>Aa</em></p>
+        <p class="p4-type-name">Bodoni Moda <span>titulares didone en cursiva, como un rótulo de cine</span></p>
+        <p class="p4-type-text">Contraste extremo entre trazo grueso y filete. La cursiva da emoción; la redonda, peso de cartel.</p>
+        <p class="p4-type-name">Instrument Sans <span>400–600 · texto, créditos y botones</span></p>
+        <p class="p4-type-text">Neutra y precisa para todo lo que no es titular.</p>
+      </article>
+
+      <article class="p4-cell">
+        <h2 class="p4-cell-title"><span>03</span> Elemento gráfico</h2>
+        <svg class="p4-motif" viewBox="0 0 240 110" role="img" aria-label="El haz: una trayectoria de bola que sale de la pantalla y un punto de luz que la proyecta.">
+          <defs>
+            <linearGradient id="p4beam" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FFC46B" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#D7FF52" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="14,96 150,8 228,8 60,96" fill="url(#p4beam)"/>
+          <circle cx="38" cy="72" r="24" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M22 84 Q68 12 150 26" fill="none" stroke="#D7FF52" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="150" cy="26" r="5.5" fill="#D7FF52"/>
+          <circle cx="22" cy="84" r="3.5" fill="#FFC46B"/>
+          <g stroke="currentColor" stroke-width="2" fill="none" opacity=".8">
+            <path d="M196 24 V96"/><path d="M196 24 L186 34 M196 24 L206 34"/>
+          </g>
+        </svg>
+        <p class="p4-cell-text"><strong>El haz, el marco y la trayectoria.</strong> Un haz de luz que abre secciones, marcas de encuadre en las esquinas y una parábola que se escapa del círculo. La bola siempre sale de la pantalla.</p>
+      </article>
+
+      <article class="p4-cell">
+        <h2 class="p4-cell-title"><span>04</span> Movimiento</h2>
+        <p class="p4-motion-lead">Fundido y travelling.</p>
+        <p class="p4-cell-text">La luz <strong>se enciende por fundido</strong>; los títulos aparecen como créditos que se enfocan; la cámara acompaña con un travelling suave y el scroll siempre puede rebobinarse.</p>
+        <ul class="p4-motion-list">
+          <li><span>Curva</span><code>cubic-bezier(0.22, 1, 0.36, 1)</code></li>
+          <li><span>Fundido</span><code>900 ms</code></li>
+          <li><span>Scroll</span><code>reversible · con inercia</code></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="p4-sheet-bottom" aria-label="Logotipo y tono de voz">
+      <div class="p4-logo-col">
+        <div class="p4-logo-card">
+          <img class="p4-logo-card__main" src="logo-lockup-dark.svg" alt="GolfDeck: monograma GD en cursiva con punto lima y palabra GolfDeck, versión para fondo oscuro">
+          <p class="p4-logo-cap"><span>Logotipo principal</span><span>Lockup · GD + palabra</span></p>
+        </div>
+        <div class="logo-family p4-family" role="group" aria-label="Familia de logotipo: versiones claro y oscuro, símbolo, palabra y favicon">
+          <figure class="logo-tile">
+            <span class="logo-chip logo-chip--light logo-chip--lock"><img src="logo-lockup-light.svg" alt="Logotipo GolfDeck sobre fondo claro"></span>
+            <figcaption>Lockup · <strong>claro</strong></figcaption>
+          </figure>
+          <figure class="logo-tile">
+            <span class="logo-split">
+              <span class="logo-chip logo-chip--light"><img src="logo-symbol-light.svg" alt="Símbolo sobre fondo claro"></span>
+              <span class="logo-chip logo-chip--dark"><img src="logo-symbol-dark.svg" alt="Símbolo sobre fondo oscuro"></span>
+            </span>
+            <figcaption>Símbolo</figcaption>
+          </figure>
+          <figure class="logo-tile">
+            <span class="logo-split">
+              <span class="logo-chip logo-chip--light"><img class="is-wm" src="logo-wordmark-light.svg" alt="Palabra GolfDeck sobre fondo claro"></span>
+              <span class="logo-chip logo-chip--dark"><img class="is-wm" src="logo-wordmark-dark.svg" alt="Palabra GolfDeck sobre fondo oscuro"></span>
+            </span>
+            <figcaption>Palabra</figcaption>
+          </figure>
+          <figure class="logo-tile">
+            <span class="logo-split">
+              <span class="logo-chip logo-chip--light"><img class="is-fav32" src="favicon.svg" alt="Favicon a 32 píxeles"><img class="is-fav" src="favicon.svg" alt="Favicon a 16 píxeles"></span>
+              <span class="logo-chip logo-chip--dark"><img class="is-fav" src="favicon.svg" alt="Favicon a 16 píxeles sobre fondo oscuro"></span>
+            </span>
+            <figcaption>Favicon <strong>32 / 16 px</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="p4-voice">
+        <h2 class="p4-cell-title"><span>05</span> Tono de voz</h2>
+        <p class="p4-voice-text"><strong>Magnético, nocturno y con chispa.</strong> Presentamos la noche como un estreno: expectación, luz y un punto de teatralidad. Nunca prometemos más de lo que hay.</p>
+        <ul class="p4-dodont">
+          <li><span class="yes">Sí</span> «El lateral sube. Se encienden las luces.»</li>
+          <li><span class="no">No</span> «La solución integral para tu evento.»</li>
+        </ul>
+      </div>
+
+      <div class="p4-headlines">
+        <h2 class="p4-cell-title"><span>06</span> Dos titulares de muestra</h2>
+        <p class="p4-headline">La noche empieza cuando <em>se abre la pantalla</em>.</p>
+        <p class="p4-headline">Un campo de golf cabe <em>en cualquier plaza</em>.</p>
+      </div>
+
+      <a class="p4-next" href="web.html" aria-label="Abrir la página de muestra de Sesión Continua">
+        <span class="p4-credit">Página de muestra</span>
+        <strong aria-hidden="true">→</strong>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

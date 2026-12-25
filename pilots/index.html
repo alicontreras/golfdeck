@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfDeck — Fase 1: cuatro direcciones de identidad</title>
+  <meta name="description" content="Cuatro pilotos de identidad y web para GolfDeck: El Despliegue, Hora Dorada, Club de Barrio y Sesión Continua.">
+  <link rel="icon" type="image/svg+xml" href="01-despliegue/favicon.svg">
+  <link rel="stylesheet" href="shared/fonts.css">
+  <style>
+    :root {
+      --bg: #e8e4db;
+      --panel: #f4f1ea;
+      --ink: #17161a;
+      --muted: #5b5860;
+      --line: rgba(23, 22, 26, 0.2);
+      --c1: #ff4d1a;
+      --c2: #d9482a;
+      --c3: #1f3be0;
+      --c4: #0c0f26;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --body: "Familjen Grotesk", system-ui, sans-serif;
+      --serif: "Fraunces", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1280px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header.top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding: 22px 0 14px;
+      border-bottom: 1.5px solid var(--ink);
+      font: 500 11.5px/1.4 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px 56px;
+      align-items: end;
+      padding: clamp(28px, 4.4vw, 56px) 0 clamp(24px, 3vw, 40px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font: 500 11.5px/1.4 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font: 560 clamp(44px, 5.8vw, 86px) / 1 var(--serif);
+      font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #b43a1e;
+    }
+
+    .intro p.lead {
+      margin: 0;
+      max-width: 48ch;
+      font-size: clamp(16px, 1.3vw, 18.5px);
+      line-height: 1.55;
+      color: #3a3840;
+    }
+
+    .intro p.lead strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .howto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin: 0 0 clamp(22px, 3vw, 36px);
+      padding: 0;
+      list-style: none;
+      font: 500 12px/1.4 var(--mono);
+      letter-spacing: 0.03em;
+    }
+
+    .howto li {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.6);
+    }
+
+    .howto strong {
+      font-weight: 600;
+    }
+
+    .pilots {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pilot {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1.05fr) minmax(0, 0.95fr) auto;
+      gap: 18px 28px;
+      align-items: center;
+      padding: 18px 20px 18px 18px;
+      background: var(--panel);
+      border: 1.5px solid var(--ink);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .pilot:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -24px rgba(23, 22, 26, 0.65);
+    }
+
+    .pilot__no {
+      align-self: start;
+      font: 600 13px/1 var(--mono);
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    .pilot__title {
+      margin: 0 0 6px;
+      font: 560 clamp(30px, 3.1vw, 46px) / 1 var(--serif);
+      font-variation-settings: "opsz" 120, "SOFT" 50, "WONK" 1;
+      letter-spacing: -0.015em;
+    }
+
+    .pilot__concept {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 15px;
+      line-height: 1.48;
+      color: #3a3840;
+    }
+
+    .pilot__meta {
+      margin: 8px 0 0;
+      font: 500 10.5px/1.5 var(--mono);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pilot__plate {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 18px 12px;
+      min-width: 0;
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    .pilot__plate img {
+      height: 40px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .pilot__plate--1 {
+      background: #14110f;
+      border: 2px solid #14110f;
+      box-shadow: 5px 5px 0 var(--c1);
+    }
+
+    .pilot__plate--2 {
+      background: #341b24;
+      box-shadow: 5px 5px 0 #f2b84b;
+    }
+
+    .pilot__plate--3 {
+      background: #1f3be0;
+      border: 2px solid #0b1240;
+      box-shadow: 5px 5px 0 #ff5436;
+    }
+
+    .pilot__plate--4 {
+      background: #0c0f26;
+      border: 1px solid rgba(233, 231, 245, 0.22);
+      box-shadow: 5px 5px 0 #d7ff52;
+    }
+
+    .plate__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .plate__row span {
+      font: 500 10px/1.3 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .swatches li {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .pilot__links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+      min-width: 168px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5em;
+      padding: 11px 16px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--panel);
+      font: 600 13.5px/1 var(--body);
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn--line {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn--line:hover {
+      background: var(--ink);
+      color: var(--panel);
+    }
+
+    .compare {
+      margin: clamp(34px, 4.6vw, 64px) 0 clamp(30px, 4vw, 52px);
+    }
+
+    .compare h2 {
+      margin: 0 0 14px;
+      font: 560 clamp(26px, 2.8vw, 38px) / 1.05 var(--serif);
+      font-variation-settings: "opsz" 100, "SOFT" 50, "WONK" 1;
+      letter-spacing: -0.015em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--ink);
+      background: var(--panel);
+    }
+
+    table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    th,
+    td {
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    th:first-child,
+    td:first-child {
+      border-left: 0;
+      width: 138px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    thead th {
+      font: 500 11px/1.3 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: rgba(23, 22, 26, 0.05);
+    }
+
+    thead th strong {
+      display: block;
+      font: 600 15px/1.25 var(--body);
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 2px;
+    }
+
+    tbody th {
+      font: 500 10.5px/1.4 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .note {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 80ch;
+    }
+
+    .note code {
+      font: 500 12.5px var(--mono);
+      background: rgba(23, 22, 26, 0.07);
+      padding: 2px 5px;
+    }
+
+    footer.foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px 24px;
+      flex-wrap: wrap;
+      padding: 18px 0 30px;
+      border-top: 1.5px solid var(--ink);
+      font: 500 11px/1.6 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1020px) {
+      .pilot {
+        grid-template-columns: 40px minmax(0, 1fr) minmax(0, 0.9fr);
+      }
+
+      .pilot__links {
+        grid-column: 2 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .pilot__links .btn {
+        flex: 1 1 160px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .pilot {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px 14px;
+        padding: 14px;
+      }
+
+      .pilot__plate {
+        grid-column: 2;
+      }
+
+      .pilot__links {
+        grid-column: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .pilot,
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <span>GolfDeck · Fase 1 · Cuatro direcciones de identidad</span>
+      <span>Documento de trabajo para revisión</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Elige dirección antes de construir la web definitiva</p>
+        <h1 id="page-title">Cuatro formas de ser <em>GolfDeck</em>.</h1>
+      </div>
+      <p class="lead">Cada piloto trae una <strong>hoja de marca</strong> de una pantalla y una <strong>página de muestra</strong> con el mismo guion: portada con el tráiler que se despliega al hacer scroll, juegos y llamada a la acción. El greybox 3D es compartido; cada dirección cambia luz, color, cielo, tipografía y movimiento.</p>
+    </section>
+
+    <ul class="howto" aria-label="Cómo revisar los pilotos">
+      <li><strong>1.</strong> Abre la hoja de marca y la página de muestra de cada uno.</li>
+      <li><strong>2.</strong> Baja despacio por la portada: el tráiler se despliega en seis etapas.</li>
+      <li><strong>3.</strong> Apunta qué te gusta y qué no de cada dirección. Se pueden mezclar piezas.</li>
+    </ul>
+
+    <section class="pilots" aria-label="Los cuatro pilotos">
+      <article class="pilot">
+        <span class="pilot__no">01</span>
+        <div>
+          <h2 class="pilot__title">El Despliegue</h2>
+          <p class="pilot__concept">Una máquina de precisión que se despliega en fiesta: cartel técnico de taller con la energía de un cartel de festival.</p>
+          <p class="pilot__meta">Naranja señal · Big Shoulders + Barlow + JetBrains Mono · Revelado mecánico</p>
+        </div>
+        <div class="pilot__plate pilot__plate--1">
+          <img src="01-despliegue/logo-lockup-dark.svg" alt="Logotipo de El Despliegue" width="458" height="112">
+          <div class="plate__row">
+            <ul class="swatches" aria-label="Paleta de El Despliegue">
+              <li style="--c:#ff4d1a"></li><li style="--c:#14110f"></li><li style="--c:#f2ede3"></li><li style="--c:#1e6b43"></li><li style="--c:#5b554c"></li>
+            </ul>
+            <span>GD + toldo</span>
+          </div>
+        </div>
+        <div class="pilot__links">
+          <a class="btn" href="01-despliegue/web.html">Página de muestra →</a>
+          <a class="btn btn--line" href="01-despliegue/index.html">Hoja de marca</a>
+        </div>
+      </article>
+
+      <article class="pilot">
+        <span class="pilot__no">02</span>
+        <div>
+          <h2 class="pilot__title">Hora Dorada</h2>
+          <p class="pilot__concept">La mejor hora del día empieza cuando se abre el remolque: hospitalidad cálida, editorial y con un sol partido como firma.</p>
+          <p class="pilot__meta">Crema y teja · Newsreader + Familjen Grotesk · Amanecer lento</p>
+        </div>
+        <div class="pilot__plate pilot__plate--2">
+          <img src="02-hora-dorada/logo-lockup-dark.svg" alt="Logotipo de Hora Dorada" width="440" height="112">
+          <div class="plate__row">
+            <ul class="swatches" aria-label="Paleta de Hora Dorada">
+              <li style="--c:#341b24"></li><li style="--c:#fbf1df"></li><li style="--c:#d9482a"></li><li style="--c:#f2b84b"></li><li style="--c:#5c6a3c"></li>
+            </ul>
+            <span>GD sol partido</span>
+          </div>
+        </div>
+        <div class="pilot__links">
+          <a class="btn" href="02-hora-dorada/web.html">Página de muestra →</a>
+          <a class="btn btn--line" href="02-hora-dorada/index.html">Hoja de marca</a>
+        </div>
+      </article>
+
+      <article class="pilot">
+        <span class="pilot__no">03</span>
+        <div>
+          <h2 class="pilot__title">Club de Barrio</h2>
+          <p class="pilot__concept">El club sin sede fija: el golf se apunta al barrio y se imprime como un cartel risográfico con banderín de socio.</p>
+          <p class="pilot__meta">Azul, amarillo y rojo · Archivo Expanded + DM Mono · Sello y salto</p>
+        </div>
+        <div class="pilot__plate pilot__plate--3">
+          <img src="03-club-de-barrio/logo-lockup-dark.svg" alt="Logotipo de Club de Barrio" width="470" height="118">
+          <div class="plate__row">
+            <ul class="swatches" aria-label="Paleta de Club de Barrio">
+              <li style="--c:#1f3be0"></li><li style="--c:#ffd52e"></li><li style="--c:#ff5436"></li><li style="--c:#f7f1e3"></li><li style="--c:#0b1240"></li>
+            </ul>
+            <span>GD pegatina riso</span>
+          </div>
+        </div>
+        <div class="pilot__links">
+          <a class="btn" href="03-club-de-barrio/web.html">Página de muestra →</a>
+          <a class="btn btn--line" href="03-club-de-barrio/index.html">Hoja de marca</a>
+        </div>
+      </article>
+
+      <article class="pilot">
+        <span class="pilot__no">04</span>
+        <div>
+          <h2 class="pilot__title">Sesión Continua</h2>
+          <p class="pilot__concept">El espectáculo nocturno que convierte cualquier sitio en el plan de la noche: secuencia de título de cine, pantalla encendida y bola que sale del marco.</p>
+          <p class="pilot__meta">Medianoche y lima · Bodoni Moda + Instrument Sans · Fundido y travelling</p>
+        </div>
+        <div class="pilot__plate pilot__plate--4">
+          <img src="04-sesion-continua/logo-lockup-dark.svg" alt="Logotipo de Sesión Continua" width="470" height="118">
+          <div class="plate__row">
+            <ul class="swatches" aria-label="Paleta de Sesión Continua">
+              <li style="--c:#0c0f26"></li><li style="--c:#05060f"></li><li style="--c:#d7ff52"></li><li style="--c:#ffc46b"></li><li style="--c:#e9e7f5"></li>
+            </ul>
+            <span>GD con punto que sale</span>
+          </div>
+        </div>
+        <div class="pilot__links">
+          <a class="btn" href="04-sesion-continua/web.html">Página de muestra →</a>
+          <a class="btn btn--line" href="04-sesion-continua/index.html">Hoja de marca</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">En una vista</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla comparativa de las cuatro direcciones">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Criterio</th>
+              <th scope="col">01 <strong>El Despliegue</strong></th>
+              <th scope="col">02 <strong>Hora Dorada</strong></th>
+              <th scope="col">03 <strong>Club de Barrio</strong></th>
+              <th scope="col">04 <strong>Sesión Continua</strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Concepto</th>
+              <td>Máquina que se despliega en fiesta.</td>
+              <td>La mejor hora del día, hospitalidad al atardecer.</td>
+              <td>El club sin sede fija, de todos.</td>
+              <td>El espectáculo nocturno que se instala donde estés.</td>
+            </tr>
+            <tr>
+              <th scope="row">Símbolo</th>
+              <td>Monograma GD en condensada, con toldo abatido sobre la D y línea de cubierta.</td>
+              <td>Monograma GD geométrico: la G es un arco de sol y la D una cúpula de mantequilla sobre el horizonte.</td>
+              <td>Monograma GD expandido dentro de una pegatina amarilla, con sombra roja desplazada.</td>
+              <td>Monograma GD en didone cursiva con un punto lima que sale de la D.</td>
+            </tr>
+            <tr>
+              <th scope="row">Paleta</th>
+              <td>Naranja señal, negro, papel hueso, verde césped.</td>
+              <td>Crema, ciruela, teja, mantequilla, olivo.</td>
+              <td>Azul club, amarillo, rojo teja, papel riso.</td>
+              <td>Medianoche, negro, lima, ámbar, blanco.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tipografía</th>
+              <td>Big Shoulders 900 + Barlow + JetBrains Mono.</td>
+              <td>Newsreader + Familjen Grotesk.</td>
+              <td>Archivo Expanded 900 + DM Mono.</td>
+              <td>Bodoni Moda + Instrument Sans.</td>
+            </tr>
+            <tr>
+              <th scope="row">Composición</th>
+              <td>Cartel técnico, titulares a la izquierda, retícula y cotas.</td>
+              <td>Editorial cálido con columna lateral derecha, aire y arcos.</td>
+              <td>Bloques de risografía, pegatinas giradas, sombras duras.</td>
+              <td>Encuadre de cine: héroe a la izquierda, subtítulos centrados, taquilla en dos columnas y mucho negro.</td>
+            </tr>
+            <tr>
+              <th scope="row">Movimiento</th>
+              <td>Revelado mecánico con máscaras y subrayados.</td>
+              <td>Aparición de amanecer, sin rebotes.</td>
+              <td>Estampado con rebote corto y sombra que se asienta.</td>
+              <td>Créditos que se enfocan y abren el tracking, travelling suave, barra de progreso.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tono</th>
+              <td>Directo, físico, con orgullo de taller.</td>
+              <td>Cercano, sensorial, anfitrión.</td>
+              <td>Colega, chispeante, sin barreras.</td>
+              <td>Magnético, nocturno, con chispa.</td>
+            </tr>
+            <tr>
+              <th scope="row">Señal en el tráiler</th>
+              <td>Cielo azul-noche con horizonte naranja plano y trama de puntos.</td>
+              <td>Cielo ciruela-terracota-mantequilla, luz cálida y pantalla con campo de verde y cielo azul.</td>
+              <td>Azul eléctrico, bandas amarilla y roja, trama riso y tráiler azul con toldo amarillo.</td>
+              <td>Medianoche, horizonte lima-ámbar, estrellas y acentos lima sobre azul.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Los cuatro pilotos comparten el greybox 3D de <code>pilots/shared/</code> (geometría procedural en Three.js, sin build). Cada uno itera el monograma <strong>GD</strong> a su manera y lo aplica en SVG (símbolo, palabra, lockup claro/oscuro y favicon legible a 16 px) al toldo, la pared del remolque, las bolsas de palos y el food truck. Los datos de contacto son marcadores visibles (<code>[EMAIL_CONTACTO]</code>, <code>[TELEFONO]</code>) a la espera de los datos reales.</p>
+    </section>
+  </div>
+
+  <footer class="foot wrap">
+    <span>GolfDeck · Golf Anywhere. Llevamos el golf donde está la gente.</span>
+    <span>Fase 1 · Revisión de dirección · Madrid</span>
+  </footer>
+</body>
+</html>

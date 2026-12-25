@@ -1,0 +1,77 @@
+# Pilots (Phase 1)
+
+Four identity directions for GolfDeck. Open `index.html` for the comparison page, then each pilot's `index.html` (brand sheet) and `web.html` (sample page).
+
+## Run
+
+From the repository root:
+
+```bash
+python3 -m http.server 4173
+# http://localhost:4173/pilots/
+```
+
+Plain HTML, CSS and JavaScript. No build step, no external network requests. Three.js r188 and all fonts are vendored in `shared/`.
+
+## Shared scroll trailer (`shared/`)
+
+| File | Role |
+|---|---|
+| `trailer.js` | Finds `[data-trailer]`, paints the stage-1 copy immediately, lazy-loads `scene.js` (dynamic import, Three.js via import map), reads native scroll, damps the timeline (5.4/s), sets `--progress`, `--on` and `--p` on stages, handles `data-goto-stage` buttons, falls back to static stages when WebGL is missing, `prefers-reduced-motion` matches or loading fails. |
+| `scene.js` | Builds the whole procedural greybox and runs `update(t, time)`: 6-stage reversible timeline, camera keys, per-pilot palette/light/livery config, canvas screen textures, glow sprites, shadows, adaptive pixel ratio. |
+| `trailer.css` | Track height (`720vh`), sticky pin, canvas fade, stage visibility, static fallback switching. |
+| `logo-family.css` | Shared "logo family" strip used on each brand sheet (lockups, symbol, wordmark, favicon at 32 and 16 px). |
+| `fonts.css` + `fonts/` | Self-hosted OFL fonts with licences. |
+| `vendor/three/` | Three.js r188 module build + `RoundedBoxGeometry` (MIT). |
+| `harness.html` | Minimal dev harness to test the shared scene without a pilot. |
+
+### Scroll timeline
+
+| Stage | Timeline range | What happens |
+|---|---|---|
+| 1 | 0.00–0.13 | Closed trailer alone at dusk. |
+| 2 | 0.13–0.34 | Side panel lifts into an awning (with hydraulic struts), deck unfolds, folding steps lower, LED strips and warm lights turn on. |
+| 3 | 0.34–0.54 | Impact screen unrolls and powers on, side data screens appear, hitting mat unrolls, launch monitor rises, projector drops, two golf bags pop in. |
+| 4 | 0.54–0.72 | Golfer walks in, takes stance, swings (backswing, downswing, follow-through), ball flies to the screen and the flight arc plus data chips draw on the screen. |
+| 5 | 0.72–0.92 | Lounge, tables, lanterns, plants, people and the food truck (rolling in) appear; festoon poles, wires and bulbs string up. |
+| 6 | 0.92–1.00 | Finished festival scene holds; copy hands over to the final call to action. |
+
+Every value is a pure function of timeline progress `t` plus small time-based idle motion (camera drift, dust, people sway, glow flicker), so scrolling backwards reverses the whole scene. Overlay copy lives in real HTML (`article.stage[data-stage="1..6"]`); JS only sets CSS custom properties `--on` (visibility 0..1) and `--p` (local progress) and `data-active`.
+
+### Per-pilot config (`main.js`)
+
+```js
+initTrailer({
+  root: document.querySelector("[data-trailer]"),
+  sceneConfig: {
+    palette: { shell, accent, led, truckWood, ... },
+    light: { exposure, keyColor, key, fillColor, rim, ... },
+    livery: { lockup: "logo-lockup-dark.svg", symbol: "logo-symbol-dark.svg", ... },
+    camera: { keys: [{ t, look, lookP, az, el, fit, fitP, aim, aimP }, ...] },
+  },
+});
+```
+
+`lookP`, `fitP`, `aimP` are optional portrait overrides applied when the canvas aspect is below 0.82.
+
+### Livery
+
+The scene rasterises each pilot's outlined SVG logos on demand and applies them as textures:
+
+- `logo-lockup-dark.svg` on the awning panel (outer face) and the food-truck header.
+- `logo-symbol-dark.svg` on the trailer end wall, the truck side and the pocket of both golf bags.
+
+If no SVG paths are passed, the scene falls back to canvas-rendered wordmark text.
+
+### Fallbacks
+
+- `prefers-reduced-motion: reduce` or no WebGL: `.trailer` gets `.is-static`; the sticky pin is not created and the six stages show as styled static list items (`.static-stages`), which is the default markup without JS.
+- Import or scene failure: same static fallback, no console errors.
+- The headline and CTA of stage 1 are HTML and CSS, so they are visible before Three.js loads.
+
+## Design rules for pilots
+
+- Original logo per pilot, always iterating the letters G and D (symbol, wordmark, light/dark lockups, 16 px favicon).
+- Spanish (Spain) copy in the UI; English in code and repo docs.
+- No purple or blue-to-pink gradients, glassmorphism, purposeless neon, floating blobs, emoji, rows of three identical rounded cards, centred hero by default, the same fade-up on every element, or empty slogans.
+- Each pilot has its own overlay motion driven by `--on` and `--p`: 01 wipe/reveal, 02 blur-to-focus rise, 03 stamp, 04 credits tracking-in.
