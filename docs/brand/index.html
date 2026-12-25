@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GolfDeck — Guía de marca · Sesión Continua</title>
+  <meta name="description" content="Guía de marca de GolfDeck: Sesión Continua. Posicionamiento, logotipo, color, tipografía, movimiento, voz y componentes.">
+  <link rel="icon" type="image/svg+xml" href="../../pilots/04-sesion-continua/favicon.svg">
+  <link rel="stylesheet" href="../../pilots/shared/fonts.css">
+  <style>
+    :root {
+      --bosque: #132a22;
+      --bosque-2: #1b3a2f;
+      --noche: #0b1d17;
+      --crema: #f5eddd;
+      --oro: #c9a24a;
+      --oro-claro: #e2bc72;
+      --bronce: #7d5a1b;
+      --campo: #356a48;
+      --linea: rgba(19, 42, 34, 0.2);
+      --linea-clara: rgba(245, 237, 221, 0.22);
+      --suave: rgba(19, 42, 34, 0.68);
+      --suave-claro: rgba(245, 237, 221, 0.76);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fd: "Fraunces", Georgia, serif;
+      --fb: "Instrument Sans", system-ui, sans-serif;
+      --wonk: "opsz" 144, "SOFT" 50, "WONK" 1;
+      --wonk-mid: "opsz" 72, "SOFT" 40, "WONK" 1;
+      --pad: clamp(20px, 4vw, 64px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--bosque);
+      font-family: var(--fb);
+      font-size: 16.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--oro);
+      color: var(--bosque);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--bronce);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 237, 221, 0.96);
+      border-bottom: 1px solid rgba(19, 42, 34, 0.16);
+    }
+
+    .top__in {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .top img {
+      height: 28px;
+      width: auto;
+    }
+
+    .top nav {
+      display: flex;
+      gap: clamp(8px, 1.25vw, 17px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top nav a {
+      font: 600 10px/1 var(--fb);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 5px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+
+    .top nav a:hover {
+      color: var(--bronce);
+      border-color: var(--oro);
+    }
+
+    /* cover */
+    .cover {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(56px, 9vw, 128px) 0 clamp(48px, 7vw, 96px);
+      background:
+        radial-gradient(circle clamp(44px, 5vw, 76px) at 78% 24%, #fff5de 0 97%, rgba(255, 245, 222, 0) 100%),
+        radial-gradient(40% 36% at 78% 24%, rgba(255, 228, 168, 0.9) 0%, rgba(255, 216, 150, 0.35) 48%, rgba(255, 216, 150, 0) 74%),
+        linear-gradient(180deg, #f2e7d0 0%, #f4daae 26%, #eec489 48%, #e8b475 66%, #3d6b45 66.4%, #2c5538 100%);
+      color: var(--bosque);
+    }
+
+    .overline {
+      margin: 0 0 12px;
+      font: 600 11px/1.4 var(--fb);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .cover .overline {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cover .overline i,
+    .dotsep {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--oro);
+    }
+
+    .cover h1 {
+      margin: 0 0 16px;
+      font-family: var(--fd);
+      font-weight: 620;
+      font-variation-settings: var(--wonk);
+      font-size: clamp(58px, 9vw, 132px);
+      line-height: 0.93;
+      letter-spacing: -0.022em;
+    }
+
+    .cover h1 em {
+      font-style: italic;
+      font-weight: 520;
+      color: var(--bronce);
+    }
+
+    .cover p.lead {
+      margin: 0 0 26px;
+      max-width: 44ch;
+      font: 400 clamp(16px, 1.35vw, 19px) / 1.55 var(--fb);
+      color: rgba(19, 42, 34, 0.88);
+    }
+
+    .cover__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin: 0 0 clamp(40px, 6vw, 74px);
+      font: 600 10.5px/1.4 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(19, 42, 34, 0.7);
+    }
+
+    .cover__claims {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px clamp(28px, 5vw, 72px);
+      align-items: end;
+      padding-top: 22px;
+      border-top: 1px solid rgba(245, 237, 221, 0.45);
+      color: var(--crema);
+    }
+
+    .cover__claims strong {
+      display: block;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: var(--wonk);
+      font-size: clamp(30px, 3.4vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+
+    .cover__claims strong em {
+      font-style: italic;
+      color: var(--oro-claro);
+    }
+
+    .cover__claims span {
+      font: 400 15.5px / 1.55 var(--fb);
+      color: rgba(245, 237, 221, 0.86);
+    }
+
+    /* generic section */
+    section.blk {
+      padding: clamp(54px, 7.4vw, 104px) 0;
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .blk__head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: 14px clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(26px, 3.4vw, 44px);
+    }
+
+    .blk__num {
+      margin: 0 0 6px;
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--bronce);
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--fd);
+      font-weight: 580;
+      font-variation-settings: var(--wonk);
+      font-size: clamp(34px, 4.4vw, 64px);
+      line-height: 0.99;
+      letter-spacing: -0.02em;
+    }
+
+    h2 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--bronce);
+    }
+
+    .blk__head p {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 16px;
+      color: var(--suave);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: var(--wonk-mid);
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .small {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--suave);
+    }
+
+    /* strategy */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1.5px solid var(--bosque);
+    }
+
+    .pillars div {
+      padding: 16px 22px 4px 0;
+      border-right: 1px solid var(--linea);
+    }
+
+    .pillars div:last-child {
+      border-right: 0;
+    }
+
+    .pillars div + div {
+      padding-left: 22px;
+    }
+
+    .pillars span {
+      display: block;
+      font: 600 10.5px/1.4 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+      margin-bottom: 8px;
+    }
+
+    .pillars strong {
+      display: block;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: var(--wonk-mid);
+      font-size: 25px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .pillars p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--suave);
+    }
+
+    /* logo */
+    .logos {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .logo-stage {
+      border-radius: 14px;
+      padding: 26px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .logo-stage--dark {
+      background: var(--bosque);
+      color: var(--crema);
+    }
+
+    .logo-stage--light {
+      background: #fbf6ea;
+      border: 1px solid var(--linea);
+    }
+
+    .logo-stage img.main {
+      height: 68px;
+      width: auto;
+    }
+
+    .logo-stage__row {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .logo-stage__row img.sym {
+      height: 56px;
+      width: auto;
+    }
+
+    .logo-stage__row img.wm {
+      height: 32px;
+      width: auto;
+    }
+
+    .logo-stage__fav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-stage__fav .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--crema);
+      color: var(--bosque);
+    }
+
+    .logo-stage__fav .chip.d {
+      background: var(--noche);
+    }
+
+    .logo-stage__fav img {
+      width: 16px;
+      height: 16px;
+    }
+
+    .logo-stage__fav img.mid {
+      width: 32px;
+      height: 32px;
+    }
+
+    .logo-stage__fav img.big {
+      width: 64px;
+      height: 64px;
+    }
+
+    .cap {
+      margin: 0;
+      font: 600 10px/1.5 var(--fb);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 237, 221, 0.72);
+    }
+
+    .logo-stage--light .cap {
+      color: var(--suave);
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 40px;
+      margin-top: 22px;
+      border-top: 1px solid var(--linea);
+    }
+
+    .rules ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .rules h3 {
+      margin: 16px 0 8px;
+      font-family: var(--fb);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .rules li {
+      padding: 8px 0 8px 22px;
+      border-bottom: 1px solid var(--linea);
+      font-size: 14.5px;
+      line-height: 1.48;
+      position: relative;
+    }
+
+    .rules li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      font: 600 15px/1.4 var(--fb);
+      color: var(--campo);
+    }
+
+    .rules .no li::before {
+      content: "–";
+      color: var(--bronce);
+    }
+
+    /* colour */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sw {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--linea);
+      background: #fbf6ea;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sw__chip {
+      height: 92px;
+      background: var(--c);
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .sw__meta {
+      padding: 11px 12px 12px;
+    }
+
+    .sw__meta strong {
+      display: block;
+      font: 600 14px/1.25 var(--fb);
+    }
+
+    .sw__meta code {
+      display: block;
+      margin: 2px 0 6px;
+      font: 500 11.5px/1.3 var(--fb);
+      letter-spacing: 0.04em;
+      color: var(--bronce);
+    }
+
+    .sw__meta em {
+      display: block;
+      font-style: normal;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--suave);
+    }
+
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 28px;
+      border-top: 1.5px solid var(--bosque);
+    }
+
+    .ratio {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--linea);
+      font-size: 13.5px;
+    }
+
+    .ratio b {
+      font-family: var(--fd);
+      font-weight: 560;
+      font-size: 20px;
+      color: var(--bronce);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ratio span {
+      color: rgba(19, 42, 34, 0.86);
+    }
+
+    /* type */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px clamp(28px, 4vw, 64px);
+      align-items: start;
+    }
+
+    .specimen {
+      padding: 24px 26px 22px;
+      border-radius: 14px;
+      background: #fbf6ea;
+      border: 1px solid var(--linea);
+    }
+
+    .specimen--dark {
+      background: var(--bosque);
+      color: var(--crema);
+      border-color: transparent;
+    }
+
+    .specimen__big {
+      margin: 0 0 10px;
+      font-family: var(--fd);
+      font-weight: 620;
+      font-variation-settings: var(--wonk);
+      font-size: clamp(60px, 7vw, 112px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+    }
+
+    .specimen__big em {
+      font-style: italic;
+      font-weight: 520;
+      color: var(--bronce);
+    }
+
+    .specimen--dark .specimen__big em {
+      color: var(--oro-claro);
+    }
+
+    .specimen__row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 18px;
+      align-items: baseline;
+      padding-top: 11px;
+      margin-top: 11px;
+      border-top: 1px solid var(--linea);
+      font-size: 14px;
+    }
+
+    .specimen--dark .specimen__row {
+      border-color: var(--linea-clara);
+    }
+
+    .specimen__row span {
+      font: 600 10px/1.5 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .specimen--dark .specimen__row span {
+      color: var(--oro-claro);
+    }
+
+    .scale {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 26px;
+      font-size: 13.5px;
+    }
+
+    .scale th,
+    .scale td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--linea);
+      vertical-align: baseline;
+    }
+
+    .scale thead th {
+      font: 600 10px/1.4 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .scale td:first-child {
+      font-family: var(--fd);
+      font-weight: 540;
+      font-size: 19px;
+      white-space: nowrap;
+    }
+
+    .scale td:nth-child(2) {
+      font: 600 11px/1.4 var(--fb);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--suave);
+      white-space: nowrap;
+    }
+
+    /* grid / spacing */
+    .space-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .space-row div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font: 600 10px/1 var(--fb);
+      letter-spacing: 0.12em;
+      color: var(--suave);
+    }
+
+    .space-row i {
+      display: block;
+      height: 34px;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--oro), var(--oro-claro));
+      border-radius: 2px;
+    }
+
+    .grid12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+      background: rgba(19, 42, 34, 0.05);
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .grid12 i {
+      height: 56px;
+      background: rgba(19, 42, 34, 0.1);
+      border-radius: 2px;
+    }
+
+    .grid12 i.on {
+      background: var(--oro);
+    }
+
+    /* elements */
+    .elements {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .el {
+      padding: 20px 22px 18px;
+      border-radius: 14px;
+      background: #fbf6ea;
+      border: 1px solid var(--linea);
+    }
+
+    .el--dark {
+      background: var(--bosque);
+      color: var(--crema);
+      border-color: transparent;
+    }
+
+    .el svg {
+      height: 92px;
+      width: auto;
+      margin-bottom: 14px;
+    }
+
+    .el h3 {
+      font-size: 22px;
+    }
+
+    .el p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--suave);
+    }
+
+    .el--dark p {
+      color: var(--suave-claro);
+    }
+
+    /* photo art direction */
+    .shots {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    .shot {
+      position: relative;
+      min-height: 190px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        radial-gradient(circle 54px at 76% 22%, #fff5de 0 97%, rgba(255, 245, 222, 0) 100%),
+        linear-gradient(180deg, #f2e7d0 0%, #f0c78c 48%, #e8b475 60%, #3d6b45 60.5%, #2c5538 100%);
+      color: var(--crema);
+      overflow: hidden;
+    }
+
+    .shot--dark {
+      background: radial-gradient(70% 90% at 80% 0%, rgba(201, 162, 74, 0.24), transparent 60%), var(--bosque);
+    }
+
+    .shot::before {
+      content: "Foto pendiente · marcador";
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font: 600 9.5px/1 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bosque);
+      background: rgba(245, 237, 221, 0.82);
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+
+    .shot--dark::before {
+      color: var(--bosque);
+    }
+
+    .shot strong {
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: var(--wonk-mid);
+      font-size: 23px;
+      line-height: 1.1;
+      text-shadow: 0 2px 16px rgba(11, 29, 23, 0.5);
+    }
+
+    .shot span {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(245, 237, 221, 0.86);
+      max-width: 44ch;
+    }
+
+    /* motion timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: 0.13fr 0.21fr 0.2fr 0.18fr 0.2fr 0.08fr;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--linea);
+      margin-bottom: 16px;
+    }
+
+    .timeline div {
+      padding: 14px 12px 16px;
+      background: #fbf6ea;
+      border-left: 1px solid var(--linea);
+      min-width: 0;
+    }
+
+    .timeline div:first-child {
+      border-left: 0;
+      background: var(--bosque);
+      color: var(--crema);
+    }
+
+    .timeline div:nth-child(3) {
+      background: var(--bosque);
+      color: var(--crema);
+    }
+
+    .timeline div:nth-child(5) {
+      background: var(--bosque);
+      color: var(--crema);
+    }
+
+    .timeline b {
+      display: block;
+      font-family: var(--fd);
+      font-style: italic;
+      font-weight: 520;
+      font-size: 21px;
+      line-height: 1;
+      color: var(--bronce);
+      margin-bottom: 6px;
+    }
+
+    .timeline div:first-child b,
+    .timeline div:nth-child(3) b,
+    .timeline div:nth-child(5) b {
+      color: var(--oro-claro);
+    }
+
+    .timeline strong {
+      display: block;
+      font: 600 12.5px/1.3 var(--fb);
+      margin-bottom: 4px;
+    }
+
+    .timeline span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.42;
+      opacity: 0.82;
+    }
+
+    .tokens {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tokens div {
+      padding: 11px 14px;
+      border-top: 1px solid var(--linea);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .tokens code {
+      font: 500 12px/1.4 var(--fb);
+      color: var(--bronce);
+    }
+
+    /* voice */
+    .voice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 40px;
+    }
+
+    .voice__col {
+      border-top: 1.5px solid var(--bosque);
+      padding-top: 14px;
+    }
+
+    .voice__col h3 {
+      font-family: var(--fb);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--bronce);
+      margin-bottom: 10px;
+    }
+
+    .voice__col p {
+      margin: 0 0 8px;
+      font-family: var(--fd);
+      font-weight: 520;
+      font-variation-settings: var(--wonk-mid);
+      font-size: clamp(20px, 2vw, 28px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .voice__col p em {
+      font-style: italic;
+      color: var(--bronce);
+    }
+
+    .voice__col.no p {
+      color: rgba(19, 42, 34, 0.48);
+      text-decoration: line-through;
+      text-decoration-color: rgba(125, 90, 27, 0.6);
+      text-decoration-thickness: 1.5px;
+    }
+
+    .voice__note {
+      margin: 16px 0 0;
+      max-width: 74ch;
+      font-size: 14px;
+      color: var(--suave);
+    }
+
+    .voice__note strong {
+      color: var(--bosque);
+      font-weight: 600;
+    }
+
+    .headlines {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .headlines p {
+      margin: 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bosque);
+      color: var(--crema);
+      font-family: var(--fd);
+      font-weight: 520;
+      font-variation-settings: var(--wonk-mid);
+      font-size: clamp(21px, 2.2vw, 30px);
+      line-height: 1.12;
+    }
+
+    .headlines p em {
+      font-style: italic;
+      color: var(--oro-claro);
+    }
+
+    /* components */
+    .components {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .comp {
+      padding: 20px 22px 20px;
+      border-radius: 14px;
+      background: #fbf6ea;
+      border: 1px solid var(--linea);
+    }
+
+    .comp--dark {
+      background: var(--bosque);
+      color: var(--crema);
+      border-color: transparent;
+    }
+
+    .comp h3 {
+      font-family: var(--fb);
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--bronce);
+      margin-bottom: 14px;
+    }
+
+    .comp--dark h3 {
+      color: var(--oro-claro);
+    }
+
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--oro);
+      color: var(--bosque);
+      border: 1.5px solid rgba(19, 42, 34, 0.35);
+      font: 600 14.5px/1 var(--fb);
+      text-decoration: none;
+    }
+
+    .demo-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      margin-left: 14px;
+      font: 600 14.5px/1 var(--fb);
+      color: var(--bosque);
+      border-bottom: 1.5px solid var(--bronce);
+      padding-bottom: 4px;
+    }
+
+    .demo-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font: 600 11px/1.4 var(--fb);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--suave-claro);
+    }
+
+    .demo-kicker span {
+      color: var(--oro-claro);
+    }
+
+    .demo-kicker i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--oro);
+    }
+
+    .demo-line {
+      margin: 0;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: var(--wonk);
+      font-size: clamp(28px, 2.9vw, 42px);
+      line-height: 1.05;
+    }
+
+    .demo-line em {
+      font-style: italic;
+      color: var(--oro-claro);
+    }
+
+    .demo-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--suave-claro);
+    }
+
+    .demo-bill {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1.5px solid var(--bosque);
+    }
+
+    .demo-bill li {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 8px 12px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .demo-bill span:first-child {
+      font: 600 10.5px/1 var(--fb);
+      letter-spacing: 0.1em;
+      color: var(--bronce);
+    }
+
+    .demo-bill strong {
+      font-family: var(--fd);
+      font-weight: 520;
+      font-variation-settings: var(--wonk-mid);
+      font-size: 23px;
+      line-height: 1.1;
+    }
+
+    .demo-bill b {
+      font: 600 21px/1 var(--fb);
+      color: var(--bronce);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--linea-clara);
+    }
+
+    .demo-ledger li {
+      padding: 12px 16px 0 0;
+    }
+
+    .demo-ledger li + li {
+      padding-left: 16px;
+      border-left: 1px solid var(--linea-clara);
+    }
+
+    .demo-ledger span {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--oro-claro);
+    }
+
+    .demo-ledger strong {
+      display: block;
+      margin: 4px 0 2px;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-size: 21px;
+    }
+
+    .demo-ledger p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--suave-claro);
+    }
+
+    .demo-ticket {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 14px;
+      padding: 12px 16px 13px;
+      background: #fbf6ea;
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      transform: rotate(-1deg);
+      max-width: 340px;
+    }
+
+    .demo-ticket span:first-child {
+      font: 600 10px/1.4 var(--fb);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronce);
+    }
+
+    .demo-ticket strong {
+      grid-column: 1;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-size: 26px;
+      line-height: 1.05;
+    }
+
+    .demo-ticket em {
+      grid-column: 1;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--suave);
+    }
+
+    .demo-ticket b {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
+      padding-left: 14px;
+      border-left: 1px dashed rgba(19, 42, 34, 0.3);
+      font: 600 11px/1 var(--fb);
+      color: var(--bronce);
+    }
+
+    /* decisions table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      background: #fbf6ea;
+    }
+
+    table.dec {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .dec th,
+    .dec td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--linea);
+      vertical-align: top;
+    }
+
+    .dec tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .dec thead th {
+      font: 600 10px/1.4 var(--fb);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronce);
+      background: rgba(19, 42, 34, 0.04);
+    }
+
+    /* sitemap on dark */
+    .sitemap {
+      padding: clamp(54px, 7.4vw, 104px) 0;
+      background: var(--bosque);
+      color: var(--crema);
+    }
+
+    .sitemap .overline {
+      color: var(--oro-claro);
+    }
+
+    .sitemap h2 {
+      color: var(--crema);
+      margin-bottom: 14px;
+    }
+
+    .sitemap h2 em {
+      color: var(--oro-claro);
+    }
+
+    .sitemap > .wrap > p {
+      max-width: 56ch;
+      color: var(--suave-claro);
+      margin: 0 0 26px;
+    }
+
+    .map {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--linea-clara);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 44px;
+    }
+
+    .map li {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--linea-clara);
+      font-size: 14px;
+      color: rgba(245, 237, 221, 0.86);
+    }
+
+    .map code {
+      font: 600 13px/1.5 var(--fb);
+      color: var(--oro-claro);
+    }
+
+    .map strong {
+      color: var(--crema);
+      font-weight: 600;
+    }
+
+    footer.foot {
+      padding: 22px 0 36px;
+      background: var(--noche);
+      color: rgba(245, 237, 221, 0.66);
+      font: 500 11px/1.6 var(--fb);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    footer.foot .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .cover__claims,
+      .blk__head,
+      .logos,
+      .type-grid,
+      .voice,
+      .shots,
+      .components,
+      .map {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillars div:nth-child(2) {
+        border-right: 0;
+      }
+
+      .pillars div:nth-child(3),
+      .pillars div:nth-child(4) {
+        border-top: 1px solid var(--linea);
+      }
+
+      .swatches {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .ratio-grid,
+      .tokens,
+      .elements {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .timeline div {
+        border-bottom: 1px solid var(--linea);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top nav a:nth-child(n + 5) {
+        display: none;
+      }
+
+      .swatches,
+      .ratio-grid,
+      .tokens,
+      .elements,
+      .rules,
+      .headlines,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars div {
+        border-right: 0;
+        padding-left: 0 !important;
+        border-top: 1px solid var(--linea);
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .logo-stage img.main {
+        height: 48px;
+      }
+
+      .demo-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-ledger li {
+        padding: 10px 0 12px;
+      }
+
+      .demo-ledger li + li {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--linea-clara);
+      }
+
+      .map li {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .demo-btn {
+        padding: 13px 18px;
+        font-size: 13.5px;
+      }
+
+      .demo-ghost {
+        margin-left: 0;
+        margin-top: 10px;
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <a href="#top" aria-label="GolfDeck, guía de marca"><img src="../../pilots/04-sesion-continua/logo-lockup-light.svg" alt="GolfDeck" width="509" height="108"></a>
+      <nav aria-label="Secciones de la guía">
+        <a href="#estrategia">Estrategia</a>
+        <a href="#logotipo">Logotipo</a>
+        <a href="#color">Color</a>
+        <a href="#tipografia">Tipografía</a>
+        <a href="#reticula">Retícula</a>
+        <a href="#elementos">Elementos</a>
+        <a href="#fotografia">Fotografía</a>
+        <a href="#movimiento">Movimiento</a>
+        <a href="#voz">Voz</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#decisiones">Decisiones</a>
+        <a href="#mapa">Mapa</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cover" id="top">
+    <div class="wrap">
+      <p class="overline">GolfDeck presenta <i aria-hidden="true"></i> Guía de marca v2.0 <i aria-hidden="true"></i> Sesión Continua</p>
+      <h1>Cine al <em>atardecer.</em></h1>
+      <p class="lead">Llega un camión. Se queda la caja. Y la caja se abre: dentro cabe un campo de golf, una competición y una zona social.</p>
+      <p class="cover__meta"><span>Fase 2 · Ronda 1</span><span>Golf Anywhere</span><span>Madrid</span></p>
+      <div class="cover__claims">
+        <strong>Golf Anywhere. <em>Llevamos el golf donde está la gente.</em></strong>
+        <span>Documento vivo. Cada decisión y cada opción descartada quedan registradas aquí y en <code>brand-guide.md</code>.</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="blk" id="estrategia">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">01</p>
+            <h2>Estrategia <em>y relato.</em></h2>
+          </div>
+          <p>GolfDeck es un simulador profesional de golf instalado en una unidad móvil. Tecnología TrackMan con datos de vuelo y golpe en tiempo real, pantalla de impacto, césped técnico y software de campos, juegos, rankings y torneos. La marca se dirige a clientes e inversores del mundo del golf: gusto, contención y un producto que se toma en serio.</p>
+        </div>
+        <div class="pillars">
+          <div><span>Idea</span><strong>Película que llega en camión</strong><p>El espectáculo empieza cuando el camión aparca y se desprende de cabina, ruedas y ejes.</p></div>
+          <div><span>Promesa</span><strong>Donde había un parking, un campo</strong><p>Montamos la sesión completa: juego, competición, marca y zona social.</p></div>
+          <div><span>Carácter</span><strong>Sobrio y seguro</strong><p>Habla como el socio que ya lo ha probado. Frases cortas, cero súplicas.</p></div>
+          <div><span>Público</span><strong>Gente de golf y marcas</strong><p>Torneos, clubes, empresas, patrocinadores y organizadores que buscan algo distinto y bien hecho.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="logotipo">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">02</p>
+            <h2>El monograma <em>GD.</em></h2>
+          </div>
+          <p>Las dos letras principales, G y D, en Fraunces cursiva, con un punto oro que sale de la D: la bola que acaba de dejar la pantalla. Sin bola, bandera ni trazo genérico. La palabra suma <em>Golf</em> en redonda y <em>Deck</em> en cursiva. Todo en SVG trazado, sin dependencia de fuentes.</p>
+        </div>
+        <div class="logos">
+          <div class="logo-stage logo-stage--dark">
+            <img class="main" src="../../pilots/04-sesion-continua/logo-lockup-dark.svg" alt="Logotipo GolfDeck para fondo oscuro">
+            <div class="logo-stage__row">
+              <img class="sym" src="../../pilots/04-sesion-continua/logo-symbol-dark.svg" alt="Símbolo GD sobre fondo oscuro">
+              <img class="wm" src="../../pilots/04-sesion-continua/logo-wordmark-dark.svg" alt="Palabra GolfDeck sobre fondo oscuro">
+              <div class="logo-stage__fav">
+                <span class="chip"><img src="../../pilots/04-sesion-continua/favicon.svg" alt="Favicon 16 px"><img class="mid" src="../../pilots/04-sesion-continua/favicon.svg" alt="Favicon 32 px"></span>
+                <span class="chip d"><img src="../../pilots/04-sesion-continua/favicon.svg" alt="Favicon sobre fondo oscuro"><img class="mid" src="../../pilots/04-sesion-continua/favicon.svg" alt="Favicon 32 px sobre fondo oscuro"></span>
+                <img class="big" src="../../pilots/04-sesion-continua/favicon.svg" alt="Favicon 64 px">
+              </div>
+            </div>
+            <p class="cap">Versión oscura · lockup, símbolo, palabra y favicon 16 / 32 / 64 px</p>
+          </div>
+          <div class="logo-stage logo-stage--light">
+            <img class="main" src="../../pilots/04-sesion-continua/logo-lockup-light.svg" alt="Logotipo GolfDeck para fondo claro">
+            <div class="logo-stage__row">
+              <img class="sym" src="../../pilots/04-sesion-continua/logo-symbol-light.svg" alt="Símbolo GD en baldosa verde">
+              <img class="wm" src="../../pilots/04-sesion-continua/logo-wordmark-light.svg" alt="Palabra GolfDeck sobre fondo claro">
+            </div>
+            <p class="cap">Versión clara · baldosa verde bosque y bronce</p>
+          </div>
+        </div>
+        <div class="rules">
+          <div>
+            <h3>Uso correcto</h3>
+            <ul>
+              <li>Aire de respeto: la altura de la «o» de la palabra en los cuatro lados.</li>
+              <li>Tamaños mínimos: lockup 140 px, símbolo 24 px, favicon 16 px.</li>
+              <li>Sobre fondo claro, versión clara; sobre verde bosque o foto oscura, versión oscura.</li>
+              <li>En el remolque: lockup en el toldo y en el food truck; símbolo en la pared lateral, el lateral del camión y las bolsas de palos.</li>
+            </ul>
+          </div>
+          <div class="no">
+            <h3>Uso incorrecto</h3>
+            <ul>
+              <li>Rehacerlo con otra tipografía o sustituir GD por bola, bandera o palo.</li>
+              <li>Deformar, rotar, perfilar, añadir sombras, degradados o neones.</li>
+              <li>Usar la versión crema sobre fondos claros o la clara sobre verdes oscuros.</li>
+              <li>Usar la palabra suelta como sello: para eso está el símbolo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="color">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">03</p>
+            <h2>Color: <em>atardecer y césped.</em></h2>
+          </div>
+          <p>Cinco colores de marca. El verde bosque y la crema marfil sostienen la lectura; el oro viejo firma botones, filetes y focos; el bronce resuelve el texto de acento sobre claro; el verde campo vive en gráficos y pantallas. El oro nunca se usa como texto pequeño sobre crema.</p>
+        </div>
+        <div class="swatches">
+          <div class="sw"><div class="sw__chip" style="--c:#132A22"></div><div class="sw__meta"><strong>Verde bosque</strong><code>#132A22</code><em>Texto, fondos oscuros, CTA, tarjeta final.</em></div></div>
+          <div class="sw"><div class="sw__chip" style="--c:#F5EDDD"></div><div class="sw__meta"><strong>Crema marfil</strong><code>#F5EDDD</code><em>Fondo principal, texto sobre oscuro.</em></div></div>
+          <div class="sw"><div class="sw__chip" style="--c:#C9A24A"></div><div class="sw__meta"><strong>Oro viejo</strong><code>#C9A24A</code><em>Botones, banda de público, progreso.</em></div></div>
+          <div class="sw"><div class="sw__chip" style="--c:#7D5A1B"></div><div class="sw__meta"><strong>Bronce</strong><code>#7D5A1B</code><em>Acento de texto sobre claro.</em></div></div>
+          <div class="sw"><div class="sw__chip" style="--c:#356A48"></div><div class="sw__meta"><strong>Verde campo</strong><code>#356A48</code><em>Gráficos, pantallas, ilustración.</em></div></div>
+        </div>
+        <div class="ratio-grid">
+          <div class="ratio"><span>Verde bosque sobre crema marfil</span><b>13,05</b></div>
+          <div class="ratio"><span>Crema marfil sobre verde bosque</span><b>13,05</b></div>
+          <div class="ratio"><span>Crema sobre noche</span><b>15,9</b></div>
+          <div class="ratio"><span>Oro claro sobre verde bosque</span><b>8,44</b></div>
+          <div class="ratio"><span>Verde bosque sobre oro (botón)</span><b>6,33</b></div>
+          <div class="ratio"><span>Oro viejo sobre verde bosque</span><b>6,33</b></div>
+          <div class="ratio"><span>Bronce sobre crema marfil</span><b>5,24</b></div>
+          <div class="ratio"><span>Bronce sobre cielo del héroe</span><b>5,0</b></div>
+          <div class="ratio"><span>Crema 60% sobre noche (pie)</span><b>6,10</b></div>
+          <div class="ratio"><span>Verde bosque sobre cielo del héroe</span><b>12,39</b></div>
+          <div class="ratio"><span>Verde campo sobre crema marfil</span><b>5,43</b></div>
+          <div class="ratio"><span>Verde bosque 68% sobre crema</span><b>5,03</b></div>
+        </div>
+        <p class="small" style="margin-top:14px">Todos los pares de texto superan WCAG AA (4,5 en texto normal). El oro viejo sobre crema (2,1) se reserva para superficies, iconos y filetes decorativos. Cielo del héroe: #F2E7D0 → #F2D6A6 con sol #FFF5DE. Césped: #3D6B45 con franjas #6F9F65 y #2C5538. Niebla de horizonte: #E2B98A.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="tipografia">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">04</p>
+            <h2>Fraunces <em>e Instrument Sans.</em></h2>
+          </div>
+          <p>Fraunces sustituye a la Bodoni Moda de la v1: tiene cuerpo, remates suaves y una cursiva con emoción, y se lee bien sobre verde oscuro y sobre cielo dorado. Instrument Sans pone la precisión en textos, créditos y botones. Ambas son OFL y se sirven autoalojadas.</p>
+        </div>
+        <div class="type-grid">
+          <div class="specimen">
+            <p class="specimen__big">Golf <em>Anywhere.</em></p>
+            <div class="specimen__row"><span>Fraunces 620</span><div>Redonda de titular, óptica 144, SOFT 50, WONK 1. Para el peso y la autoridad.</div></div>
+            <div class="specimen__row"><span>Fraunces 520</span><div><em style="font-family: var(--fd); font-size: 22px">Cursiva para una idea por título.</em> Nunca un párrafo entero.</div></div>
+            <div class="specimen__row"><span>Instrument Sans</span><div style="font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: var(--bronce)">Créditos, overlines y botones</div></div>
+            <div class="specimen__row"><span>Texto</span><div>De 45 segundos a 4 minutos por persona. Se juega, se mira la pantalla y se pasa el relevo.</div></div>
+          </div>
+          <div class="specimen specimen--dark">
+            <p class="specimen__big">Sesión <em>Continua</em></p>
+            <div class="specimen__row"><span>Sobre oscuro</span><div>Crema para la redonda, oro claro para la cursiva. Sin sombras ni contornos.</div></div>
+            <div class="specimen__row"><span>Mínimos</span><div>Titular 34 px · entradilla 15,5 px · cuerpo 15,5 px · overline 11 px · micro 9,5 px.</div></div>
+            <div class="specimen__row"><span>Números</span><div style="font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums">15–30 <span style="font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--oro-claro)">personas / hora</span></div></div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 26px" tabindex="0" role="region" aria-label="Escala tipográfica">
+        <table class="scale" style="margin-top: 0; min-width: 680px">
+          <thead><tr><th>Escala</th><th>Voz</th><th>Tamaño</th><th>Interlineado</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>Display XL</td><td>Fraunces 620</td><td>clamp(54px, 7vw, 112px)</td><td>0,93</td><td>H1 del héroe</td></tr>
+            <tr><td>Display L</td><td>Fraunces 560</td><td>clamp(40px, 5.4vw, 86px)</td><td>0,99</td><td>Títulos de sección</td></tr>
+            <tr><td>Display M</td><td>Fraunces 540</td><td>clamp(32px, 4.1vw, 62px)</td><td>1,07</td><td>Subtítulos de etapa y tarjeta final</td></tr>
+            <tr><td>Display S</td><td>Fraunces 520</td><td>clamp(24px, 2.3vw, 33px)</td><td>1,12</td><td>Filas y pases</td></tr>
+            <tr><td>Entradilla</td><td>Instrument 400</td><td>clamp(15.5px, 1.3vw, 18.5px)</td><td>1,58</td><td>Texto de apoyo bajo títulos</td></tr>
+            <tr><td>Cuerpo</td><td>Instrument 400</td><td>15,5–17 px</td><td>1,55</td><td>Párrafos</td></tr>
+            <tr><td>Overline</td><td>Instrument 600</td><td>11 px · +0,18em</td><td>1,4</td><td>Etiquetas y créditos</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="reticula">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">05</p>
+            <h2>Retícula <em>y aire.</em></h2>
+          </div>
+          <p>Base de 8 px. Márgenes fluidos, 12 columnas en escritorio, 6 en tableta y 4 en móvil. Las secciones alternan fondos y composiciones: nada de tres tarjetas iguales en fila. El máximo de texto corrido es 46 caracteres.</p>
+        </div>
+        <div class="space-row" aria-label="Escala de espaciado">
+          <div><i style="--w:4px"></i>4</div><div><i style="--w:8px"></i>8</div><div><i style="--w:12px"></i>12</div><div><i style="--w:16px"></i>16</div><div><i style="--w:24px"></i>24</div><div><i style="--w:32px"></i>32</div><div><i style="--w:48px"></i>48</div><div><i style="--w:64px"></i>64</div><div><i style="--w:96px"></i>96</div><div><i style="--w:128px"></i>128</div>
+        </div>
+        <div class="grid12" aria-hidden="true">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+        </div>
+        <div class="rules" style="margin-top:20px">
+          <div>
+            <h3>Composición</h3>
+            <ul>
+              <li>Héroe: título en el cielo dorado, arriba a la izquierda; escena abajo.</li>
+              <li>Etapas 2–5: subtítulo abajo a la izquierda sobre degradado verde bosque.</li>
+              <li>Cierre: tarjeta de créditos sólida en dos columnas.</li>
+              <li>Contenido: alternancia crema → verde bosque → crema → oro → noche.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Medidas</h3>
+            <ul>
+              <li>Márgenes: clamp(20px, 4vw, 64px).</li>
+              <li>Ancho de rejilla: 1180 px. Subtítulos: 860 px. Contacto: 440 px.</li>
+              <li>Ritmo vertical: clamp(60px, 8vw, 116px).</li>
+              <li>Radios: píldora 999 px en botones; 10–14 px en pases y tarjetas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="elementos">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">06</p>
+            <h2>El haz, <em>el marco y la bola.</em></h2>
+          </div>
+          <p>Tres gestos gráficos, ninguno decorativo. Sin iconos genéricos ni emoji: solo flechas, puntos, números de sesión y filetes.</p>
+        </div>
+        <div class="elements">
+          <div class="el">
+            <svg viewBox="0 0 240 110" aria-hidden="true"><defs><linearGradient id="b1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9A24A" stop-opacity=".7"/><stop offset="1" stop-color="#C9A24A" stop-opacity="0"/></linearGradient></defs><polygon points="14,96 150,8 228,8 60,96" fill="url(#b1)"/><circle cx="38" cy="72" r="24" fill="none" stroke="#132A22" stroke-width="2.5"/><path d="M22 84 Q68 12 150 26" fill="none" stroke="#7D5A1B" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="26" r="5.5" fill="#C9A24A"/><circle cx="22" cy="84" r="3.5" fill="#132A22"/></svg>
+            <h3>El haz y la trayectoria</h3>
+            <p>La luz del proyector abre secciones; la parábola sale del círculo y acaba en el punto oro. La bola siempre sale de la pantalla.</p>
+          </div>
+          <div class="el el--dark">
+            <svg viewBox="0 0 240 110" aria-hidden="true"><g fill="none" stroke="#F5EDDD" stroke-width="2"><path d="M18 40 V18 H40"/><path d="M200 18 H222 V40"/><path d="M222 70 V92 H200"/><path d="M40 92 H18 V70"/></g><text x="120" y="73" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="50" fill="#F5EDDD">01 — 06</text></svg>
+            <h3 style="color:var(--crema)">El marco y la sesión</h3>
+            <p>Marcas de encuadre de cine y números de sesión en cursiva. Ordenan la película sin convertir cada bloque en una tarjeta.</p>
+          </div>
+          <div class="el">
+            <svg viewBox="0 0 240 110" aria-hidden="true"><rect x="20" y="46" width="200" height="1.5" fill="#132A22"/><circle cx="52" cy="24" r="9" fill="#C9A24A"/><circle cx="76" cy="24" r="3" fill="#7D5A1B"/><text x="20" y="76" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="24" fill="#7D5A1B">Vinilado</text><text x="20" y="98" font-family="Instrument Sans, sans-serif" font-size="12" letter-spacing="1" fill="#132A22">TU MARCA ENTERA</text></svg>
+            <h3>Filetes, puntos y pases</h3>
+            <p>Líneas de 1–1,5 px, puntos oro como separadores y pases de sala para enseñar personalización con marcas ficticias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="fotografia">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">07</p>
+            <h2>Fotografía <em>y 3D.</em></h2>
+          </div>
+          <p>Documental de hora dorada: sol bajo, sombras largas, gente real y un césped muy verde. El tráiler negro es el ancla. Nada de fotos de empresa con flash ni de postal de club de campo. Todavía no hay fotos reales: estos marcos son marcadores etiquetados.</p>
+        </div>
+        <div class="shots">
+          <div class="shot"><strong>Plano héroe</strong><span>Tráiler abierto al atardecer sobre césped segado, food truck a la derecha, gente en primer plano. Aire limpio en el cielo para el titular.</span></div>
+          <div class="shot shot--dark"><strong>El golpe</strong><span>Pantalla con arco de vuelo y datos, golfista de espaldas en el remate del swing.</span></div>
+          <div class="shot shot--dark"><strong>La barra</strong><span>Grifos de cerveza y tortilla en la ventana del food truck, luz cálida.</span></div>
+          <div class="shot"><strong>La sobremesa</strong><span>Sofás, farolillos y copas en mano, sol bajo entre los árboles.</span></div>
+        </div>
+        <div class="rules">
+          <div>
+            <h3>Sí</h3>
+            <ul>
+              <li>Luz natural de última hora o igualada en post.</li>
+              <li>Paleta dentro de la marca: verdes, cremas, oros, maderas.</li>
+              <li>Rostros distendidos, miradas cómplices, brindis.</li>
+            </ul>
+          </div>
+          <div class="no">
+            <h3>No</h3>
+            <ul>
+              <li>Etalonaje azul o violeta; fotos nocturnas de flash.</li>
+              <li>Postales de country club, trofeos y poyales.</li>
+              <li>Fotos de banco de imágenes o personas mirando a cámara.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="movimiento">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">08</p>
+            <h2>Fundido <em>y travelling.</em></h2>
+          </div>
+          <p>El movimiento explica el producto: el camión llega, se desprende de lo que sobra, la caja se abre y el campo aparece. El scroll manda, con inercia y siempre reversible. Nada de animaciones porque sí.</p>
+        </div>
+        <div class="timeline" aria-label="Las seis etapas del scroll">
+          <div><b>01</b><strong>Llega el camión</strong><span>Aparca en el césped.</span></div>
+          <div><b>02</b><strong>Desaparece el camión</strong><span>Cabina, ruedas y ejes se funden. El toldo, la cubierta y la escalera se abren.</span></div>
+          <div><b>03</b><strong>Dentro</strong><span>Pantalla, datos, césped, proyector y bolsas.</span></div>
+          <div><b>04</b><strong>El golpe</strong><span>El golfista golpea; la bola vuela y los datos salen.</span></div>
+          <div><b>05</b><strong>La sesión</strong><span>Sofás, mesas, gente, food truck y luces.</span></div>
+          <div><b>06</b><strong>Golf Anywhere</strong><span>Tarjeta final y llamada a la acción.</span></div>
+        </div>
+        <div class="tokens">
+          <div><span>Curva única</span><code>cubic-bezier(0.22, 1, 0.36, 1)</code></div>
+          <div><span>Hover y foco</span><code>300–350 ms</code></div>
+          <div><span>Subtítulos</span><code>500 ms</code></div>
+          <div><span>Fundido de luz</span><code>900 ms</code></div>
+          <div><span>Enfoque de créditos</span><code>blur 6–7 px → 0</code></div>
+          <div><span>Scroll</span><code>damping 5,4 / s · reversible</code></div>
+        </div>
+        <p class="small" style="margin-top:14px">Con <code>prefers-reduced-motion</code> o sin WebGL, la película se sustituye por seis fichas estáticas con el mismo texto. Sin vídeo automático.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="voz">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">09</p>
+            <h2>Voz: <em>poco y afilado.</em></h2>
+          </div>
+          <p>La estructura viene de Isra Bravo: frases cortas, ritmo, una idea por línea, lenguaje de la calle, beneficio claro, cero necesidad y vender sin esconderlo. Para un público de golf serio bajamos el volumen provocador y nos quedamos con la precisión y la seguridad.</p>
+        </div>
+        <div class="voice">
+          <div class="voice__col">
+            <h3>Suena a GolfDeck</h3>
+            <p>«Se queda la caja. <em>Y la caja se abre.</em>»</p>
+            <p>«Golpeas. La bola vuela. <em>Los datos salen solos.</em>»</p>
+            <p>«Dinos dónde y cuándo. <em>Te decimos cómo lo montamos.</em>»</p>
+          </div>
+          <div class="voice__col no">
+            <h3>No suena a GolfDeck</h3>
+            <p>«Vive una experiencia inolvidable de golf premium.»</p>
+            <p>«La solución integral para tu evento.»</p>
+            <p>«Redefinimos el golf. Eleva tu experiencia.»</p>
+          </div>
+        </div>
+        <p class="voice__note">Reglas rápidas: una idea por frase · verbos concretos (llega, se queda, se abre, cabe, se juega, se llena) · mismo CTA siempre («Pide GolfDeck para tu evento») · nada de cifras, clientes, testimonios ni disponibilidad inventados · nada de «el primero» ni «único» · español de España.</p>
+        <div class="headlines">
+          <p>Llega un camión. <em>Se queda un campo de golf.</em></p>
+          <p>Tu evento dura una tarde. <em>La sesión, hasta que queráis.</em></p>
+          <p>Cinco juegos. <em>Ninguna espera larga.</em></p>
+          <p>Dentro de la caja <em>no hay relleno.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="componentes">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">10</p>
+            <h2>Componentes <em>en vivo.</em></h2>
+          </div>
+          <p>Piezas reales de la web, con sus tokens. Los formularios llegarán en la Fase 3: etiquetas visibles, error por campo, estado de envío y confirmación simulada.</p>
+        </div>
+        <div class="components">
+          <div class="comp">
+            <h3>Botones</h3>
+            <a class="demo-btn" href="#componentes">Pide GolfDeck para tu evento</a>
+            <span class="demo-ghost">Ver cómo se abre ↓</span>
+            <p class="small" style="margin-top:14px">Primario: oro, texto verde bosque, borde verde al 35% sobre claro. Hover: verde bosque con texto crema. Fantasma: texto con subrayado bronce.</p>
+          </div>
+          <div class="comp comp--dark">
+            <h3>Subtítulo de etapa</h3>
+            <p class="demo-kicker"><span>04 / 06</span> El golpe</p>
+            <p class="demo-line">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="demo-note">Degradado verde bosque al 78–95% bajo el texto. Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="comp">
+            <h3>Cartelera</h3>
+            <ul class="demo-bill">
+              <li><span>01</span><strong>Long Drive</strong><b>15–30</b></li>
+              <li><span>02</span><strong>Hoyo en Uno</strong><b>50–60</b></li>
+            </ul>
+          </div>
+          <div class="comp comp--dark">
+            <h3>Formas de contratación</h3>
+            <ul class="demo-ledger">
+              <li><span>01</span><strong>Acuerdo anual</strong><p>Varias activaciones al año.</p></li>
+              <li><span>02</span><strong>Por evento</strong><p>Un fee por activación.</p></li>
+              <li><span>03</span><strong>Patrocinado</strong><p>Marca + GolfDeck + organizador.</p></li>
+            </ul>
+          </div>
+          <div class="comp">
+            <h3>Pase de sala (marca ficticia)</h3>
+            <div class="demo-ticket"><span>Pase de prensa</span><strong>Nórdica FM</strong><em>Lanzamiento de temporada</em><b>Nº 001</b></div>
+          </div>
+          <div class="comp">
+            <h3>Cabecera y estados</h3>
+            <p class="small" style="margin:0">Cabecera crema de 64 px con lockup claro, tres enlaces, puntos de sesión 01–06 y CTA pequeño. Línea de progreso oro de 2 px. Estados de carga y vacío: esqueleto en crema con filetes, nunca spinners de color. Errores de formulario: texto bronce con filete a la izquierda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="decisiones">
+      <div class="wrap">
+        <div class="blk__head">
+          <div>
+            <p class="blk__num">11</p>
+            <h2>Decisiones <em>y descartes.</em></h2>
+          </div>
+          <p>Cada cambio de la Fase 2 tiene su motivo. Lo descartado se queda registrado para no dar vueltas sobre lo mismo.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de decisiones y opciones descartadas">
+          <table class="dec">
+            <thead><tr><th>Decisión</th><th>Motivo</th><th>Descartado</th></tr></thead>
+            <tbody>
+              <tr><td>Sesión Continua como dirección</td><td>Elección del revisor: más cerca del deck y más premium.</td><td>El Despliegue, Hora Dorada, Club de Barrio.</td></tr>
+              <tr><td>Atardecer dorado y césped segado</td><td>La noche no dejaba ver el campo ni encajaba con eventos de día.</td><td>Medianoche y lima neón de la v1.</td></tr>
+              <tr><td>Fraunces + Instrument Sans</td><td>La Bodoni era demasiado fina sobre negro; Fraunces da cuerpo y gusto editorial.</td><td>Bodoni Moda, Instrument Serif, Space Grotesk.</td></tr>
+              <tr><td>GD en Fraunces con punto oro</td><td>Itera las dos letras principales como pidió el revisor.</td><td>Monograma geométrico anterior; calco del logo del deck.</td></tr>
+              <tr><td>El camión llega y se desprende</td><td>El revisor quería que la película empiece con la llegada.</td><td>Empezar con la caja ya aparcada.</td></tr>
+              <tr><td>Figuras más realistas</td><td>Los muñecos de cápsulas restaban credibilidad.</td><td>Maniquíes de la v1.</td></tr>
+              <tr><td>Copy corto y rítmico</td><td>El revisor pidió menos verborrea y más impacto.</td><td>Párrafos largos y adjetivos vacíos.</td></tr>
+              <tr><td>Cabecera crema sólida y tarjeta final verde</td><td>Legibilidad sobre cielo y escena; cierre de película.</td><td>Navegación flotante y texto sobre la multitud.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sitemap" id="mapa">
+      <div class="wrap">
+        <p class="overline">Fase 3 · Propuesta</p>
+        <h2>Mapa <em>del sitio.</em></h2>
+        <p>Una home con la película como centro y páginas concretas para cada pregunta del cliente. Todas llevan la CTA principal en la cabecera.</p>
+        <ul class="map">
+          <li><code>/</code><span><strong>Inicio.</strong> Tráiler de 6 etapas, cartelera, ficha técnica, personalización, para quién, taquilla.</span></li>
+          <li><code>/como-funciona</code><span><strong>Cómo funciona y tecnología.</strong> Llega, se queda la caja, se abre. TrackMan, pantalla, césped, software.</span></li>
+          <li><code>/juegos</code><span><strong>Juegos y formatos.</strong> Cinco juegos rápidos, competición 2 vs 2, Long Drive evento y Liga GolfDeck.</span></li>
+          <li><code>/eventos</code><span><strong>Eventos por público.</strong> Torneos, empresas, marcas, deportivos, festivales, ferias, universidades, privados.</span></li>
+          <li><code>/personalizacion</code><span><strong>Personalización de marca.</strong> Exterior, digital, experiencia, premios, zona social y contenido.</span></li>
+          <li><code>/food-truck</code><span><strong>Food truck opcional.</strong> Tortilla, tres grifos y zona social; cuándo aporta valor.</span></li>
+          <li><code>/nosotros</code><span><strong>Sobre GolfDeck.</strong> Qué es, el nombre, visión, fundador y base en Madrid.</span></li>
+          <li><code>/contacto</code><span><strong>Contacto.</strong> Formulario con validación y datos de contacto.</span></li>
+          <li><code>/aviso-legal</code><span><strong>Aviso legal.</strong> Borrador marcado para revisión legal humana.</span></li>
+          <li><code>/privacidad</code><span><strong>Política de privacidad.</strong> Borrador marcado para revisión legal humana.</span></li>
+          <li><code>/gracias</code><span><strong>Confirmación.</strong> Estado simulado tras enviar el formulario.</span></li>
+          <li><code>404</code><span><strong>Página no encontrada.</strong> Con la CTA principal.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>GolfDeck · Guía de marca v2.0 · Sesión Continua</span>
+      <span>Golf Anywhere. Llevamos el golf donde está la gente.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Pilots (Phase 1)
 
-Four identity directions for GolfDeck. Open `index.html` for the comparison page, then each pilot's `index.html` (brand sheet) and `web.html` (sample page).
+Four identity directions for GolfDeck. **Sesión Continua (04) is the chosen direction, refined in Phase 2 round 1** (golden hour, truck arrival, Fraunces, short copy). Open `index.html` for the comparison page, then each pilot's `index.html` (brand sheet) and `web.html` (sample page).
 
 ## Run
 
@@ -29,8 +29,8 @@ Plain HTML, CSS and JavaScript. No build step, no external network requests. Thr
 
 | Stage | Timeline range | What happens |
 |---|---|---|
-| 1 | 0.00–0.13 | Closed trailer alone at dusk. |
-| 2 | 0.13–0.34 | Side panel lifts into an awning (with hydraulic struts), deck unfolds, folding steps lower, LED strips and warm lights turn on. |
+| 1 | 0.00–0.13 | Closed trailer alone. When `intro: "truck"` is on (pilot 04): a box truck with cab, wheels and axles drives in from the right across the lawn and parks. |
+| 2 | 0.13–0.34 | With `intro: "truck"`, the cab, wheels, axles and fenders dissolve in a warm fade (first 15% of the stage). Then the side panel lifts into an awning (with hydraulic struts), deck unfolds, folding steps lower, LED strips and warm lights turn on. |
 | 3 | 0.34–0.54 | Impact screen unrolls and powers on, side data screens appear, hitting mat unrolls, launch monitor rises, projector drops, two golf bags pop in. |
 | 4 | 0.54–0.72 | Golfer walks in, takes stance, swings (backswing, downswing, follow-through), ball flies to the screen and the flight arc plus data chips draw on the screen. |
 | 5 | 0.72–0.92 | Lounge, tables, lanterns, plants, people and the food truck (rolling in) appear; festoon poles, wires and bulbs string up. |
@@ -44,7 +44,9 @@ Every value is a pure function of timeline progress `t` plus small time-based id
 initTrailer({
   root: document.querySelector("[data-trailer]"),
   sceneConfig: {
-    palette: { shell, accent, led, truckWood, ... },
+    intro: "truck",                 // optional: truck drives in, then cab/wheels/axles vanish
+    fx: { turf: true, sun: false }, // optional generated mowed-lawn texture; disable 3D sun if CSS draws it
+    palette: { shell, accent, led, ground, turfLight, turfDark, plaza: null, ... },
     light: { exposure, keyColor, key, fillColor, rim, ... },
     livery: { lockup: "logo-lockup-dark.svg", symbol: "logo-symbol-dark.svg", ... },
     camera: { keys: [{ t, look, lookP, az, el, fit, fitP, aim, aimP }, ...] },
@@ -75,3 +77,10 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 - Spanish (Spain) copy in the UI; English in code and repo docs.
 - No purple or blue-to-pink gradients, glassmorphism, purposeless neon, floating blobs, emoji, rows of three identical rounded cards, centred hero by default, the same fade-up on every element, or empty slogans.
 - Each pilot has its own overlay motion driven by `--on` and `--p`: 01 wipe/reveal, 02 blur-to-focus rise, 03 stamp, 04 credits tracking-in.
+
+## Shared asset notes (Phase 2 round 1)
+
+- `pilots/04-sesion-continua/` logo family was regenerated in Fraunces italic with a gold dot (GD monogram) and Fraunces roman/italic wordmark.
+- Fonts for pilot 04: Fraunces + Instrument Sans. Bodoni Moda files were removed. Fraunces is also used by `pilots/index.html` and `docs/brand/index.html`.
+- `scene.js` improvements: truck-arrival rig (`intro`), mowed-lawn texture (`fx.turf`), ground and plaza meshes actually added to the world, tapered-limb golfer and crowd builders.
+- Copy voice follows Isra Bravo's structural principles at a sober volume; see `docs/brand/brand-guide.md` section 10.

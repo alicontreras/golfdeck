@@ -72,6 +72,9 @@ const DEFAULT_PALETTE = {
   hill: "#1c1728",
   fog: "#3a2a44",
   sun: "#ffd7a1",
+  glass: "#3d5663",
+  turfLight: null,
+  turfDark: null,
 };
 
 const DEFAULT_LIGHT = {
@@ -687,13 +690,41 @@ function makeTruckInteriorCanvas(P) {
   return c;
 }
 
+function makeTurfCanvas(base, light, dark) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 512, 512);
+  // mowing stripes (diagonal, subtle)
+  ctx.save();
+  ctx.translate(256, 256);
+  ctx.rotate(-Math.PI / 4);
+  for (let i = -8; i < 8; i += 1) {
+    ctx.fillStyle = i % 2 === 0 ? light : dark;
+    ctx.globalAlpha = i % 2 === 0 ? 0.5 : 0.42;
+    ctx.fillRect(i * 64, -420, 32, 840);
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+  // fine grain
+  const rng = mulberry32(555);
+  for (let i = 0; i < 2600; i += 1) {
+    ctx.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.05)";
+    ctx.fillRect(rng() * 512, rng() * 512, 2, 2);
+  }
+  return c;
+}
+
 /* ---------- scene ---------- */
 
 export async function createScene({ canvas, root, config = {} }) {
   const P = { ...DEFAULT_PALETTE, ...(config.palette || {}) };
   const L = { ...DEFAULT_LIGHT, ...(config.light || {}) };
   const LIVERY = { ...DEFAULT_LIVERY, ...(config.livery || {}) };
-  const FX = { dust: true, sun: true, trees: true, ...(config.fx || {}) };
+  const FX = { dust: true, sun: true, trees: true, turf: false, ...(config.fx || {}) };
+  const INTRO = config.intro || null;
+  const arrival = INTRO === "truck";
   const CAM = config.camera || {};
   const FOV = CAM.fov || 30;
   const KEYS = CAM.keys || CAMERA_KEYS;
@@ -774,6 +805,7 @@ export async function createScene({ canvas, root, config = {} }) {
     new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.72, metalness: 0.08, ...opts });
 
   const M = {
+    glass: std(P.glass, { roughness: 0.18, metalness: 0.55 }),
     shell: std(P.shell, { roughness: 0.42, metalness: 0.35 }),
     shellTrim: std(P.shellTrim, { roughness: 0.5, metalness: 0.3 }),
     shellInner: std(P.shellInner, { roughness: 0.95, metalness: 0 }),
@@ -797,7 +829,7 @@ export async function createScene({ canvas, root, config = {} }) {
     plantDark: std(P.plantDark, { roughness: 0.95 }),
     pot: std(P.pot, { roughness: 0.85 }),
     ground: std(P.ground, { roughness: 0.95, metalness: 0 }),
-    plaza: std(P.plaza, { roughness: 0.92, metalness: 0 }),
+    plaza: P.plaza ? std(P.plaza, { roughness: 0.92, metalness: 0 }) : null,
     tree: std(P.tree, { roughness: 1, metalness: 0 }),
     hill: std(P.hill, { roughness: 1, metalness: 0 }),
     skin: P.skin.map((c) => std(c, { roughness: 0.8 })),
@@ -899,18 +931,63 @@ export async function createScene({ canvas, root, config = {} }) {
   const rb = (w, h, d, r = 0.04, s = 2) =>
     new RoundedBoxGeometry(w, h, d, s, Math.max(0.001, Math.min(r, Math.min(w, h, d) * 0.45)));
 
+  /* tapered, rounded limb geometry (lathe) shared by people and golfer */
+  const geoCache = {};
+  const limbGeo = (rTop, rBottom, len, radial = 9) => {
+    const key = `limb-${rTop}-${rBottom}-${len}-${radial}`;
+    if (geoCache[key]) return geoCache[key];
+    const pts = [];
+    const cap = 3;
+    for (let i = 0; i <= cap; i += 1) {
+      const a = -Math.PI / 2 + (i / cap) * (Math.PI / 2);
+      pts.push(new THREE.Vector2(Math.max(0.0001, Math.cos(a) * rBottom), -len / 2 + Math.sin(a) * rBottom));
+    }
+    for (let i = 0; i <= cap; i += 1) {
+      const a = (i / cap) * (Math.PI / 2);
+      pts.push(new THREE.Vector2(Math.max(0.0001, Math.cos(a) * rTop), len / 2 + Math.sin(a) * rTop));
+    }
+    geoCache[key] = new THREE.LatheGeometry(pts, radial);
+    return geoCache[key];
+  };
+  const torsoGeo = () => {
+    if (geoCache.torso) return geoCache.torso;
+    const prof = [
+      [0, -0.3], [0.112, -0.3], [0.128, -0.24], [0.138, -0.1], [0.152, 0.05], [0.176, 0.17],
+      [0.168, 0.26], [0.125, 0.325], [0.07, 0.36], [0, 0.37],
+    ];
+    geoCache.torso = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(Math.max(0.0001, r), y)), 12);
+    return geoCache.torso;
+  };
+
   /* world ground, trees, hills, sun, dust */
   const world = new THREE.Group();
   scene.add(world);
 
+  let turfTex = null;
+  if (FX.turf) {
+    turfTex = new THREE.CanvasTexture(makeTurfCanvas(P.ground, P.turfLight || "#6d9a62", P.turfDark || "#2c5538"));
+    turfTex.colorSpace = THREE.SRGBColorSpace;
+    turfTex.wrapS = turfTex.wrapT = THREE.RepeatWrapping;
+    turfTex.repeat.set(7, 7);
+    turfTex.anisotropy = 4;
+    M.ground.map = turfTex;
+    M.ground.color = new THREE.Color("#ffffff");
+    M.ground.roughness = 1;
+    M.ground.needsUpdate = true;
+  }
+
   const ground = mesh(new THREE.CircleGeometry(70, 48), M.ground, 0, 0, -6, false, true);
   ground.rotation.x = -Math.PI / 2;
   ground.castShadow = false;
+  world.add(ground);
 
-  const plaza = mesh(new THREE.CircleGeometry(7.6, 48), M.plaza, -0.3, 0.006, 2.7, false, true);
-  plaza.rotation.x = -Math.PI / 2;
-  plaza.scale.set(1.12, 0.62, 1);
-  plaza.castShadow = false;
+  if (P.plaza) {
+    const plaza = mesh(new THREE.CircleGeometry(7.6, 48), M.plaza, -0.3, 0.006, 2.7, false, true);
+    plaza.rotation.x = -Math.PI / 2;
+    plaza.scale.set(1.12, 0.62, 1);
+    plaza.castShadow = false;
+    world.add(plaza);
+  }
 
   if (FX.trees) {
     const rng = mulberry32(1234);
@@ -1010,30 +1087,129 @@ export async function createScene({ canvas, root, config = {} }) {
   trailer.position.set(TRAILER_X, 0, 0);
   world.add(trailer);
 
-  // chassis + wheels + hitch
+  // chassis
   trailer.add(mesh(rb(5.2, 0.22, 1.72, 0.04), M.shellTrim, 0, 0.63, 0));
   const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 22);
   const hubGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.27, 18);
+
+  /* ---- arrival rig: wheels, axles, fenders and cab. Fades out at the start of stage 2 when arrival is on. ---- */
+  const rigWheels = [];
+  const rigMats = [];
+  const rigMat = (src) => {
+    const m = src.clone();
+    m.transparent = true;
+    rigMats.push(m);
+    return m;
+  };
+  const MR = {
+    shell: rigMat(M.shell),
+    trim: rigMat(M.shellTrim),
+    tire: rigMat(M.tire),
+    chrome: rigMat(M.chrome),
+    accent: rigMat(M.accent),
+    glass: rigMat(M.glass),
+    head: new THREE.MeshBasicMaterial({ color: 0xfff1d6, toneMapped: false, transparent: true }),
+  };
+  rigMats.push(MR.head);
+  const rigGlowMat = new THREE.SpriteMaterial({
+    map: glowTex,
+    color: new THREE.Color("#ffe3ad"),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false,
+    fog: false,
+  });
+  const puffMat = new THREE.SpriteMaterial({
+    map: glowTex,
+    color: new THREE.Color("#ffe6bd"),
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+    toneMapped: false,
+    fog: false,
+  });
+
+  const rigParts = new THREE.Group();
+  trailer.add(rigParts);
   for (const wx of [-0.6, 0.75]) {
     for (const wz of [-1.0, 1.0]) {
-      const w = mesh(wheelGeo, M.tire, wx, 0.36, wz);
-      w.rotation.x = Math.PI / 2;
-      const hub = mesh(hubGeo, M.chrome, wx, 0.36, wz, false);
+      const wg = new THREE.Group();
+      wg.position.set(wx, 0.36, wz);
+      const tire = mesh(wheelGeo, MR.tire, 0, 0, 0);
+      tire.rotation.x = Math.PI / 2;
+      wg.add(tire);
+      const hub = mesh(hubGeo, MR.chrome, 0, 0, 0, false);
       hub.rotation.x = Math.PI / 2;
+      wg.add(hub);
+      rigParts.add(wg);
+      rigWheels.push(wg);
     }
-    // fender arch
-    const fender = mesh(rb(0.98, 0.07, 0.34, 0.03), M.shellTrim, wx, 0.8, 1.0);
-    trailer.add(fender);
+    rigParts.add(mesh(rb(0.98, 0.07, 2.2, 0.03), MR.trim, wx, 0.8, 0));
   }
-  // hitch
+  for (const ax of [-0.6, 0.75, -4.3]) {
+    const axle = mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.9, 8), MR.trim, ax, 0.36, 0, false);
+    axle.rotation.x = Math.PI / 2;
+    rigParts.add(axle);
+  }
+
+  // tow hitch (only when there is no cab)
+  const hitch = new THREE.Group();
   const hitchBar = rb(1.15, 0.08, 0.08, 0.02);
   for (const hz of [-0.34, 0.34]) {
     const bar = mesh(hitchBar, M.shellTrim, 2.92, 0.56, hz * 0.55);
     bar.rotation.y = hz > 0 ? -0.28 : 0.28;
-    trailer.add(bar);
+    hitch.add(bar);
   }
-  trailer.add(mesh(rb(0.34, 0.16, 0.26, 0.04), M.shellTrim, 3.45, 0.56, 0));
-  trailer.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.6, 8), M.chrome, 3.45, 0.28, 0));
+  hitch.add(mesh(rb(0.34, 0.16, 0.26, 0.04), M.shellTrim, 3.45, 0.56, 0));
+  hitch.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.6, 8), M.chrome, 3.45, 0.28, 0));
+  hitch.visible = !arrival;
+  trailer.add(hitch);
+
+  // cab joined to the +x end of the box
+  const cab = new THREE.Group();
+  cab.visible = arrival;
+  trailer.add(cab);
+  if (arrival) {
+    for (const wz of [-1.0, 1.0]) {
+      const wg = new THREE.Group();
+      wg.position.set(-4.3, 0.4, wz);
+      const tire = mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.28, 22), MR.tire, 0, 0, 0);
+      tire.rotation.x = Math.PI / 2;
+      wg.add(tire);
+      const hub = mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.29, 18), MR.chrome, 0, 0, 0, false);
+      hub.rotation.x = Math.PI / 2;
+      wg.add(hub);
+      rigParts.add(wg);
+      rigWheels.push(wg);
+    }
+    // cab joined to the -x (left) end of the box, facing left
+    cab.add(mesh(rb(2.6, 0.5, 1.86, 0.08), MR.trim, -4.08, 0.82, 0));
+    cab.add(mesh(rb(2.6, 2.25, 2.06, 0.3), MR.shell, -4.16, 2.18, 0));
+    cab.add(mesh(rb(1.35, 0.2, 1.72, 0.09), MR.trim, -3.72, 3.36, 0));
+    cab.add(mesh(rb(0.08, 0.92, 1.78, 0.08), MR.glass, -5.46, 2.5, 0));
+    for (const wz of [1.035, -1.035]) {
+      cab.add(mesh(rb(1.02, 0.7, 0.05, 0.06), MR.glass, -4.42, 2.5, wz));
+      cab.add(mesh(rb(0.035, 1.5, 0.03, 0.01), MR.trim, -4.02, 1.95, wz > 0 ? 1.055 : -1.055, false));
+      cab.add(mesh(rb(0.24, 0.05, 0.06, 0.02), MR.chrome, -4.55, 2.02, wz > 0 ? 1.06 : -1.06, false));
+      cab.add(mesh(rb(0.05, 0.05, 0.26, 0.02), MR.trim, -5.08, 2.72, wz > 0 ? 1.14 : -1.14, false));
+      cab.add(mesh(rb(0.07, 0.32, 0.16, 0.04), MR.trim, -5.1, 2.62, wz > 0 ? 1.28 : -1.28, false));
+      cab.add(mesh(rb(2.25, 0.055, 0.02, 0.01), MR.accent, -4.14, 1.22, wz > 0 ? 1.056 : -1.056, false, false));
+    }
+    cab.add(mesh(rb(0.06, 0.44, 1.25, 0.04), MR.trim, -5.47, 1.48, 0));
+    for (const gy of [1.36, 1.48, 1.6]) cab.add(mesh(rb(0.04, 0.05, 1.1, 0.02), MR.chrome, -5.5, gy, 0, false));
+    cab.add(mesh(rb(0.2, 0.3, 2.1, 0.08), MR.trim, -5.46, 0.88, 0));
+    for (const wz of [-0.82, 0.82]) {
+      cab.add(mesh(rb(0.07, 0.16, 0.34, 0.05), MR.head, -5.48, 1.45, wz, false, false));
+      addGlow(cab, rigGlowMat, -5.58, 1.45, wz, 1.2, 1.2);
+    }
+    cab.add(mesh(rb(1.06, 0.07, 2.12, 0.03), MR.trim, -4.3, 0.86, 0));
+    // dust puffs for the vanish trick
+    addGlow(cab, puffMat, -4.15, 0.75, 0.9, 4.4, 2.4);
+    addGlow(cab, puffMat, 0.1, 0.55, 0.95, 3.8, 1.9);
+  }
 
   // body shell
   trailer.add(mesh(rb(5.4, 2.72, 0.16, 0.04), M.shell, 0, 2.1, -1.02)); // back wall
@@ -1348,17 +1524,17 @@ export async function createScene({ canvas, root, config = {} }) {
 
     const makeLeg = (sx) => {
       const thigh = new THREE.Group();
-      thigh.position.set(sx * 0.11, 0, 0);
+      thigh.position.set(sx * 0.105, 0, 0);
       hips.add(thigh);
-      thigh.add(mesh(new THREE.CapsuleGeometry(0.085, 0.34, 4, 8), M.golferPants, 0, -0.24, 0));
+      thigh.add(mesh(limbGeo(0.086, 0.064, 0.3, 10), M.golferPants, 0, -0.2, 0));
       const shin = new THREE.Group();
-      shin.position.set(0, -0.48, 0);
+      shin.position.set(0, -0.44, 0);
       thigh.add(shin);
-      shin.add(mesh(new THREE.CapsuleGeometry(0.068, 0.34, 4, 8), M.golferPants, 0, -0.22, 0));
+      shin.add(mesh(limbGeo(0.062, 0.046, 0.36, 10), M.golferPants, 0, -0.22, 0));
       const foot = new THREE.Group();
-      foot.position.set(0, -0.46, 0);
+      foot.position.set(0, -0.5, 0);
       shin.add(foot);
-      foot.add(mesh(rb(0.13, 0.09, 0.27, 0.035), M.shoe, 0, 0.01, -0.06));
+      foot.add(mesh(rb(0.125, 0.09, 0.28, 0.04), M.shoe, 0, 0.035, -0.06));
       return { thigh, shin, foot };
     };
     const legL = makeLeg(-1);
@@ -1367,31 +1543,40 @@ export async function createScene({ canvas, root, config = {} }) {
     const torso = new THREE.Group();
     torso.position.y = 0.02;
     hips.add(torso);
-    const chest = mesh(new THREE.CapsuleGeometry(0.175, 0.36, 4, 10), M.golfer, 0, 0.3, 0);
-    chest.scale.set(1.12, 1, 0.78);
+    const belt = mesh(new THREE.CylinderGeometry(0.152, 0.158, 0.07, 16), M.shoe, 0, 0.035, 0);
+    belt.scale.z = 0.72;
+    torso.add(belt);
+    const chest = mesh(torsoGeo(), M.golfer, 0, 0.27, 0);
+    chest.scale.set(1.06, 1.04, 0.72);
     torso.add(chest);
-    for (const sx of [-1, 1]) torso.add(mesh(new THREE.SphereGeometry(0.088, 10, 8), M.golfer, sx * 0.205, 0.46, 0));
-    torso.add(mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.1, 8), M.golferSkin, 0, 0.61, 0));
+    const collar = mesh(new THREE.TorusGeometry(0.07, 0.024, 6, 14), M.golferCap, 0, 0.612, 0, false);
+    collar.rotation.x = Math.PI / 2;
+    collar.scale.set(1, 0.82, 1);
+    torso.add(collar);
+    torso.add(mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.14, 10), M.golferSkin, 0, 0.62, 0));
     const head = new THREE.Group();
-    head.position.set(0, 0.72, -0.01);
+    head.position.set(0, 0.73, -0.01);
     torso.add(head);
-    head.add(mesh(new THREE.SphereGeometry(0.11, 16, 12), M.golferSkin, 0, 0, 0));
-    head.add(mesh(new THREE.SphereGeometry(0.116, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), M.golferCap, 0, 0.012, 0));
-    head.add(mesh(rb(0.16, 0.022, 0.14, 0.01), M.golferCap, 0, 0.03, -0.14));
+    const skull = mesh(new THREE.SphereGeometry(0.106, 18, 14), M.golferSkin, 0, 0, 0);
+    skull.scale.set(0.95, 1.1, 1.02);
+    head.add(skull);
+    head.add(mesh(new THREE.SphereGeometry(0.112, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), M.golferCap, 0, 0.014, 0.004));
+    head.add(mesh(rb(0.17, 0.022, 0.15, 0.01), M.golferCap, 0, 0.028, -0.135));
 
     const arms = new THREE.Group();
-    arms.position.set(0, 0.46, 0);
+    arms.position.set(0, 0.47, 0);
     torso.add(arms);
     const makeArm = (sx) => {
       const arm = new THREE.Group();
       arm.position.set(sx * 0.205, 0, 0);
       arms.add(arm);
-      arm.add(mesh(new THREE.CapsuleGeometry(0.058, 0.22, 4, 8), M.golfer, 0, -0.15, 0));
+      arm.add(mesh(limbGeo(0.062, 0.056, 0.12, 9), M.golfer, 0, -0.07, 0));
+      arm.add(mesh(limbGeo(0.05, 0.044, 0.2, 9), M.golferSkin, 0, -0.2, 0));
       const fore = new THREE.Group();
-      fore.position.set(0, -0.30, 0);
+      fore.position.set(0, -0.3, 0);
       arm.add(fore);
-      fore.add(mesh(new THREE.CapsuleGeometry(0.05, 0.2, 4, 8), M.golferSkin, 0, -0.13, 0));
-      fore.add(mesh(new THREE.SphereGeometry(0.052, 10, 8), M.golferSkin, 0, -0.27, 0));
+      fore.add(mesh(limbGeo(0.045, 0.036, 0.2, 9), M.golferSkin, 0, -0.11, 0));
+      fore.add(mesh(new THREE.SphereGeometry(0.046, 10, 8), M.golferSkin, 0, -0.235, 0));
       return { arm, fore };
     };
     const armL = makeArm(-1);
@@ -1600,32 +1785,85 @@ export async function createScene({ canvas, root, config = {} }) {
     return g;
   };
 
-  const makePerson = (rng, { drink = false } = {}) => {
+  const makePerson = (rng, { drink = false, dress = false } = {}) => {
     const g = new THREE.Group();
     const skinMat = M.skin[Math.floor(rng() * M.skin.length)];
     const topMat = M.clothes[Math.floor(rng() * M.clothes.length)];
     const bottomMat = M.pants[Math.floor(rng() * M.pants.length)];
     const hairMat = M.hair[Math.floor(rng() * M.hair.length)];
+    const female = dress || rng() > 0.52;
+    const shoulderK = female ? 0.95 : 1.08;
+    const dressed = dress || (female && rng() > 0.45);
+
+    // shoes
     for (const sx of [-1, 1]) {
-      g.add(mesh(new THREE.CapsuleGeometry(0.072, 0.56, 4, 8), bottomMat, sx * 0.095, 0.45, 0));
-      g.add(mesh(rb(0.13, 0.08, 0.25, 0.035), M.shoe, sx * 0.095, 0.04, 0.045, false));
+      g.add(mesh(rb(0.115, 0.075, 0.25, 0.035), female ? M.cup : M.shoe, sx * 0.095, 0.04, 0.05, false));
     }
-    const torso = mesh(new THREE.CapsuleGeometry(0.165, 0.4, 4, 10), topMat, 0, 1.09, 0);
-    torso.scale.set(1.08, 1, 0.78);
-    g.add(torso);
-    for (const sx of [-1, 1]) {
-      const arm = mesh(new THREE.CapsuleGeometry(0.046, 0.46, 4, 8), topMat, sx * 0.232, 1.05, 0.02);
-      arm.rotation.z = sx * 0.1;
-      g.add(arm);
-      g.add(mesh(new THREE.SphereGeometry(0.046, 8, 6), skinMat, sx * 0.258, 0.79, 0.03, false));
-      if (drink && sx === 1) {
-        g.add(mesh(new THREE.CylinderGeometry(0.036, 0.028, 0.14, 10), M.cup, sx * 0.27, 0.88, 0.11, false));
+    // legs / skirt
+    if (dressed) {
+      const skirt = mesh(new THREE.CylinderGeometry(0.142, 0.265, 0.58, 14), topMat, 0, 0.61, 0);
+      g.add(skirt);
+      for (const sx of [-1, 1]) {
+        g.add(mesh(limbGeo(0.048, 0.035, 0.26, 8), skinMat, sx * 0.085, 0.22, 0));
+      }
+    } else {
+      for (const sx of [-1, 1]) {
+        g.add(mesh(limbGeo(0.082, 0.062, 0.32, 9), bottomMat, sx * 0.098, 0.62, 0));
+        g.add(mesh(limbGeo(0.06, 0.043, 0.34, 9), bottomMat, sx * 0.092, 0.28, 0));
       }
     }
-    g.add(mesh(new THREE.CylinderGeometry(0.05, 0.056, 0.1, 8), skinMat, 0, 1.5, 0, false));
-    g.add(mesh(new THREE.SphereGeometry(0.112, 14, 10), skinMat, 0, 1.62, 0));
-    g.add(mesh(new THREE.SphereGeometry(0.118, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat, 0, 1.64, -0.015, false));
-    const h = 0.93 + rng() * 0.13;
+    // torso (shirt / dress)
+    const torso = mesh(torsoGeo(), topMat, 0, 1.09, 0);
+    torso.scale.set(shoulderK, 0.96, 0.68);
+    g.add(torso);
+    // arms
+    for (const sx of [-1, 1]) {
+      const arm = new THREE.Group();
+      arm.position.set(sx * 0.212 * shoulderK, 1.31, 0);
+      g.add(arm);
+      arm.add(mesh(limbGeo(0.056, 0.05, 0.11, 8), dressed && sx === 1 && drink ? topMat : topMat, 0, -0.065, 0));
+      arm.add(mesh(limbGeo(0.047, 0.041, 0.19, 8), skinMat, 0, -0.21, 0));
+      const fore = new THREE.Group();
+      fore.position.set(0, -0.32, 0);
+      arm.add(fore);
+      fore.add(mesh(limbGeo(0.041, 0.034, 0.2, 8), skinMat, 0, -0.11, 0));
+      fore.add(mesh(new THREE.SphereGeometry(0.044, 8, 6), skinMat, 0, -0.235, 0, false));
+      if (drink && sx === 1) {
+        arm.rotation.set(-0.42, 0, -0.08);
+        fore.rotation.x = -1.28;
+        const cup = mesh(new THREE.CylinderGeometry(0.036, 0.028, 0.13, 10), M.cup, 0.262 * shoulderK, 1.08, 0.35, false);
+        g.add(cup);
+      } else {
+        arm.rotation.set(0.04, 0, sx * 0.11);
+        fore.rotation.x = -0.22;
+      }
+    }
+    // neck + head
+    g.add(mesh(new THREE.CylinderGeometry(0.045, 0.052, 0.1, 8), skinMat, 0, 1.455, 0, false));
+    const head = new THREE.Group();
+    head.position.set(0, 1.57, 0.008);
+    g.add(head);
+    const skull = mesh(new THREE.SphereGeometry(0.102, 16, 12), skinMat, 0, 0, 0);
+    skull.scale.set(0.94, 1.1, 0.98);
+    head.add(skull);
+    head.add(mesh(new THREE.SphereGeometry(0.108, 14, 9, 0, Math.PI * 2, 0, Math.PI * 0.54), hairMat, 0, 0.014, -0.008, false));
+    if (female) {
+      const hairBack = mesh(new THREE.SphereGeometry(1, 12, 10), hairMat, 0, -0.09, -0.062, false);
+      hairBack.scale.set(0.108, 0.21, 0.07);
+      hairBack.rotation.x = 0.12;
+      head.add(hairBack);
+      const sideL = mesh(new THREE.SphereGeometry(1, 8, 8), hairMat, -0.075, -0.03, -0.02, false);
+      sideL.scale.set(0.045, 0.16, 0.06);
+      head.add(sideL);
+      const sideR = mesh(new THREE.SphereGeometry(1, 8, 8), hairMat, 0.075, -0.03, -0.02, false);
+      sideR.scale.set(0.045, 0.16, 0.06);
+      head.add(sideR);
+    } else {
+      const quiff = mesh(new THREE.SphereGeometry(1, 10, 8), hairMat, 0.01, 0.085, 0.035, false);
+      quiff.scale.set(0.075, 0.04, 0.06);
+      head.add(quiff);
+    }
+    const h = 0.95 + rng() * 0.1;
     g.scale.setScalar(h);
     return g;
   };
@@ -1703,20 +1941,22 @@ export async function createScene({ canvas, root, config = {} }) {
   const people = [];
   {
     const list = [
-      [-4.95, 4.0, Math.PI + 0.35, 1],
-      [-4.3, 3.78, Math.PI - 0.12, 1],
-      [0.5, 4.65, Math.PI - 0.45, 1],
-      [1.08, 3.78, Math.PI + 0.2, 0],
-      [-1.58, 5.0, Math.PI + 0.85, 1],
-      [1.98, 4.35, Math.PI - 0.5, 1],
-      [2.92, 2.48, 0.12, 0],
-      [3.68, 2.62, -0.16, 1],
-      [4.48, 2.44, 0.18, 0],
-      [5.22, 2.7, -0.22, 1],
-      [3.05, 4.05, Math.PI - 0.15, 1],
+      [-4.95, 4.0, Math.PI + 0.35, 1, 0],
+      [-4.3, 3.78, Math.PI - 0.12, 1, 1],
+      [0.5, 4.65, Math.PI - 0.45, 1, 0],
+      [1.08, 3.78, Math.PI + 0.2, 0, 0],
+      [-1.58, 5.0, Math.PI + 0.85, 1, 1],
+      [1.98, 4.35, Math.PI - 0.5, 1, 0],
+      [2.92, 2.48, 0.12, 0, 0],
+      [3.68, 2.62, -0.16, 1, 1],
+      [4.48, 2.44, 0.18, 0, 0],
+      [5.22, 2.7, -0.22, 1, 0],
+      [3.05, 4.05, Math.PI - 0.15, 1, 1],
+      [0.05, 5.25, Math.PI - 0.9, 1, 0],
+      [4.2, 3.6, Math.PI + 0.5, 0, 1],
     ];
-    list.forEach(([px, pz, yaw, drink], i) => {
-      const person = makePerson(rngPeople, { drink: Boolean(drink) });
+    list.forEach(([px, pz, yaw, drink, dress], i) => {
+      const person = makePerson(rngPeople, { drink: Boolean(drink), dress: Boolean(dress) });
       person.position.set(px, 0, pz);
       person.rotation.y = yaw;
       addEventItem(person, 0.22 + i * 0.03, 0.26, { rise: 0.5, from: 0.92 });
@@ -1864,14 +2104,41 @@ export async function createScene({ canvas, root, config = {} }) {
 
   function update(t, time = 0) {
     const tt = clamp01(t);
+    const p1 = seg(tt, 0, S2);
     const p2 = seg(tt, S2, S3);
     const p3 = seg(tt, S3, S4);
     const p4 = seg(tt, S4, S5);
     const p5 = seg(tt, S5, S6);
     const stage4On = tt >= S4 - 0.0005;
 
+    /* --- stage 1: the truck drives in, then its cab, wheels and axles vanish --- */
+    if (arrival) {
+      const drive = easeOutCubic(seg(p1, 0.0, 1.0));
+      const travel = (1 - drive) * 9.5;
+      trailer.position.x = TRAILER_X + travel;
+      const spin = travel / 0.36;
+      for (const wg of rigWheels) wg.rotation.z = -spin;
+      const fade = 1 - easeInOutCubic(seg(p2, 0.0, 0.15));
+      const lift = (1 - fade) * 0.32;
+      for (const m of rigMats) m.opacity = fade;
+      rigGlowMat.opacity = fade * 0.85;
+      cab.position.y = lift;
+      rigParts.position.y = lift * 0.5;
+      puffMat.opacity = Math.sin(Math.PI * clamp01(seg(p2, 0.0, 0.2))) * 0.5;
+      cab.visible = fade > 0.004;
+      rigParts.visible = fade > 0.004;
+    } else {
+      trailer.position.x = TRAILER_X;
+      rigGlowMat.opacity = 0;
+      puffMat.opacity = 0;
+    }
+
     /* --- stage 2: unfold --- */
-    const open = easeInOutCubic(seg(p2, 0.02, 0.42));
+    const kOpen = arrival ? 0.13 : 0.02;
+    const kDeck = 0.34;
+    const kStep = 0.46;
+    const kLed = arrival ? 0.54 : 0.52;
+    const open = easeInOutCubic(seg(p2, kOpen, kOpen + 0.34));
     hinge.rotation.x = -open * 1.72;
     // struts
     const cosO = Math.cos(hinge.rotation.x);
@@ -1884,15 +2151,15 @@ export async function createScene({ canvas, root, config = {} }) {
       placeBar(st.bar, tmpA, tmpB);
       st.bar.visible = open > 0.03;
     }
-    const dOpen = easeInOutCubic(seg(p2, 0.34, 0.68));
-    deckPivot.visible = p2 > 0.05 && dOpen > 0.0005;
+    const dOpen = easeInOutCubic(seg(p2, kDeck, kDeck + 0.34));
+    deckPivot.visible = open > 0.04 && dOpen > 0.0005;
     deckPivot.rotation.x = -(1 - dOpen) * 1.45;
 
-    const stepS = easeOutBack(seg(p2, 0.46, 0.78), 0.7);
-    stepsRoot.visible = p2 > 0.44;
+    const stepS = easeOutBack(seg(p2, kStep, kStep + 0.32), 0.7);
+    stepsRoot.visible = p2 > kStep - 0.02;
     stepsRoot.rotation.x = (1 - stepS) * 1.35;
 
-    const ledOn = easeOutCubic(seg(p2, 0.52, 0.88));
+    const ledOn = easeOutCubic(seg(p2, kLed, kLed + 0.38));
     M.led.color.copy(ledColor).multiplyScalar(0.04 + 0.96 * ledOn);
     const flicker = 1 + Math.sin(time * 2.1) * 0.025 * ledOn;
     glowMats.led.opacity = ledOn * 0.46 * flicker;
@@ -2123,11 +2390,17 @@ export async function createScene({ canvas, root, config = {} }) {
     if (liveryTex.lockup) liveryTex.lockup.dispose();
     if (liveryTex.symbol) liveryTex.symbol.dispose();
     if (fallbackLockupTex) fallbackLockupTex.dispose();
+    if (turfTex) turfTex.dispose();
+    for (const m of rigMats) if (m && m.dispose) m.dispose();
+    rigGlowMat.dispose();
+    puffMat.dispose();
+    Object.values(geoCache).forEach((g) => g && g.dispose && g.dispose());
     renderer.dispose();
   }
 
   resize();
   update(0, 0);
+  if (window.__GOLFDECK_DEBUG__) window.__gdScene = { scene, camera, renderer, M, P, FX };
 
   return { update, render, resize, dispose };
 }

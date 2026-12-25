@@ -1,14 +1,15 @@
 # 3D assets and licences
 
-## Current state (Phase 1, pilots)
+## Current state (Phase 2, round 1 — refined Sesión Continua pilot)
 
-The shared greybox scene (`pilots/shared/scene.js`) is 100% procedural Three.js geometry and generated canvas textures. No external 3D models, textures or HDRIs are used yet. No paid 3D generator was used.
+The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js geometry and generated canvas textures. No external 3D models, textures or HDRIs are used yet. No paid 3D generator was used. Phase 2 added: a truck cab + wheel/axle/fender rig that fades out after arrival (`intro: "truck"`), a generated mowed-lawn texture (`fx.turf`), a real ground plane added to the world (it was missing in Phase 1), and rebuilt tapered-limb golfer and crowd figures with hair, dresses, sleeves and drinks.
 
 ### Scene nodes (all generated in code, ready to be replaced by `public/models/<node_name>.glb` in Phase 3)
 
 | Node | Current implementation (procedural) | Phase 3 target |
 |---|---|---|
-| `trailer_body` | Rounded-box shell, chassis, wheels, hitch, corner LED strips, end-wall emblem | Blender hard-surface GLB or Three.js upgrade |
+| `trailer_body` | Rounded-box shell, chassis, corner LED strips, end-wall emblem, ground plane with mowed-lawn texture | Blender hard-surface GLB or Three.js upgrade |
+| `truck_cab` (new) | Arrival rig: rounded cab with glass, grille, mirrors, bumper, headlights and gold belt line; trailer wheels, axles, fenders fade out with it | Separate `.glb` or upgraded cab model |
 | `side_panel` | Hinged awning panel with struts, livery lockup, underside LED perimeter | idem |
 | `deck` | Folding deck pivot with beveled fascia and LED strip | idem |
 | `steps` | Folding four-step rig with LED nosings | idem |
@@ -19,10 +20,10 @@ The shared greybox scene (`pilots/shared/scene.js`) is 100% procedural Three.js 
 | `launch_monitor` | Rounded-box unit, pole, lens | idem |
 | `projector` | Ceiling unit with mount and lens | idem |
 | `food_truck` | Procedural truck: wooden lower body, pillars, header lockup, warm interior canvas, counter, three beer taps, awning, wheels | Blender GLB or upgraded Three.js |
-| `golfer` | Procedural articulated figure (root, hips, torso, head, arms, club, legs) with swing animation | Clean stylised figure or licensed CC0 model |
+| `golfer` | Procedural articulated figure rebuilt with lathe-tapered legs and arms, shaped torso, collar, belt, cap, sleeves, skin forearms; same swing animation | Clean stylised figure or licensed CC0 model |
 | `golf_bag` | Procedural bag with clubs, pocket, GD emblem, two instances | Licensed CC0 model or stylised code model |
 | `lounge` | Three sofas, two low tables, rug, lanterns (procedural) | Licensed CC0 models or upgraded code |
-| `crowd` | Eleven procedural people with idle sway | Licensed CC0 models or stylised figures |
+| `crowd` | Thirteen procedural people (tapered limbs, shaped torsos, hair volumes, dresses, sleeves, drinks) with idle sway | Licensed CC0 models or stylised figures |
 | `plants`, `lanterns` | Procedural potted plants and lanterns | idem |
 | `festoon_lights` | Code-built catenary strings with instanced bulbs and glow sprites | idem |
 | `ball` | Code-built sphere with flight path | idem |
@@ -47,10 +48,10 @@ Every family is stored under `pilots/shared/fonts/<family>/` with its `OFL.txt`.
 | Barlow (400–800) | 01 body | `fonts/barlow/` |
 | JetBrains Mono (variable, wght) | 01 annotations | `fonts/jetbrains-mono/` |
 | Newsreader (variable, wght + opsz; roman + italic) | 02 display | `fonts/newsreader/` |
-| Familjen Grotesk (variable, wght; roman + italic) | 02 body | `fonts/familjen/` |
+| Familjen Grotesk (variable, wght; roman + italic) | 02 body + pilots index | `fonts/familjen/` |
 | Archivo (variable, wght + wdth; roman + italic) | 03 display + text | `fonts/archivo/` |
 | DM Mono (400, 500) | 03 labels | `fonts/dm-mono/` |
-| Bodoni Moda (variable, wght + opsz; roman + italic) | 04 display | `fonts/bodoni-moda/` |
+| Fraunces (variable, wght + opsz + SOFT + WONK; roman + italic) | 04 display (chosen direction) and pilots index | `fonts/fraunces/` |
 | Instrument Sans (variable, wght + wdth; roman + italic) | 04 body/credits | `fonts/instrument-sans/` |
 
 Fonts were obtained from the Fontsource npm packages (`@fontsource-variable/*`, `@fontsource/*`) and copied as latin WOFF2 files. Licences were verified as SIL OFL 1.1.
@@ -62,6 +63,6 @@ The existing deck monogram (`docs/reference/golfdeck-logo.png`: compact rounded-
 - `pilots/01-despliegue/`: GD monogram in Big Shoulders with an orange awning flap and deck line.
 - `pilots/02-hora-dorada/`: GD monogram built from a sunset arc (G) and a butter sun bowl (D) on a horizon.
 - `pilots/03-club-de-barrio/`: GD monogram as a yellow riso sticker with blue letters and red offset shadow.
-- `pilots/04-sesion-continua/`: GD monogram in Bodoni Moda italic with a lime dot leaving the D.
+- `pilots/04-sesion-continua/`: GD monogram in Fraunces italic with a gold dot leaving the D; wordmark *Golf* roman + *Deck* italic with gold dot; light version on a deep-green tile. Regenerated in Phase 2 round 1 (Bodoni Moda version removed).
 
 Files per pilot: `logo-lockup-light.svg`, `logo-lockup-dark.svg`, `logo-symbol-light.svg`, `logo-symbol-dark.svg`, `logo-wordmark-light.svg`, `logo-wordmark-dark.svg`, `favicon.svg`.

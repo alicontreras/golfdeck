@@ -19,8 +19,6 @@ Instructions for any agent working in this repository. Read `docs/progress.md` f
 
 ## Current phase
 
-Phase 1 is complete and committed locally. Four pilots live in `pilots/01-despliegue`, `pilots/02-hora-dorada`, `pilots/03-club-de-barrio` and `pilots/04-sesion-continua`, sharing the greybox scroll scene in `pilots/shared/`, with the comparison page in `pilots/index.html`.
+**Phase 2, round 1 complete — awaiting reviewer feedback.** The chosen direction is Sesión Continua (`pilots/04-sesion-continua`), refined for a premium golf audience: golden-hour palette and lawn, Fraunces + Instrument Sans, truck-arrival intro, better figures, short Isra Bravo-style copy. Brand guide in `docs/brand/brand-guide.md` and `docs/brand/index.html`.
 
-Status: **waiting for the reviewer's answer**. Do not start Phase 2 work until the reviewer says what they like and dislike and which direction to refine. Phase 3 only starts when the reviewer writes "guía aprobada".
-
-Status, decisions, rejected options, verification results and next action are tracked in `docs/progress.md`.
+Do not start Phase 3 until the reviewer writes "guía aprobada". Apply only what the next feedback covers and keep what the reviewer liked. Status, decisions, rejected options and verification results are in `docs/progress.md`.

@@ -226,9 +226,27 @@
     }
 
     .pilot__plate--4 {
-      background: #0c0f26;
-      border: 1px solid rgba(233, 231, 245, 0.22);
-      box-shadow: 5px 5px 0 #d7ff52;
+      background: #132a22;
+      border: 1px solid rgba(245, 237, 221, 0.2);
+      box-shadow: 5px 5px 0 #c9a24a;
+    }
+
+    .pilot--chosen {
+      border-color: #132a22;
+      box-shadow: inset 5px 0 0 #c9a24a;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #c9a24a;
+      color: #132a22;
+      font: 600 10px/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: middle;
     }
 
     .plate__row {
@@ -447,7 +465,7 @@
   <div class="wrap">
     <header class="top">
       <span>GolfDeck · Fase 1 · Cuatro direcciones de identidad</span>
-      <span>Documento de trabajo para revisión</span>
+      <span>Fase 2 · Dirección elegida: Sesión Continua (04)</span>
     </header>
 
     <section class="intro" aria-labelledby="page-title">
@@ -461,7 +479,7 @@
     <ul class="howto" aria-label="Cómo revisar los pilotos">
       <li><strong>1.</strong> Abre la hoja de marca y la página de muestra de cada uno.</li>
       <li><strong>2.</strong> Baja despacio por la portada: el tráiler se despliega en seis etapas.</li>
-      <li><strong>3.</strong> Apunta qué te gusta y qué no de cada dirección. Se pueden mezclar piezas.</li>
+      <li><strong>3.</strong> La dirección elegida es <strong>Sesión Continua (04)</strong>, ya refinada en Fase 2: atardecer dorado, Fraunces y textos cortos.</li>
     </ul>
 
     <section class="pilots" aria-label="Los cuatro pilotos">
@@ -531,20 +549,20 @@
         </div>
       </article>
 
-      <article class="pilot">
+      <article class="pilot pilot--chosen">
         <span class="pilot__no">04</span>
         <div>
-          <h2 class="pilot__title">Sesión Continua</h2>
-          <p class="pilot__concept">El espectáculo nocturno que convierte cualquier sitio en el plan de la noche: secuencia de título de cine, pantalla encendida y bola que sale del marco.</p>
-          <p class="pilot__meta">Medianoche y lima · Bodoni Moda + Instrument Sans · Fundido y travelling</p>
+          <h2 class="pilot__title">Sesión Continua <span class="badge">Elegida · Fase 2</span></h2>
+          <p class="pilot__concept">Cine al atardecer: llega un camión, desaparecen cabina, ruedas y ejes, se queda la caja y se abre un campo de golf.</p>
+          <p class="pilot__meta">Verde bosque y oro viejo · Fraunces + Instrument Sans · Fundido y travelling</p>
         </div>
         <div class="pilot__plate pilot__plate--4">
-          <img src="04-sesion-continua/logo-lockup-dark.svg" alt="Logotipo de Sesión Continua" width="470" height="118">
+          <img src="04-sesion-continua/logo-lockup-dark.svg" alt="Logotipo de Sesión Continua" width="574" height="110">
           <div class="plate__row">
             <ul class="swatches" aria-label="Paleta de Sesión Continua">
-              <li style="--c:#0c0f26"></li><li style="--c:#05060f"></li><li style="--c:#d7ff52"></li><li style="--c:#ffc46b"></li><li style="--c:#e9e7f5"></li>
+              <li style="--c:#132a22"></li><li style="--c:#f5eddd"></li><li style="--c:#c9a24a"></li><li style="--c:#7d5a1b"></li><li style="--c:#356a48"></li>
             </ul>
-            <span>GD con punto que sale</span>
+            <span>GD + punto oro</span>
           </div>
         </div>
         <div class="pilot__links">
@@ -573,61 +591,61 @@
               <td>Máquina que se despliega en fiesta.</td>
               <td>La mejor hora del día, hospitalidad al atardecer.</td>
               <td>El club sin sede fija, de todos.</td>
-              <td>El espectáculo nocturno que se instala donde estés.</td>
+              <td>Cine al atardecer: llega un camión, se queda la caja y aparece un campo de golf.</td>
             </tr>
             <tr>
               <th scope="row">Símbolo</th>
               <td>Monograma GD en condensada, con toldo abatido sobre la D y línea de cubierta.</td>
               <td>Monograma GD geométrico: la G es un arco de sol y la D una cúpula de mantequilla sobre el horizonte.</td>
               <td>Monograma GD expandido dentro de una pegatina amarilla, con sombra roja desplazada.</td>
-              <td>Monograma GD en didone cursiva con un punto lima que sale de la D.</td>
+              <td>Monograma GD en Fraunces con un punto oro que sale de la D.</td>
             </tr>
             <tr>
               <th scope="row">Paleta</th>
               <td>Naranja señal, negro, papel hueso, verde césped.</td>
               <td>Crema, ciruela, teja, mantequilla, olivo.</td>
               <td>Azul club, amarillo, rojo teja, papel riso.</td>
-              <td>Medianoche, negro, lima, ámbar, blanco.</td>
+              <td>Verde bosque, crema marfil, oro viejo, bronce, verde campo.</td>
             </tr>
             <tr>
               <th scope="row">Tipografía</th>
               <td>Big Shoulders 900 + Barlow + JetBrains Mono.</td>
               <td>Newsreader + Familjen Grotesk.</td>
               <td>Archivo Expanded 900 + DM Mono.</td>
-              <td>Bodoni Moda + Instrument Sans.</td>
+              <td>Fraunces + Instrument Sans.</td>
             </tr>
             <tr>
               <th scope="row">Composición</th>
               <td>Cartel técnico, titulares a la izquierda, retícula y cotas.</td>
               <td>Editorial cálido con columna lateral derecha, aire y arcos.</td>
               <td>Bloques de risografía, pegatinas giradas, sombras duras.</td>
-              <td>Encuadre de cine: héroe a la izquierda, subtítulos centrados, taquilla en dos columnas y mucho negro.</td>
+              <td>Título de cine en el cielo dorado, subtítulos sobre degradado verde, ficha técnica en verde bosque y tarjeta final de créditos.</td>
             </tr>
             <tr>
               <th scope="row">Movimiento</th>
               <td>Revelado mecánico con máscaras y subrayados.</td>
               <td>Aparición de amanecer, sin rebotes.</td>
               <td>Estampado con rebote corto y sombra que se asienta.</td>
-              <td>Créditos que se enfocan y abren el tracking, travelling suave, barra de progreso.</td>
+              <td>Fundido, créditos que se enfocan, travelling suave y scroll reversible.</td>
             </tr>
             <tr>
               <th scope="row">Tono</th>
               <td>Directo, físico, con orgullo de taller.</td>
               <td>Cercano, sensorial, anfitrión.</td>
               <td>Colega, chispeante, sin barreras.</td>
-              <td>Magnético, nocturno, con chispa.</td>
+              <td>Sobrio, seguro y al grano. Frases cortas, una idea por línea.</td>
             </tr>
             <tr>
               <th scope="row">Señal en el tráiler</th>
               <td>Cielo azul-noche con horizonte naranja plano y trama de puntos.</td>
               <td>Cielo ciruela-terracota-mantequilla, luz cálida y pantalla con campo de verde y cielo azul.</td>
               <td>Azul eléctrico, bandas amarilla y roja, trama riso y tráiler azul con toldo amarillo.</td>
-              <td>Medianoche, horizonte lima-ámbar, estrellas y acentos lima sobre azul.</td>
+              <td>Atardecer dorado, sol bajo, césped segado en verde, camión que llega y desaparece, luz cálida en el remolque y el food truck.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Los cuatro pilotos comparten el greybox 3D de <code>pilots/shared/</code> (geometría procedural en Three.js, sin build). Cada uno itera el monograma <strong>GD</strong> a su manera y lo aplica en SVG (símbolo, palabra, lockup claro/oscuro y favicon legible a 16 px) al toldo, la pared del remolque, las bolsas de palos y el food truck. Los datos de contacto son marcadores visibles (<code>[EMAIL_CONTACTO]</code>, <code>[TELEFONO]</code>) a la espera de los datos reales.</p>
+      <p class="note">Los cuatro pilotos comparten el greybox 3D de <code>pilots/shared/</code> (geometría procedural en Three.js, sin build). Cada uno itera el monograma <strong>GD</strong> a su manera y lo aplica en SVG al toldo, la pared del remolque, las bolsas de palos y el food truck. La dirección elegida, <strong>Sesión Continua</strong>, está refinada en Fase 2: atardecer dorado, camión que llega y desaparece, figuras más realistas, Fraunces y copy corto. Los datos de contacto son marcadores visibles (<code>[EMAIL_CONTACTO]</code>, <code>[TELEFONO]</code>) a la espera de los datos reales.</p>
     </section>
   </div>
 

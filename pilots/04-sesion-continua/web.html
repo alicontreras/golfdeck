@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GolfDeck — Sesión Continua · Página de muestra</title>
-  <meta name="description" content="GolfDeck lleva un simulador profesional de golf a tu evento dentro de un remolque que se despliega. Juegos rápidos, competición y liga.">
+  <meta name="description" content="GolfDeck lleva un simulador profesional de golf a tu evento. Llega en camión, se queda la caja y se abre un campo de golf. Juegos, competición, liga y food truck opcional.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="../shared/fonts.css">
   <link rel="stylesheet" href="../shared/trailer.css">
@@ -14,21 +14,27 @@
 <body class="p4 page">
   <a class="skip" href="#cartelera">Saltar al contenido</a>
 
-  <section class="trailer trailer--p4" data-trailer aria-label="Sesión Continua: el remolque de GolfDeck se abre y se convierte en el espectáculo de la noche, conducido por el scroll">
+  <section class="trailer trailer--p4" data-trailer aria-label="Sesión Continua: un camión llega, se queda la caja y se abre un campo de golf, conducido por el scroll">
     <div class="trailer__pin">
       <div class="p4-sky" aria-hidden="true"></div>
       <canvas class="trailer__canvas" aria-hidden="true"></canvas>
-      <div class="p4-scrim" aria-hidden="true"></div>
-      <div class="p4-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
       <header class="p4-nav">
         <a class="p4-nav__brand" href="index.html" aria-label="GolfDeck — ver la hoja de marca">
-          <img src="logo-lockup-dark.svg" alt="GolfDeck" width="611" height="106">
+          <img src="logo-lockup-light.svg" alt="GolfDeck" width="509" height="108">
         </a>
         <nav class="p4-nav__links" aria-label="Principal">
           <a href="index.html">Marca</a>
-          <a href="#cartelera">Cartelera</a>
-          <a href="#pedir">Pedir</a>
+          <a href="#cartelera">Juegos</a>
+          <a href="#dentro">Dentro</a>
+          <div class="p4-hud" aria-hidden="true">
+            <button type="button" class="p4-hud__dot" data-goto-stage="1" data-stage-dot="1" tabindex="-1">01</button>
+            <button type="button" class="p4-hud__dot" data-goto-stage="2" data-stage-dot="2" tabindex="-1">02</button>
+            <button type="button" class="p4-hud__dot" data-goto-stage="3" data-stage-dot="3" tabindex="-1">03</button>
+            <button type="button" class="p4-hud__dot" data-goto-stage="4" data-stage-dot="4" tabindex="-1">04</button>
+            <button type="button" class="p4-hud__dot" data-goto-stage="5" data-stage-dot="5" tabindex="-1">05</button>
+            <button type="button" class="p4-hud__dot" data-goto-stage="6" data-stage-dot="6" tabindex="-1">06</button>
+          </div>
           <a class="p4-btn p4-btn--sm" href="#pedir">Pide GolfDeck</a>
         </nav>
       </header>
@@ -36,100 +42,93 @@
       <div class="trailer__stages">
         <article class="stage stage--hero" data-stage="1" data-active="true" style="--on:1">
           <div class="p4-hero">
-            <p class="p4-kicker"><span>01 / 06</span> Una caja negra, de pie, al caer la noche.</p>
+            <p class="p4-kicker"><span>GolfDeck presenta</span> <i aria-hidden="true"></i> 01 / 06</p>
             <h1 class="p4-title">Golf <em>Anywhere.</em></h1>
-            <p class="p4-sub">Llevamos el golf donde está la gente. Un simulador profesional viaja en remolque y, cuando se abre, cualquier sitio se convierte en el plan de la noche.</p>
+            <p class="p4-sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
             <div class="p4-actions">
               <a class="p4-btn" href="#pedir">Pide GolfDeck para tu evento</a>
-              <button class="p4-ghost" type="button" data-goto-stage="2">Que suba el telón <span aria-hidden="true">↓</span></button>
+              <button class="p4-ghost" type="button" data-goto-stage="2">Ver cómo se abre <span aria-hidden="true">↓</span></button>
             </div>
           </div>
         </article>
 
         <article class="stage stage--line" data-stage="2" data-active="false" style="--on:0">
-          <div class="p4-line-copy">
-            <p class="p4-kicker"><span>02 / 06</span> Se abre el telón</p>
-            <p class="p4-line">El lateral sube. La cubierta se despliega. <em>Se encienden las luces.</em></p>
+          <div class="p4-caption">
+            <p class="p4-kicker"><span>02 / 06</span> Desaparece el camión</p>
+            <p class="p4-line">Se queda la caja. <em>Y la caja se abre.</em></p>
+            <p class="p4-note-line">Toldo, cubierta, escalera y luz cálida.</p>
           </div>
         </article>
 
         <article class="stage stage--line" data-stage="3" data-active="false" style="--on:0">
-          <div class="p4-line-copy">
-            <p class="p4-kicker"><span>03 / 06</span> El decorado</p>
-            <p class="p4-line">Dentro: pantalla, datos y césped. <em>El campo está listo.</em></p>
+          <div class="p4-caption">
+            <p class="p4-kicker"><span>03 / 06</span> Dentro</p>
+            <p class="p4-line">Dentro cabe <em>un campo de golf.</em></p>
+            <p class="p4-note-line">Pantalla de impacto · césped técnico · datos de TrackMan en tiempo real.</p>
           </div>
         </article>
 
         <article class="stage stage--line" data-stage="4" data-active="false" style="--on:0">
-          <div class="p4-line-copy">
-            <p class="p4-kicker"><span>04 / 06</span> La función</p>
-            <p class="p4-line">Un golpe. La bola vuela. <em>La pantalla lo aplaude.</em></p>
+          <div class="p4-caption">
+            <p class="p4-kicker"><span>04 / 06</span> El golpe</p>
+            <p class="p4-line">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
           </div>
         </article>
 
         <article class="stage stage--line" data-stage="5" data-active="false" style="--on:0">
-          <div class="p4-line-copy">
-            <p class="p4-kicker"><span>05 / 06</span> Sala llena</p>
-            <p class="p4-line">Entran los sofás, la tortilla, la cerveza <em>y la gente.</em></p>
+          <div class="p4-caption">
+            <p class="p4-kicker"><span>05 / 06</span> La sesión</p>
+            <p class="p4-line">Sofás, tortilla y cerveza fría. <em>El resto lo pone la gente.</em></p>
           </div>
         </article>
 
         <article class="stage stage--cta" data-stage="6" data-active="false" style="--on:0">
-          <div class="p4-line-copy">
-            <p class="p4-kicker"><span>06 / 06</span> Golf Anywhere</p>
-            <p class="p4-line p4-line--cta">Pide GolfDeck <em>para tu evento.</em></p>
-            <p class="p4-cta-sub">Estrenamos la noche donde nos digas: simulador, juegos, competición y zona social.</p>
-            <div class="p4-actions">
-              <a class="p4-btn" href="#pedir">Pide GolfDeck para tu evento</a>
-              <button class="p4-ghost" type="button" data-goto-stage="1">Rebobinar <span aria-hidden="true">↺</span></button>
+          <div class="p4-endcard">
+            <div>
+              <p class="p4-kicker"><span>06 / 06</span> Golf Anywhere</p>
+              <p class="p4-endcard__title">Pide GolfDeck <em>para tu evento.</em></p>
+            </div>
+            <div class="p4-endcard__side">
+              <p>Dinos dónde y cuándo. Te decimos cómo lo montamos.</p>
+              <div class="p4-actions">
+                <a class="p4-btn" href="#pedir">Pide GolfDeck para tu evento</a>
+                <button class="p4-ghost" type="button" data-goto-stage="1">Rebobinar <span aria-hidden="true">↺</span></button>
+              </div>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="p4-hud" aria-hidden="true">
-        <div class="p4-hud__dots">
-          <button type="button" class="p4-hud__dot" data-goto-stage="1" data-stage-dot="1" tabindex="-1">01</button>
-          <button type="button" class="p4-hud__dot" data-goto-stage="2" data-stage-dot="2" tabindex="-1">02</button>
-          <button type="button" class="p4-hud__dot" data-goto-stage="3" data-stage-dot="3" tabindex="-1">03</button>
-          <button type="button" class="p4-hud__dot" data-goto-stage="4" data-stage-dot="4" tabindex="-1">04</button>
-          <button type="button" class="p4-hud__dot" data-goto-stage="5" data-stage-dot="5" tabindex="-1">05</button>
-          <button type="button" class="p4-hud__dot" data-goto-stage="6" data-stage-dot="6" tabindex="-1">06</button>
-        </div>
-      </div>
+
       <div class="p4-progress" aria-hidden="true"><span data-progress-bar></span></div>
     </div>
 
     <div class="static-stages">
       <div class="p4-static-top">
-        <img src="logo-lockup-dark.svg" alt="GolfDeck" width="611" height="106">
+        <img src="logo-lockup-light.svg" alt="GolfDeck" width="509" height="108">
         <a class="p4-btn" href="#pedir">Pide GolfDeck para tu evento</a>
       </div>
       <p class="p4-static-lead">Golf <em>Anywhere.</em></p>
-      <p class="p4-static-sub">Llevamos el golf donde está la gente.</p>
+      <p class="p4-static-sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
       <ol class="p4-static-list">
-        <li><span>Esc. 01</span><div><strong>Una caja negra, de pie, al caer la noche.</strong><p>El remolque espera cerrado. Nadie diría lo que lleva dentro.</p></div></li>
-        <li><span>Esc. 02</span><div><strong>Se abre el telón.</strong><p>El lateral sube y se vuelve toldo; la cubierta y la escalera se despliegan; las tiras de luz se encienden.</p></div></li>
-        <li><span>Esc. 03</span><div><strong>El decorado: pantalla, datos y césped.</strong><p>Pantalla de impacto, pantallas laterales, zona de golpeo con césped técnico, proyector y golf bag.</p></div></li>
-        <li><span>Esc. 04</span><div><strong>Un golpe y la bola vuela.</strong><p>El jugador golpea y la trayectoria cruza la pantalla con sus datos en tiempo real.</p></div></li>
-        <li><span>Esc. 05</span><div><strong>Sala llena.</strong><p>Sofás, mesas bajas, farolillos, plantas, gente y el food truck de tortilla con sus grifos de cerveza.</p></div></li>
-        <li><span>Esc. 06</span><div><strong>Golf Anywhere.</strong><p>Función completa. Pide GolfDeck para tu evento.</p></div></li>
+        <li><span>01</span><div><strong>Llega el camión.</strong><p>Un remolque con cabina, ruedas y ejes. De momento, solo eso.</p></div></li>
+        <li><span>02</span><div><strong>Se queda la caja. Y la caja se abre.</strong><p>Cabina, ruedas y ejes desaparecen. El lateral sube como toldo, la cubierta y la escalera se despliegan y se encienden las luces.</p></div></li>
+        <li><span>03</span><div><strong>Dentro cabe un campo de golf.</strong><p>Pantalla de impacto, pantallas de datos, zona de golpeo con césped técnico, proyector y datos de TrackMan en tiempo real.</p></div></li>
+        <li><span>04</span><div><strong>Golpeas. La bola vuela. Los datos salen solos.</strong><p>El jugador golpea y la trayectoria cruza la pantalla con sus datos de vuelo y golpe.</p></div></li>
+        <li><span>05</span><div><strong>Sofás, tortilla y cerveza fría.</strong><p>La gente llena la zona social. El food truck de tortilla y sus tres grifos entran si el evento lo pide.</p></div></li>
+        <li><span>06</span><div><strong>Golf Anywhere.</strong><p>La sesión está completa. Pide GolfDeck para tu evento.</p></div></li>
       </ol>
     </div>
   </section>
 
   <main>
-    <div class="p4-credits-strip">
-      <p>Golf Anywhere <i aria-hidden="true"></i> Llevamos el golf donde está la gente <i aria-hidden="true"></i> Madrid</p>
-    </div>
-
     <section class="p4-section p4-games" id="cartelera" aria-labelledby="games-title">
       <header class="p4-games__head">
         <div>
-          <p class="p4-overline p4-overline--glow">Cartelera · Juegos y formatos</p>
-          <h2 id="games-title">La cartelera <em>de la noche.</em></h2>
+          <p class="p4-overline">Cartelera</p>
+          <h2 id="games-title">Cinco juegos. <em>Ninguna espera larga.</em></h2>
         </div>
-        <p class="p4-lede">Cinco juegos en sesiones de uno a tres minutos. Se juega, se mira la pantalla, se pasa el relevo. No hace falta haber jugado nunca: el simulador se adapta a quien se pone delante.</p>
+        <p class="p4-lede">De 45 segundos a 4 minutos por persona. Se juega, se mira la pantalla y se pasa el relevo. Da igual si es tu primera vez.</p>
       </header>
 
       <ol class="p4-bill">
@@ -159,27 +158,43 @@
           <div class="p4-bill__rate"><strong>20–25</strong><span>personas / hora</span></div>
         </li>
       </ol>
-      <p class="p4-note">Tiempos orientativos. Se ajustan al nivel, la afluencia y el formato de cada evento.</p>
+      <p class="p4-note">Tiempos orientativos. Se ajustan al nivel y al formato de cada evento.</p>
 
       <div class="p4-features">
         <article>
-          <p class="p4-overline">Sesión doble · 3–25 min</p>
-          <h3>Torneo 2 vs 2 <em>y Long Drive en modo evento</em>.</h3>
+          <p class="p4-overline">Competición · 3–25 min</p>
+          <h3>Torneo 2 vs 2 <em>y Long Drive en modo evento.</em></h3>
           <p>Match play rápido por parejas con cuadro eliminatorio: 15–25 minutos por partido. En modo evento, dos bolas por persona y unos 30 participantes por hora.</p>
         </article>
         <article>
-          <p class="p4-overline">Temporada completa</p>
-          <h3>Liga GolfDeck: <em>varias jornadas, un ranking</em>.</h3>
-          <p>Ranking acumulado jornada a jornada y premio final. Para empresas, clubes y patrocinadores que quieren que la función continúe.</p>
+          <p class="p4-overline">Liga GolfDeck · Temporada</p>
+          <h3>Varias jornadas. <em>Un ranking. Un premio final.</em></h3>
+          <p>La Liga GolfDeck alarga la competición toda la temporada. Para empresas, clubes y patrocinadores.</p>
         </article>
       </div>
     </section>
 
+    <section class="p4-inside" id="dentro" aria-labelledby="inside-title">
+      <header class="p4-inside__head">
+        <p class="p4-overline p4-overline--gold">Ficha técnica</p>
+        <h2 id="inside-title">Dentro de la caja <em>no hay relleno.</em></h2>
+        <p>Un simulador profesional sobre ruedas. La configuración se adapta al tráiler y al evento.</p>
+      </header>
+      <dl class="p4-specs">
+        <div><dt>Tecnología</dt><dd>TrackMan. Datos de vuelo y golpe en tiempo real.</dd></div>
+        <div><dt>Pantalla</dt><dd>De impacto profesional, con proyector de alta luminosidad.</dd></div>
+        <div><dt>Zona de golpeo</dt><dd>Hitting mat y césped técnico.</dd></div>
+        <div><dt>Software</dt><dd>Campos, juegos, rankings y torneos.</dd></div>
+        <div><dt>Formato</dt><dd>Juego rápido, competición o liga. Se adapta al público.</dd></div>
+        <div><dt>Opcional</dt><dd>Food truck de tortilla con tres grifos de cerveza y zona social.</dd></div>
+      </dl>
+    </section>
+
     <section class="p4-production" aria-labelledby="prod-title">
       <div class="p4-production__copy">
-        <p class="p4-overline p4-overline--glow">Personalización de marca · Producción</p>
-        <h2 id="prod-title">Tu marca, <em>en cartelera.</em></h2>
-        <p class="p4-production__intro">La misma unidad, infinitas funciones. Vestimos el remolque, las pantallas y la experiencia con tu marca; el food truck de tortilla y los tres grifos de cerveza entran cuando el guion lo pide.</p>
+        <p class="p4-overline p4-overline--gold">Personalización de marca</p>
+        <h2 id="prod-title">La misma unidad. <em>Tu marca entera.</em></h2>
+        <p class="p4-production__intro">Del vinilado del remolque al último premio. Vestimos la sesión con tus colores.</p>
         <ul class="p4-credits">
           <li><span>Exterior</span>Vinilado, colores y presencia de marca.</li>
           <li><span>Entorno digital</span>Pantallas, leaderboard, naming y gráficas.</li>
@@ -189,21 +204,21 @@
           <li><span>Contenido</span>Foto, vídeo, redes sociales y captación.</li>
         </ul>
       </div>
-      <div class="p4-passes" aria-label="Ejemplos ficticios de personalización, como pases de sala">
+      <div class="p4-passes" aria-label="Ejemplos ficticios de personalización">
         <p class="p4-overline">Pases de sala · marcas ficticias</p>
-        <div class="p4-pass" style="--tilt:-1.2deg">
+        <div class="p4-pass">
           <span>Pase de prensa</span>
           <strong>Nórdica FM</strong>
           <em>Lanzamiento de temporada</em>
           <span class="p4-pass__no">Nº 001</span>
         </div>
-        <div class="p4-pass" style="--tilt:1.4deg">
+        <div class="p4-pass">
           <span>Pase de sala</span>
           <strong>Kilo Burger</strong>
           <em>Activación de marca</em>
           <span class="p4-pass__no">Nº 002</span>
         </div>
-        <div class="p4-pass" style="--tilt:-0.6deg">
+        <div class="p4-pass">
           <span>Pase de socio</span>
           <strong>Club Alameda</strong>
           <em>Torneo de socios</em>
@@ -213,15 +228,29 @@
       </div>
     </section>
 
+    <section class="p4-audience" aria-labelledby="aud-title">
+      <p class="p4-overline">Para quién</p>
+      <h2 id="aud-title">Donde hay gente, <em>hay función.</em></h2>
+      <ul>
+        <li>Torneos de golf</li>
+        <li>Empresas</li>
+        <li>Marcas</li>
+        <li>Eventos deportivos</li>
+        <li>Festivales</li>
+        <li>Ferias</li>
+        <li>Universidades</li>
+        <li>Eventos privados</li>
+      </ul>
+    </section>
+
     <section class="p4-cta" id="pedir" aria-labelledby="cta-title">
-      <div class="p4-cta__spot" aria-hidden="true"></div>
       <div class="p4-cta__inner">
         <div class="p4-cta__head">
-          <p class="p4-overline p4-overline--glow">Función privada · Pedir GolfDeck</p>
+          <p class="p4-overline p4-overline--gold">Taquilla · Pedir GolfDeck</p>
           <h2 id="cta-title">Pide GolfDeck <em>para tu evento.</em></h2>
+          <p class="p4-cta__text">Dinos qué evento tienes en mente: tipo, ciudad, fecha aproximada y aforo. Te contestamos con la propuesta.</p>
         </div>
         <div class="p4-cta__side">
-          <p class="p4-cta__text">Cuéntanos qué evento tienes en mente: tipo de evento, ciudad, fecha aproximada y aforo previsto. Te respondemos con la configuración que mejor encaja y las formas de contratación posibles.</p>
           <a class="p4-btn p4-btn--lg" href="mailto:%5BEMAIL_CONTACTO%5D?subject=GolfDeck%20para%20mi%20evento">Escríbenos y pide propuesta <span aria-hidden="true">→</span></a>
           <dl class="p4-contact">
             <div><dt>Email</dt><dd>[EMAIL_CONTACTO]</dd></div>
@@ -230,24 +259,23 @@
           </dl>
         </div>
         <ul class="p4-ways" aria-label="Formas de contratación">
-          <li><span>01</span><strong>Acuerdo anual</strong><p>Varias activaciones a lo largo del año con la misma unidad y tu marca.</p></li>
-          <li><span>02</span><strong>Por evento</strong><p>Una activación puntual con un fee por evento.</p></li>
-          <li><span>03</span><strong>Patrocinado</strong><p>Tu marca, GolfDeck y el organizador suman fuerzas.</p></li>
+          <li><span>01</span><strong>Acuerdo anual</strong><p>Varias activaciones al año.</p></li>
+          <li><span>02</span><strong>Por evento</strong><p>Un fee por activación.</p></li>
+          <li><span>03</span><strong>Patrocinado</strong><p>Marca + GolfDeck + organizador.</p></li>
         </ul>
       </div>
-      <p class="p4-fin" aria-hidden="true">Fin de la sesión · Golf Anywhere</p>
     </section>
   </main>
 
   <footer class="p4-footer">
     <div>
-      <img src="logo-lockup-dark.svg" alt="GolfDeck" width="611" height="106">
+      <img src="logo-lockup-dark.svg" alt="GolfDeck" width="574" height="110">
       <p>Golf Anywhere. Llevamos el golf donde está la gente.</p>
     </div>
     <div class="p4-footer__meta">
       <p>[RAZON_SOCIAL] · [CIF] · Madrid</p>
       <p><a href="index.html">Hoja de marca</a> · <a href="../index.html">Todos los pilots</a></p>
-      <p>Pilot 04 · Sesión Continua — Fase 1</p>
+      <p>Pilot 04 · Sesión Continua — Fase 2</p>
     </div>
   </footer>
 

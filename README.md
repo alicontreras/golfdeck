@@ -20,11 +20,11 @@ Audience: golf tournaments, companies, brands, sports events, festivals, trade f
 
 The work runs in three phases with a human reviewer.
 
-- **Phase 1 (done, awaiting review):** four identity directions as pilots in `pilots/`. Each pilot has a one-screen brand sheet and a sample page driven by a shared greybox scroll trailer.
-- **Phase 2 (not started):** refine the chosen direction, build the brand guide.
-- **Phase 3 (not started):** build the full static site (Astro planned) with the realistic 3D scene, contact form simulation and legal drafts.
+- **Phase 1 (done):** four identity directions as pilots in `pilots/`. Each pilot has a one-screen brand sheet and a sample page driven by a shared greybox scroll trailer.
+- **Phase 2 (round 1 done, awaiting reviewer feedback):** chosen direction **Sesión Continua** refined for a premium golf audience. The brand guide lives in `docs/brand/brand-guide.md` (text) and `docs/brand/index.html` (visual).
+- **Phase 3 (not started; requires "guía aprobada"):** build the full static site (Astro planned) with the realistic 3D scene, contact form simulation and legal drafts.
 
-The brand direction is **not decided yet**. The near-black, gold and green styling in the original pitch deck is not a decision; the four pilots in `pilots/` are the candidates. Open `pilots/index.html` for the comparison.
+**Chosen direction: Sesión Continua.** *GolfDeck es cine al atardecer.* A truck arrives, sheds cab, wheels and axles, the box stays and opens into a golf course. Palette: Verde bosque, Crema marfil, Oro viejo, Bronce, Verde campo. Type: Fraunces + Instrument Sans. The near-black, gold and green styling in the original pitch deck is not the brand.
 
 ## Run the pilots locally
 
@@ -45,6 +45,7 @@ docs/
   progress.md          phase status, decisions and step log
   pending.md           placeholders and data still needed
   3d-assets.md         3D assets, fonts and software licences
+  brand/               brand guide (brand-guide.md + visual index.html)
   reference/           pitch-deck renders (reference only, never publish)
 pilots/
   index.html           comparison of the four directions
@@ -60,6 +61,7 @@ pilots/
 - `docs/progress.md`: current phase, decisions, rejected options and step log.
 - `docs/pending.md`: visible placeholders (`[EMAIL_CONTACTO]`, `[TELEFONO]`, `[DOMINIO]`, `[REDES_SOCIALES]`, `[RAZON_SOCIAL]`, `[CIF]`) and missing data.
 - `docs/3d-assets.md`: procedural 3D nodes, fonts and licences.
+- `docs/brand/brand-guide.md` and `docs/brand/index.html`: positioning, logo, colour, type, grid, photography, motion, voice, components, decisions, sitemap.
 - `pilots/README.md`: how the shared scroll scene works.
 
 ## Content and publication rules
