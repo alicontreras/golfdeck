@@ -88,3 +88,7 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 ## Typography casting (Phase 2, round 2)
 
 `pilots/04-sesion-continua/web.html?tipo=<slug>` previews each candidate display face live on the sample page. Slugs: `fraunces` (default), `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`. Overrides live in `pilots/04-sesion-continua/font-options.css`; the comparison board is `docs/brand/tipografias.html`. Candidate fonts are in `pilots/shared/fonts/`.
+
+## Opening brand reveal (Phase 2, round 3)
+
+`pilots/04-sesion-continua/web.html` plays a short ident on load: the lockup appears centred on the golden sky, glides into the header logo slot, then the header and the hero slogan come in. Add `?intro=0` to skip it (casting preview links do). Reduced motion, static fallback and user scroll/key/touch skip it. Code: inline `is-intro` script in `<head>`, `.p4-intro` CSS in `pilot.css`, `playIntro()` in `main.js`.

@@ -218,7 +218,9 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 5. `0.72–0.92` Lounge, tables, lanterns, plants, people and food truck arrive; festoon lights rise.
 6. `0.92–1.00` Final festival; end-credits card with the call to action.
 
-**Reduced motion.** `prefers-reduced-motion: reduce` disables the canvas film and shows the six beats as static, styled story items. Transitions are removed. No autoplaying video.
+**Opening ident (home, once per load).** The brand shows first: the light lockup appears centred on the golden-sky veil (blur to sharp, ~0.7 s). Then it glides up and seats itself in the header slot while the veil fades to the live scene (~0.65 s, ease `cubic-bezier(0.65, 0, 0.35, 1)`). Once the logo lands, the header fades in and the hero slogan ("Golf Anywhere.", standfirst, CTA) comes into focus (~1 s). Total ~2.2 s. It never blocks scrolling or clicks: wheel, touch, key or scroll finishes it instantly; `?intro=0` skips it.
+
+**Reduced motion.** `prefers-reduced-motion: reduce` disables the canvas film, the opening ident, and shows the six beats as static, styled story items. Transitions are removed. No autoplaying video.
 
 ---
 

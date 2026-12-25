@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 2 complete, committed locally, awaiting the reviewer's typography choice.** Phase 3 must not start until the reviewer writes "guía aprobada".
+Phase 2 — refine the chosen direction. **Round 3 complete, committed locally. Still waiting for the reviewer's typography choice (round 2 casting) and for "guía aprobada".** Phase 3 must not start until then.
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25 (round 2)
+2026-12-25 (round 3)
 
 ## Working rules (short)
 
@@ -96,6 +96,24 @@ Reviewer feedback: "vale me gusta pero la tipografía esa no me convence del tod
 - Visual review at 1440 of all six casting blocks, cover, recommendation block and mobile cover; live previews checked for Newsreader, Caslon, DM Serif and Bodoni.
 - Tree-shake pending: unused candidates will be removed once the reviewer chooses.
 
+## Phase 2, round 3 — opening brand reveal (ident)
+
+Reviewer feedback: on opening the home page, show the brand better. First the company name, then it rises to the header and the "Golf Anywhere." slogan appears. Only the top-of-page opening was touched; the rest of the page and the typography casting remain as they were.
+
+- Added an opening brand reveal on `pilots/04-sesion-continua/web.html` (plays once on page load, only when motion is allowed):
+  1. 0.06–0.8 s: the light lockup (GD tile + *GolfDeck* wordmark) appears centred on the golden-sky veil, from blur to sharp.
+  2. 0.98–1.62 s: the lockup glides up to the exact header-logo slot and scales to its size while the sky veil fades, revealing the live scene (truck entering on the right). The header stays hidden until the logo lands.
+  3. 1.60 s onward: the header fades in with the logo already seated, and the hero slogan ("Golf Anywhere.", subtitle, gold CTA) comes into focus over ~1 s.
+- Implementation: `html.is-intro` class added by a tiny inline script in `<head>` (no flash of the hero), CSS in `pilot.css` (`.p4-intro`, `.p4-intro__bg`, `.p4-intro__logo`), timeline in `main.js` with Web Animations API; the intro logo is measured against the header logo rect at runtime (desktop and mobile).
+- Non-blocking: `pointer-events: none`; wheel, touch, key or scroll finishes it instantly; `?intro=0` skips it; `prefers-reduced-motion` never starts it; static fallback hides it; a 5.2 s safety timeout removes the state if scripts fail. Casting preview links now use `&intro=0` so comparing fonts is instant.
+- Docs updated: brand guide motion section (md + visual), `pilots/README.md`, AGENTS.
+
+### Verification (round 3)
+
+- Captured intro frames at desktop 1440 (620, 1180, 1400, 1650, 2000 ms) and mobile 390 (650, 1150 ms): sequence reads brand → flight to header → header + slogan.
+- `?intro=0` leaves no intro state; wheel during intro removes it within 120 ms; reduced motion never adds it; after normal completion the state is cleared.
+- `verify.mjs`: 11 pages × 320/390/768/1440: 0 problems (overflow, links, broken images, console errors, failed requests); fallbacks and forward/back scroll still pass for all four sample pages.
+
 ## Next action
 
-Wait for the reviewer to pick a display typeface from the casting board (or ask for more examples). Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.
+Wait for the reviewer's feedback on the opening brand reveal and, still pending from round 2, the display typeface choice from the casting board (or a request for more examples). Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.

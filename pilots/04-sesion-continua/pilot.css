@@ -720,6 +720,7 @@ button {
   left: 0;
   right: 0;
   z-index: 6;
+  transition: opacity 0.45s var(--ease);
   height: 64px;
   padding: 0 clamp(16px, 3vw, 44px);
   display: flex;
@@ -2006,5 +2007,69 @@ button {
 
   .p4-line {
     letter-spacing: -0.012em;
+  }
+}
+
+/* =========================================================
+   Opening brand reveal: GolfDeck first, then it flies up to
+   the header and the "Golf Anywhere." slogan comes in.
+   Enabled by html.is-intro (inline script in web.html).
+   ========================================================= */
+
+.p4-intro {
+  display: none;
+}
+
+.is-intro .trailer .p4-intro {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.p4-intro__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle clamp(44px, 5.2vw, 76px) at 76% 44%, #fff5de 0 97%, rgba(255, 245, 222, 0) 100%),
+    radial-gradient(44% 40% at 76% 44%, rgba(255, 228, 168, 0.9) 0%, rgba(255, 216, 150, 0.38) 46%, rgba(255, 216, 150, 0) 74%),
+    linear-gradient(180deg, #f2e7d0 0%, #f4daae 24%, #eec489 48%, #e8b475 72%, #eec994 100%);
+}
+
+.p4-intro__logo {
+  position: relative;
+  height: clamp(54px, 7.4vw, 92px);
+  width: auto;
+  opacity: 1;
+  will-change: transform, opacity, filter;
+}
+
+.is-intro .trailer .p4-nav {
+  opacity: 0;
+}
+
+.is-intro .trailer .stage--hero {
+  opacity: 0 !important;
+}
+
+.is-intro .trailer .p4-hero {
+  filter: blur(10px) !important;
+  transform: translateY(24px) !important;
+}
+
+.is-intro .trailer.is-static .p4-intro {
+  display: none !important;
+}
+
+.is-intro .trailer.is-static .p4-nav {
+  opacity: 1 !important;
+}
+
+@media (max-width: 640px) {
+  .p4-intro__logo {
+    height: clamp(46px, 13vw, 64px);
   }
 }

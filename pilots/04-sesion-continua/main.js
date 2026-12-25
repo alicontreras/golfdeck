@@ -6,6 +6,123 @@ const TIPOS = {
   bodoni: "Bodoni Moda 760",
   gloock: "Gloock",
 };
+function playIntro() {
+  const d = document.documentElement;
+  if (!d.classList.contains("is-intro")) return;
+  const trailer = document.querySelector("[data-trailer]");
+  const intro = trailer && trailer.querySelector(".p4-intro");
+  const veil = trailer && trailer.querySelector(".p4-intro__bg");
+  const logo = trailer && trailer.querySelector(".p4-intro__logo");
+  const target = trailer && trailer.querySelector(".p4-nav__brand img");
+  const stage = trailer && trailer.querySelector(".stage--hero");
+  const hero = trailer && trailer.querySelector(".p4-hero");
+  if (!intro || !veil || !logo || !target || !stage || !hero || typeof logo.animate !== "function") {
+    d.classList.remove("is-intro");
+    return;
+  }
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const GLIDE = "cubic-bezier(0.65, 0, 0.35, 1)";
+  const anims = [];
+  const timers = [];
+  let over = false;
+
+  const cleanup = () => {
+    window.removeEventListener("wheel", skip);
+    window.removeEventListener("touchmove", skip);
+    window.removeEventListener("keydown", skip);
+    window.removeEventListener("scroll", skip);
+    window.removeEventListener("resize", skip);
+  };
+  const finishNow = () => {
+    if (over) return;
+    over = true;
+    timers.forEach(clearTimeout);
+    anims.forEach((a) => {
+      try {
+        a.cancel();
+      } catch (e) {
+        /* ignore */
+      }
+    });
+    cleanup();
+    d.classList.remove("is-intro");
+    intro.style.display = "none";
+  };
+  function skip() {
+    finishNow();
+  }
+
+  window.addEventListener("wheel", skip, { passive: true });
+  window.addEventListener("touchmove", skip, { passive: true });
+  window.addEventListener("keydown", skip);
+  window.addEventListener("scroll", skip, { passive: true });
+  window.addEventListener("resize", skip);
+
+  // Step 1: the brand name appears, centered on the golden sky.
+  anims.push(
+    logo.animate(
+      [
+        { opacity: 0, filter: "blur(12px)", transform: "translateY(18px) scale(0.985)" },
+        { opacity: 1, filter: "blur(0px)", transform: "translateY(0px) scale(1)" },
+      ],
+      { duration: 720, delay: 60, easing: EASE, fill: "both" }
+    )
+  );
+
+  // Step 2: the brand glides up to the header slot while the sky veil fades.
+  const MOVE_AT = 980;
+  const FLY = 640;
+  timers.push(
+    setTimeout(() => {
+      if (over) return;
+      if (trailer.classList.contains("is-static")) {
+        finishNow();
+        return;
+      }
+      const lr = logo.getBoundingClientRect();
+      const tr = target.getBoundingClientRect();
+      if (!lr.height || !tr.height) {
+        finishNow();
+        return;
+      }
+      const dx = tr.left + tr.width / 2 - (lr.left + lr.width / 2);
+      const dy = tr.top + tr.height / 2 - (lr.top + lr.height / 2);
+      const sc = tr.height / lr.height;
+      anims.push(
+        logo.animate(
+          [{ transform: "translate(0px, 0px) scale(1)" }, { transform: `translate(${dx}px, ${dy}px) scale(${sc})` }],
+          { duration: FLY, easing: GLIDE, fill: "forwards" }
+        )
+      );
+      anims.push(veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FLY + 30, easing: "ease-in-out", fill: "forwards" }));
+    }, MOVE_AT)
+  );
+
+  // Step 3: logo has landed in the header; reveal the header and the slogan.
+  timers.push(
+    setTimeout(() => {
+      if (over) return;
+      anims.push(stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: EASE }));
+      anims.push(
+        hero.animate(
+          [
+            { opacity: 0, filter: "blur(10px)", transform: "translateY(24px)" },
+            { opacity: 1, filter: "blur(0px)", transform: "translateY(0px)" },
+          ],
+          { duration: 980, easing: EASE }
+        )
+      );
+      over = true;
+      timers.forEach(clearTimeout);
+      cleanup();
+      d.classList.remove("is-intro");
+      intro.style.display = "none";
+    }, MOVE_AT + FLY - 20)
+  );
+}
+
+playIntro();
+
 const tipo = new URLSearchParams(window.location.search).get("tipo");
 if (tipo && TIPOS[tipo]) {
   document.body.dataset.tipo = tipo;

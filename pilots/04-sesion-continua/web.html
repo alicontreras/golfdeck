@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="pilot.css">
   <link rel="stylesheet" href="font-options.css">
   <script type="importmap">{ "imports": { "three": "../shared/vendor/three/three.module.js" } }</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var p = new URLSearchParams(location.search);
+      if (p.get("intro") === "0" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("is-intro");
+      setTimeout(function () { d.classList.remove("is-intro"); }, 5200);
+    })();
+  </script>
 </head>
 <body class="p4 page">
   <a class="skip" href="#cartelera">Saltar al contenido</a>
@@ -19,6 +28,7 @@
     <div class="trailer__pin">
       <div class="p4-sky" aria-hidden="true"></div>
       <canvas class="trailer__canvas" aria-hidden="true"></canvas>
+      <div class="p4-intro" aria-hidden="true"><div class="p4-intro__bg"></div><img class="p4-intro__logo" src="logo-lockup-light.svg" alt="" width="509" height="108"></div>
 
       <header class="p4-nav">
         <a class="p4-nav__brand" href="index.html" aria-label="GolfDeck — ver la hoja de marca">
