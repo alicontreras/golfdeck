@@ -1,8 +1,8 @@
 # 3D assets and licences
 
-## Current state (Phase 2, round 1 — refined Sesión Continua pilot)
+## Current state (Phase 2, round 6 — refined Sesión Continua pilot)
 
-The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js geometry and generated canvas textures. No external 3D models, textures or HDRIs are used yet. No paid 3D generator was used. Phase 2 added: a truck cab + wheel/axle/fender rig that fades out after arrival (`intro: "truck"`), a generated mowed-lawn texture (`fx.turf`), a real ground plane added to the world (it was missing in Phase 1), and rebuilt tapered-limb golfer and crowd figures with hair, dresses, sleeves and drinks.
+The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js geometry and generated canvas textures. No external 3D models, textures or HDRIs are used yet. No paid 3D generator was used. Phase 2 added: a truck cab + wheel/axle/fender rig that fades out after arrival (`intro: "truck"`), a generated mowed-lawn texture (`fx.turf`), a real ground plane added to the world (it was missing in Phase 1), rebuilt tapered-limb golfer and crowd figures with hair, dresses, sleeves and drinks, the golf-course dressing (`fx.course`, round 5), and the Escenarios showcase (`config.places`, round 6) with its own partner ad spaces, female host and five venue sets.
 
 ### Scene nodes (all generated in code, ready to be replaced by `public/models/<node_name>.glb` in Phase 3)
 
@@ -31,6 +31,9 @@ The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js ge
 | `course_vegetation` (04, `fx.course`) | Instanced pines, cypresses and broadleaf trees (trunk, cone and icosahedron instances), back tree line low on the left and taller on the right, flank and feature trees, bushes, fescue tufts | Custom tree models or billboard-scanned vegetation |
 | `course_features` (04, `fx.course`) | Translucent fairway ribbon, four putting greens with fringe, hole, rim, pole and fluttering red flag, seven sand bunkers with lip, pond with warm canvas reflection and stones, rolling mounds and far hills | Baked course heightmap and texture |
 | `course_props` (04, `fx.course`) | Parked cream and dark-green golf cart (roof, posts, seats, wheels, hubs) and yardage sign "HOYO 7 · PAR 4 · 184 m" (canvas texture, forest board, gold border) | Realistic props from CC0 models |
+| `partner_ads` (04, places mode) | Top banner on two slim posts, two ground hoardings (forest with light lockup, cream with dark lockup), two tall partner flags (GD symbol) and two A-frame signs. Logos are rasterised from the pilot SVG lockups/symbols and stand in for partner advertising spaces | Real sponsor artwork supplied per event |
+| `host_golfer_girl` (04, places mode) | Procedural female golfer on the hitting mat: visor, ponytail, cream polo, forest skort and golf shoes, standing over a ball on a tee with both hands on the club; gentle sway in the update loop | Clean stylised figure or licensed CC0 model |
+| `venue_sets` (04, places mode) | Five sliding venue sets in 32-unit slots: company golf course (striped turf, greens and red flags, bunkers, pond, instanced trees, hills, guests, cocktail table); championship city square (stone paving, seven facade buildings, street lamps, bollards, players, stand golf bags); festival meadow and mountains (low-poly peaks with snow caps, pine belt, tents, rocks, festivalgoers); celebration estate garden (manor house with lit windows, clipped hedges, cypresses, festoon bulbs, lanterns, round table, guests); advertising act airport terminal (glazed facade with runway, control tower and aircraft silhouettes, ceiling and light strips, columns, SALIDAS sign, stanchions, suitcases, travellers) | Blender venue kits or licensed CC0 assets |
 
 No model files were downloaded, so no third-party 3D asset licence applies at this stage. If Phase 3 adds any CC0 model, its source URL, author and licence will be recorded here before use.
 

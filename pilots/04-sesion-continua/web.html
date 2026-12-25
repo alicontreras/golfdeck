@@ -38,6 +38,7 @@
           <a href="index.html">Marca</a>
           <a href="#cartelera">Juegos</a>
           <a href="#dentro">Dentro</a>
+          <a href="#escenarios">Escenarios</a>
           <div class="p4-hud" aria-hidden="true">
             <button type="button" class="p4-hud__dot" data-goto-stage="1" data-stage-dot="1" tabindex="-1">01</button>
             <button type="button" class="p4-hud__dot" data-goto-stage="2" data-stage-dot="2" tabindex="-1">02</button>
@@ -252,6 +253,126 @@
         <li>Universidades</li>
         <li>Eventos privados</li>
       </ul>
+    </section>
+
+    <section class="p4-places" id="escenarios" data-places aria-labelledby="places-title">
+      <header class="p4-places__head">
+        <div>
+          <p class="p4-overline">Escenarios</p>
+          <h2 id="places-title">Lo llevamos <em>donde estés.</em></h2>
+        </div>
+        <p class="p4-lede">Cinco espacios. El mismo tráiler abierto y una jugadora en el centro. Los espacios con logo son publicidad de ejemplo para partners.</p>
+      </header>
+
+      <div class="p4-places__rail" data-places-rail>
+        <div class="p4-places__pin" data-places-pin>
+          <div class="p4-places__skies" aria-hidden="true">
+            <div class="p4-places__sky" data-place-sky="0"></div>
+            <div class="p4-places__sky" data-place-sky="1"></div>
+            <div class="p4-places__sky" data-place-sky="2"></div>
+            <div class="p4-places__sky" data-place-sky="3"></div>
+            <div class="p4-places__sky" data-place-sky="4"></div>
+          </div>
+          <canvas class="p4-places__canvas" aria-hidden="true"></canvas>
+          <div class="p4-places__scrim p4-places__scrim--top" aria-hidden="true"></div>
+          <div class="p4-places__scrim p4-places__scrim--bottom" aria-hidden="true"></div>
+
+          <div class="p4-places__top">
+            <p class="p4-places__label"><span>Escenarios</span> <i aria-hidden="true"></i> Tráiler abierto</p>
+          </div>
+
+          <div class="p4-places__track" data-places-track>
+            <article class="p4-place" data-place-panel="0">
+              <span class="p4-place__no">01</span>
+              <div class="p4-place__copy">
+                <p class="p4-places__tag">Campo de golf</p>
+                <h3>Eventos <em>de empresa</em></h3>
+                <p>Equipos, clientes y afterworks. La reunión termina y empieza la sesión.</p>
+              </div>
+            </article>
+            <article class="p4-place" data-place-panel="1">
+              <span class="p4-place__no">02</span>
+              <div class="p4-place__copy">
+                <p class="p4-places__tag">Plaza de ciudad</p>
+                <h3>Campeonatos</h3>
+                <p>Se compite de verdad. Cuadro, ranking y premio final con público alrededor.</p>
+              </div>
+            </article>
+            <article class="p4-place" data-place-panel="2">
+              <span class="p4-place__no">03</span>
+              <div class="p4-place__copy">
+                <p class="p4-places__tag">Pradera y montaña</p>
+                <h3>Festivales</h3>
+                <p>Un descanso que se juega. Pradera, montaña y una parada más dentro del recinto.</p>
+              </div>
+            </article>
+            <article class="p4-place" data-place-panel="3">
+              <span class="p4-place__no">04</span>
+              <div class="p4-place__copy">
+                <p class="p4-places__tag">Jardín de finca</p>
+                <h3>Celebraciones</h3>
+                <p>Brindis y un golpe. Cumpleaños, bodas y aniversarios. La fiesta con algo que hacer.</p>
+              </div>
+            </article>
+            <article class="p4-place" data-place-panel="4">
+              <span class="p4-place__no">05</span>
+              <div class="p4-place__copy">
+                <p class="p4-places__tag">Terminal interior</p>
+                <h3>Actos <em>publicitarios</em></h3>
+                <p>Tu marca en el centro. Aeropuertos, ferias y espacios cerrados. Lanzamientos y activaciones.</p>
+              </div>
+            </article>
+          </div>
+
+          <ol class="p4-places__nav" aria-label="Categorías de escenario">
+            <li><button type="button" data-goto-place="0"><span class="p4-places__no">01</span><span class="p4-places__name">Eventos de empresa</span></button></li>
+            <li><button type="button" data-goto-place="1"><span class="p4-places__no">02</span><span class="p4-places__name">Campeonatos</span></button></li>
+            <li><button type="button" data-goto-place="2"><span class="p4-places__no">03</span><span class="p4-places__name">Festivales</span></button></li>
+            <li><button type="button" data-goto-place="3"><span class="p4-places__no">04</span><span class="p4-places__name">Celebraciones</span></button></li>
+            <li><button type="button" data-goto-place="4"><span class="p4-places__no">05</span><span class="p4-places__name">Actos publicitarios</span></button></li>
+          </ol>
+
+          <p class="p4-places__legend" aria-hidden="true">Publicidad de ejemplo para partners</p>
+          <p class="p4-places__count" data-places-count aria-hidden="true">[ 01 / 05 ]</p>
+          <div class="p4-places__bar" aria-hidden="true"><span data-places-bar></span></div>
+        </div>
+      </div>
+
+      <div class="p4-places__static">
+        <div class="p4-places__static-grid">
+          <article>
+            <span class="p4-place__no">01</span>
+            <p class="p4-places__tag">Campo de golf</p>
+            <h3>Eventos <em>de empresa</em></h3>
+            <p>Equipos, clientes y afterworks. La reunión termina y empieza la sesión.</p>
+          </article>
+          <article>
+            <span class="p4-place__no">02</span>
+            <p class="p4-places__tag">Plaza de ciudad</p>
+            <h3>Campeonatos</h3>
+            <p>Se compite de verdad. Cuadro, ranking y premio final con público alrededor.</p>
+          </article>
+          <article>
+            <span class="p4-place__no">03</span>
+            <p class="p4-places__tag">Pradera y montaña</p>
+            <h3>Festivales</h3>
+            <p>Un descanso que se juega. Pradera, montaña y una parada más dentro del recinto.</p>
+          </article>
+          <article>
+            <span class="p4-place__no">04</span>
+            <p class="p4-places__tag">Jardín de finca</p>
+            <h3>Celebraciones</h3>
+            <p>Brindis y un golpe. Cumpleaños, bodas y aniversarios. La fiesta con algo que hacer.</p>
+          </article>
+          <article>
+            <span class="p4-place__no">05</span>
+            <p class="p4-places__tag">Terminal interior</p>
+            <h3>Actos <em>publicitarios</em></h3>
+            <p>Tu marca en el centro. Aeropuertos, ferias y espacios cerrados. Lanzamientos y activaciones.</p>
+          </article>
+        </div>
+        <p class="p4-places__static-note">Publicidad de ejemplo: la pancarta superior, los laterales y las pancartas pequeñas llevan el logo de GolfDeck. En cada evento entran ahí los logos de los partners.</p>
+      </div>
     </section>
 
     <section class="p4-cta" id="pedir" aria-labelledby="cta-title">

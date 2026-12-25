@@ -93,6 +93,15 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 
 `fx.course: true` (pilot 04 only) replaces the generic tree loop with a full golf-course dressing built from instanced meshes in `pilots/shared/scene.js`: pines, cypresses and broadleaf trees (tree line low on the left, taller on the right, flank and feature trees), bushes and fescue tufts, a translucent fairway ribbon, four greens with fluttering red flags, seven sand bunkers, a pond with a warm canvas reflection, mounds and far hills, a yardage sign and a parked golf cart. Course colours come from the palette (`flag`, `sand`, `waterTop`, `waterBottom`, `fairwayLight`, `greenLight`, `greenFringe`, `hillMid`). The truck arrival offset is 8.0 so it is partly in frame at t = 0 on mobile. Portrait camera keys in pilot 04 give mobile the same opening composition as desktop: title top-left on the sky, course and truck below.
 
+## Escenarios showcase (Phase 2, round 6)
+
+`pilots/shared/places.js` drives the horizontal showcase in `#escenarios` on pilot 04's sample page. It uses the same scene module with `places: true` in `sceneConfig` and a second canvas (`.p4-places__canvas`) that lazy-loads when the section approaches the viewport.
+
+- Scroll: the section rail is 520vh tall (`--places-length`). While `.p4-places__pin` is sticky, vertical scroll progress moves the category track horizontally (`placePos` eases each step with a 12% hold at both ends) and updates the top index, the bottom counter `[ 01 / 05 ]` and the progress bar. `data-goto-place` buttons scroll to a category.
+- Scene: the open trailer stays fixed in its last-stage state (awning, deck, steps, simulator and LEDs on) with a female host on the hitting mat. Partner ad spaces surround it: top banner on two posts, one hoarding per side (forest with light lockup, cream with dark lockup), two tall flags with the GD symbol and two A-frame signs. All carry GolfDeck placeholder logos (`logo-*-light/dark.svg` via `livery.lockupLight` / `livery.symbolLight`).
+- Venues: five groups positioned in 32-unit slots that slide behind the fixed stage: company golf course, championship city square, festival meadow and mountains, celebration estate garden, advertising act airport terminal. Sky layers (`data-place-sky`) crossfade with the active venue. Only sets within one slot of the active position are visible.
+- Fallback: without WebGL, with `prefers-reduced-motion: reduce` or if the scene fails, `.p4-places` becomes `.is-static` and shows the five categories as a static editorial list; the pin and canvas are hidden. The section header and static list are plain HTML.
+
 ## Opening brand reveal (Phase 2, round 3)
 
 `pilots/04-sesion-continua/web.html` plays a short ident on load: the lockup appears centred on the golden sky, glides into the header logo slot, then the header and the hero slogan come in. Add `?intro=0` to skip it (casting preview links do). Reduced motion, static fallback and user scroll/key/touch skip it. Code: inline `is-intro` script in `<head>`, `.p4-intro` CSS in `pilot.css`, `playIntro()` in `main.js`.

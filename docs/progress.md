@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 5 complete, committed locally. Still waiting for the reviewer's typography choice (casting now has 11 candidates) and for "guía aprobada".** Phase 3 must not start until then.
+Phase 2 — refine the chosen direction. **Round 6 complete, committed locally. Still waiting for the reviewer's feedback, the typography choice (casting has 11 candidates) and "guía aprobada".** Phase 3 must not start until then.
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25 (round 5)
+2026-12-25 (round 6)
 
 ## Working rules (short)
 
@@ -154,6 +154,37 @@ Reviewer feedback: "ahora me gusta mucho mas el inicio, buena idea. Pero el fond
 - Visual review at 1440×900: opening frame (t = 0.005, truck partly in frame), stage 1 (0.118), stage 2 (0.30), finale (0.865, 0.975); intro frames at 1.2 s, 1.7 s and 2.9 s.
 - Visual review at 390×844: opening frame, stage 1, stage 2, intro frames (1.2 s and 3.0 s) and a timed check of the intro state on mobile (lockup centred → flies to header → state cleared by ~1.7 s, no console errors).
 
+## Phase 2, round 6 — Escenarios: horizontal showcase with the open trailer in the centre
+
+Reviewer feedback (with a reference screenshot of a horizontal card gallery): add a section at the bottom like that reference, applied to GolfDeck, driven by downward scroll with a sideways slide through five categories: eventos de empresa, campeonatos, festivales, celebraciones and actos publicitarios. In all of them the trailer render stays in the centre and only the background changes. The trailer appears open as in the last stage of the intro; the only things that stay between transitions are the open trailer and one person, now a girl (the film golfer above is a boy). Show advertising spaces as in the investor deck: top, sides and small signs, with generic GolfDeck logo / GD artwork standing in for partner advertising. Each category has its own venue and surrounding people.
+
+- **New section `#escenarios`** between "Para quién" and "Taquilla" in `pilots/04-sesion-continua/web.html`, with a head ("Lo llevamos donde estés.") and a 520vh rail. The sticky pin holds the 3D canvas plus overlay UI:
+  - Five full-viewport panels in a horizontal track: number (01–05), setting tag, large category title and one short line each. Copy: Eventos de empresa ("Equipos, clientes y afterworks. La reunión termina y empieza la sesión."), Campeonatos ("Se compite de verdad. Cuadro, ranking y premio final con público alrededor."), Festivales ("Un descanso que se juega. Pradera, montaña y una parada más dentro del recinto."), Celebraciones ("Brindis y un golpe. Cumpleaños, bodas y aniversarios. La fiesta con algo que hacer."), Actos publicitarios ("Tu marca en el centro. Aeropuertos, ferias y espacios cerrados. Lanzamientos y activaciones.").
+  - Top bar: "Escenarios — Tráiler abierto" label left; horizontal index of the five categories right (names at >1260px, numbers only 901–1260px, hidden below 901px), active in cream with a gold underline. Bottom right: legend "Publicidad de ejemplo para partners" and counter `[ 01 / 05 ]`; thin gold progress bar along the bottom.
+  - Cinematic scrims top and bottom keep overlay text AA over bright scenes.
+- **Scroll driver `pilots/shared/places.js`**: vertical scroll progress is damped (6 / s) and mapped per step to a horizontal position with a 12% hold at both ends; the track slides by `translate3d`, sky layers crossfade, index/counter update and index buttons scroll to their category. The second scene is lazy-loaded by IntersectionObserver when the section approaches the viewport (live in ~0.85 s in tests). Without WebGL, with reduced motion or on failure the section becomes `.is-static` and shows the five categories as a static editorial list plus the ad-space note.
+- **Scene (`pilots/shared/scene.js`, new `places` mode plus `livery.lockupLight` / `symbolLight`)**:
+  - Fixed open trailer exactly in its last-stage state (awning, deck, steps, simulator screens, mat, monitor, projector, bags and LEDs on; cab, film cast, food truck and festival hidden).
+  - New female host on the hitting mat: cream polo, forest skort, dark visor, ponytail, bare legs, golf shoes, both hands on the club over a ball on a tee; subtle idle sway. The film golfer stays untouched.
+  - Partner advertising spaces around the trailer: top banner on two slim posts, one large hoarding per side (left forest with light lockup, right cream with dark lockup), two tall partner flags (forest and gold with GD symbol) and two A-frame signs. Every logo is the GolfDeck placeholder so partners can picture their own branding.
+  - Five venue sets built procedurally in 32-unit slots that slide past behind the fixed stage (only the active and adjacent sets are visible):
+    1. Eventos de empresa — golf course: striped turf, greens with fluttering red flags, bunkers, pond, tree lines, hills, cocktail table and smart-casual guests.
+    2. Campeonatos — city square: stone paving, seven facade buildings with lit windows, street lamps, bollards, urban trees, players, stand golf bags and spectators.
+    3. Festivales — meadow and mountains: low-poly snow-capped peaks, pine belt, festival tents, rocks, more varied warm-coloured crowd.
+    4. Celebraciones — estate garden: manor house with lit windows and roof, clipped hedges, cypresses, festoon bulbs on wires, lanterns, round table and dressed-up guests.
+    5. Actos publicitarios — airport terminal interior: glazed facade with runway, control tower and aircraft silhouettes, ceiling and light strips, stone columns with brass band, hanging "SALIDAS →" sign, queue stanchions, suitcases and travellers.
+  - Five CSS sky gradients behind the canvas crossfade with the active venue; each set has its own canvas ground texture and props.
+- **Header**: new "Escenarios" link in the sample page nav.
+- **Fixes found during visual review**: set width widened from 26 to 32 so neighbouring venues never peek at rest; ad boards reworked from four overlapping boards to one board per side plus flags and A-frames so no logo is cut; partner index moved to the top bar to stop covering ad spaces; bottom scrim strengthened for AA contrast over bright floors; "SALIDAS →" sign centred under the banner so it reads on desktop and mobile; left-side guests moved into frame.
+
+### Verification (round 6)
+
+- New `places-test.mjs` (Playwright): live at 320, 390, 768 and 1440 px across all five categories: no horizontal overflow, copy and legend inside the viewport and not overlapping, index inside bounds and clear of the label, pin visible and static list hidden, counter and active index correct every time. Index click jumps to 04 and back to 02. Reduced motion at 1440 and 390 and no-WebGL at 390 show the static 5-card fallback. Intro still completes and the places scene stays lazy until the section approaches; full-page scroll leaves both scenes live and returning to the rail lands on 04. **0 problems.**
+- `verify.mjs`: 11 pages × 320/390/768/1440: **0 problems** (overflow, links, images, console errors, failed requests, reduced-motion and no-WebGL fallbacks, scroll forward/back on all pilots).
+- Visual review at 1440×900: all five venues, four mid-transition frames, girl close-up, right-side ad close-up, desktop index at 1440 and 1024 (numbers only), static fallback via reduced motion.
+- Visual review at 390×844 and 320×700: all five venues, long titles (Eventos de empresa, Actos publicitarios), table/label bounds; 768×1024 live view. Three weakest points fixed after looking: overlapping ad boards, illegible index over scenes, low-contrast tag over bright indoor floor.
+- Not verified: Safari/Firefox, real mid-range phones (two WebGL contexts over a long session, frame rate), per-pixel contrast over 3D.
+
 ## Next action
 
-Wait for the reviewer to pick a display typeface from the eleven candidates in `docs/brand/tipografias.html` (or ask for more), and for any further feedback on the golf-course setting and mobile opening. When a face is chosen: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again. Phase 3 only starts after the reviewer writes "guía aprobada".
+Wait for the reviewer's feedback on the Escenarios showcase and for the display typeface choice from the eleven candidates in `docs/brand/tipografias.html` (or ask for more). When a face is chosen: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again. Phase 3 only starts after the reviewer writes "guía aprobada".

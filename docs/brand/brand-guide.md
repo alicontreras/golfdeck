@@ -143,7 +143,7 @@ Rules: italic Fraunces is for emphasis inside a title (one phrase, not a whole p
 - **Vertical rhythm:** sections `clamp(60px, 8vw, 116px)` top and bottom; headers to content 28–44 px.
 - **Radii:** buttons and small chips are pills (999 px); cards, tickets and passes 10–14 px; inputs in Phase 3 will use 10 px. Hairlines 1–1.5 px.
 - **Elevation:** no glass, no blurred cards. Depth comes from solid colour blocks (forest on ivory, gold band on ivory, night footer) and soft directional shadows on tickets only.
-- **Composition rules:** the hero title sits in the golden sky top-left on desktop and mobile alike; stage captions sit bottom-left over a forest gradient; the closing stage is a solid end-credits card; content alternates ivory → forest green → ivory → gold → night. No two consecutive sections share the same background or grid.
+- **Composition rules:** the hero title sits in the golden sky top-left on desktop and mobile alike; stage captions sit bottom-left over a forest gradient; the closing stage is a solid end-credits card; the Escenarios showcase keeps the open trailer centred while five full-bleed venue scenes slide horizontally; content alternates ivory → forest green → ivory → gold → night. No two consecutive sections share the same background or grid.
 
 ---
 
@@ -189,7 +189,7 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 4. Social: guests on sofas with lanterns, sun low behind trees.
 5. Portrait: founder Álvaro Pazos González (to be supplied).
 
-3D scene direction: realistic hard-surface trailer and food truck; real-looking stylised people; mown lawn with mowing stripes dressed as a golf course (instanced pines, cypresses and broadleaf trees, fairway ribbon, four greens with red flags, seven bunkers, pond and stones, distant hills, parked cart and yardage sign); warm sky and sun; bloom on LEDs and screens. Trees are never cleared out entirely: the setting should feel like a members' course at golden hour, with the left sky kept quieter for the title. The greybox in `pilots/shared/scene.js` is the reference for staging and timing.
+3D scene direction: realistic hard-surface trailer and food truck; real-looking stylised people; mown lawn with mowing stripes dressed as a golf course (instanced pines, cypresses and broadleaf trees, fairway ribbon, four greens with red flags, seven bunkers, pond and stones, distant hills, parked cart and yardage sign); warm sky and sun; bloom on LEDs and screens. Trees are never cleared out entirely: the setting should feel like a members' course at golden hour, with the left sky kept quieter for the title. The Escenarios showcase reuses the open trailer with a female host on the hitting mat and partner advertising spaces (top banner, side hoardings, tall flags and small A-frame signs) whose placeholder artwork is the GolfDeck lockup and GD symbol; five venue sets (company golf course, city square, meadow and mountains, estate garden, airport terminal) slide behind it. The greybox in `pilots/shared/scene.js` is the reference for staging and timing.
 
 ---
 
@@ -220,7 +220,9 @@ No emoji, no line-icon library, no generic pictograms. If a future page needs an
 
 **Opening ident (home, once per load).** The brand shows first: the light lockup appears centred on the golden-sky veil (blur to sharp, ~0.7 s). Then it glides up and seats itself in the header slot while the veil fades to the live scene (~0.65 s, ease `cubic-bezier(0.65, 0, 0.35, 1)`). Once the logo lands, the header fades in and the hero slogan ("Golf Anywhere.", standfirst, CTA) comes into focus (~1 s). Total ~2.2 s. It never blocks scrolling or clicks: wheel, touch, key or scroll finishes it instantly; `?intro=0` skips it.
 
-**Reduced motion.** `prefers-reduced-motion: reduce` disables the canvas film, the opening ident, and shows the six beats as static, styled story items. Transitions are removed. No autoplaying video.
+**Escenarios showcase (home, below Para quién).** A 520vh rail pins the viewport while vertical scroll slides five full-viewport category panels horizontally (12% hold at each end of every step, 6 / s exponential damping). The open trailer, the host and the partner ad spaces stay fixed in the centre; the five venue sets slide past and the five sky layers crossfade. The top index (01–05) and the bottom counter `[ 01 / 05 ]` track the active venue, and tapping an index entry scrolls to it. The second 3D scene lazy-loads as the section approaches the viewport.
+
+**Reduced motion.** `prefers-reduced-motion: reduce` disables the canvas film, the opening ident and the Escenarios showcase, and shows the six beats and the five venues as static, styled story items. Transitions are removed. No autoplaying video.
 
 ---
 
