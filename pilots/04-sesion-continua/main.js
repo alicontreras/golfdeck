@@ -5,6 +5,11 @@ const TIPOS = {
   dmserif: "DM Serif Display",
   bodoni: "Bodoni Moda 760",
   gloock: "Gloock",
+  literata: "Literata",
+  sourceserif: "Source Serif 4",
+  petrona: "Petrona",
+  spectral: "Spectral",
+  baskervville: "Baskervville",
 };
 function playIntro() {
   const d = document.documentElement;

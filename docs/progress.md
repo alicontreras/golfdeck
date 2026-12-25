@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 3 complete, committed locally. Still waiting for the reviewer's typography choice (round 2 casting) and for "guía aprobada".** Phase 3 must not start until then.
+Phase 2 — refine the chosen direction. **Round 4 complete, committed locally. Still waiting for the reviewer's typography choice (casting now has 11 candidates) and for "guía aprobada".** Phase 3 must not start until then.
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25 (round 3)
+2026-12-25 (round 4)
 
 ## Working rules (short)
 
@@ -114,6 +114,26 @@ Reviewer feedback: on opening the home page, show the brand better. First the co
 - `?intro=0` leaves no intro state; wheel during intro removes it within 120 ms; reduced motion never adds it; after normal completion the state is cleared.
 - `verify.mjs`: 11 pages × 320/390/768/1440: 0 problems (overflow, links, broken images, console errors, failed requests); fallbacks and forward/back scroll still pass for all four sample pages.
 
+## Phase 2, round 4 — more typography examples in the style of B (Newsreader)
+
+Reviewer feedback: "de tipografía ponme más ejemplos del estilo de la B." B is Newsreader: editorial, sober, variable, true italic. Only the typography casting was extended; everything else untouched.
+
+- Added five new candidates in that family, all OFL and self-hosted, with true italic:
+  - G. **Literata** (variable wght 200–900 + opsz; robust reading serif, very legible on mobile/dark).
+  - H. **Source Serif 4** (variable wght 200–900 + opsz; sober corporate-editorial).
+  - I. **Petrona** (variable wght 100–900; compact editorial with character).
+  - J. **Spectral** (500/600 + italic; refined literary serif).
+  - K. **Baskervville** (variable wght 400–700; classic English-club editorial).
+- `docs/brand/tipografias.html`: intro updated (eleven candidates), jump chip for "Estilo B: G–K", dark round-3 header block, five full cards with context mocks, wordmark, glyphs, pros/cons and live preview button (`&intro=0`), recommendation rewritten around the Newsreader family (my order: Newsreader, Source Serif 4, Literata, Spectral, Baskervville, Petrona; Caslon C and DM Serif D remain as non-editorial options).
+- Live previews: new slugs `literata`, `sourceserif`, `petrona`, `spectral`, `baskervville` added to `font-options.css` and `main.js` (weights, optical sizes, italic weights per face), alongside the previous `fraunces`, `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`.
+- Fonts vendored with OFL texts: literata, source-serif-4, petrona, spectral, baskervville. Fonts table updated in `docs/3d-assets.md`.
+
+### Verification (round 4)
+
+- 20 new live previews (5 candidates × 320/390/768/1440): no overflow, no console errors, `data-tipo` applied, intro skipped.
+- `verify.mjs`: 11 pages × 4 widths: 0 problems; fallbacks and scroll forward/back still pass.
+- Visual review at 1440 of the round-3 header, all five new casting cards, recommendation block; live previews checked for Source Serif 4 and Literata on the dark stage caption.
+
 ## Next action
 
-Wait for the reviewer's feedback on the opening brand reveal and, still pending from round 2, the display typeface choice from the casting board (or a request for more examples). Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.
+Wait for the reviewer to pick a display typeface from the eleven candidates in `docs/brand/tipografias.html` (or ask for more). Then apply the chosen face: regenerate GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. Then apply the chosen face: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop for feedback. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again.

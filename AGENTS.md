@@ -19,6 +19,6 @@ Instructions for any agent working in this repository. Read `docs/progress.md` f
 
 ## Current phase
 
-**Phase 2, round 3 complete — waiting for reviewer feedback.** Chosen direction: Sesión Continua (`pilots/04-sesion-continua`). Round 1: golden-hour palette, Fraunces + Instrument Sans, truck-arrival intro, better figures, short copy, brand guide. Round 2: typography casting board (`docs/brand/tipografias.html`) with live previews (`web.html?tipo=...&intro=0`); default still Fraunces. Round 3: opening brand reveal (GolfDeck first, flies to header, then "Golf Anywhere." appears).
+**Phase 2, round 4 complete — waiting for the reviewer to choose the display typeface.** Direction: Sesión Continua (`pilots/04-sesion-continua`). Round 1: golden hour, truck arrival, better figures, short copy, brand guide. Round 2–4: typography casting with 11 candidates at `docs/brand/tipografias.html` (A–F: Fraunces, Newsreader, Libre Caslon Display, DM Serif Display, Bodoni Moda 760, Gloock; G–K, Newsreader style: Literata, Source Serif 4, Petrona, Spectral, Baskervville) and live previews at `web.html?tipo=<slug>&intro=0`. Round 3: opening brand reveal (logo first, flies to header, then slogan).
 
-Pending from the reviewer: display typeface choice and final approval. Do not start Phase 3 until the reviewer writes "guía aprobada". Status, decisions and verification results are in `docs/progress.md`.
+Default is still Fraunces. Do not start Phase 3 until the reviewer writes "guía aprobada". Status, decisions and verification results are in `docs/progress.md`.

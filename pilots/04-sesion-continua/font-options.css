@@ -97,3 +97,45 @@ body[data-tipo="newsreader"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-ga
     font-size: 11px;
   }
 }
+
+/* Round 3 candidates: editorial serifs in the style of Newsreader */
+body[data-tipo="literata"] {
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --wonk: "opsz" 72;
+  --wonk-mid: "opsz" 48;
+}
+
+body[data-tipo="sourceserif"] {
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --wonk: "opsz" 60;
+  --wonk-mid: "opsz" 24;
+}
+
+body[data-tipo="petrona"] {
+  --font-display: "Petrona", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="spectral"] {
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="baskervville"] {
+  --font-display: "Baskervville", Georgia, "Times New Roman", serif;
+  --wonk: normal;
+  --wonk-mid: normal;
+}
+
+body[data-tipo="literata"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) { font-weight: 640 !important; }
+body[data-tipo="literata"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em { font-weight: 540 !important; }
+body[data-tipo="sourceserif"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) { font-weight: 640 !important; }
+body[data-tipo="sourceserif"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em { font-weight: 560 !important; }
+body[data-tipo="petrona"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) { font-weight: 640 !important; }
+body[data-tipo="petrona"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em { font-weight: 560 !important; }
+body[data-tipo="spectral"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) { font-weight: 600 !important; }
+body[data-tipo="spectral"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em { font-weight: 500 !important; }
+body[data-tipo="baskervville"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) { font-weight: 500 !important; }
+body[data-tipo="baskervville"] :is(.p4-title, .p4-line, .p4-endcard__title, .p4-games__head h2, .p4-inside__head h2, .p4-production h2, .p4-audience h2, .p4-cta h2, .p4-features h3, .p4-bill__title strong, .p4-pass strong, .p4-ways strong, .p4-ways span, .p4-static-lead, .p4-static-list strong) em { font-weight: 500 !important; }

@@ -87,7 +87,7 @@ If no SVG paths are passed, the scene falls back to canvas-rendered wordmark tex
 
 ## Typography casting (Phase 2, round 2)
 
-`pilots/04-sesion-continua/web.html?tipo=<slug>` previews each candidate display face live on the sample page. Slugs: `fraunces` (default), `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`. Overrides live in `pilots/04-sesion-continua/font-options.css`; the comparison board is `docs/brand/tipografias.html`. Candidate fonts are in `pilots/shared/fonts/`.
+`pilots/04-sesion-continua/web.html?tipo=<slug>` previews each candidate display face live on the sample page. Slugs: `fraunces` (default), `newsreader`, `caslon`, `dmserif`, `bodoni`, `gloock`, `literata`, `sourceserif`, `petrona`, `spectral`, `baskervville`. Add `&intro=0` to skip the opening brand reveal. Overrides live in `pilots/04-sesion-continua/font-options.css`; the comparison board is `docs/brand/tipografias.html`. Candidate fonts are in `pilots/shared/fonts/`.
 
 ## Opening brand reveal (Phase 2, round 3)
 

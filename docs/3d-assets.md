@@ -57,6 +57,11 @@ Every family is stored under `pilots/shared/fonts/<family>/` with its `OFL.txt`.
 | DM Serif Display (400; roman + italic) | 04 typography casting candidate (round 2) | `fonts/dm-serif-display/` |
 | Gloock (400; roman only) | 04 typography casting candidate (round 2) | `fonts/gloock/` |
 | Bodoni Moda (variable, wght + opsz; roman + italic) | 04 typography casting candidate, heavy weight (round 2) | `fonts/bodoni-moda/` |
+| Literata (variable, wght + opsz; roman + italic) | 04 typography casting candidate, Newsreader style (round 3) | `fonts/literata/` |
+| Source Serif 4 (variable, wght + opsz; roman + italic) | 04 typography casting candidate, Newsreader style (round 3) | `fonts/source-serif-4/` |
+| Petrona (variable, wght; roman + italic) | 04 typography casting candidate, Newsreader style (round 3) | `fonts/petrona/` |
+| Spectral (500, 600; roman + italic) | 04 typography casting candidate, Newsreader style (round 3) | `fonts/spectral/` |
+| Baskervville (variable, wght; roman + italic) | 04 typography casting candidate, Newsreader style (round 3) | `fonts/baskervville/` |
 
 The casting candidates are only used by `docs/brand/tipografias.html` and the `?tipo=` live preview on `pilots/04-sesion-continua/web.html` (`font-options.css`). Once the reviewer picks the display face, the unused candidates are removed from `fonts.css` and the folders deleted.
 

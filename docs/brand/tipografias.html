@@ -297,6 +297,54 @@
     .t-dmserif { --tf: "DM Serif Display", Georgia, serif; --tfw: 400; --tfi: 400; --tfvs: normal; --tfit: italic; }
     .t-bodoni { --tf: "Bodoni Moda", "Didot", Georgia, serif; --tfw: 760; --tfi: 680; --tfvs: "opsz" 96; --tfit: italic; }
     .t-gloock { --tf: "Gloock", Georgia, serif; --tfw: 400; --tfi: 400; --tfvs: normal; --tfit: normal; }
+    .t-literata { --tf: "Literata", Georgia, serif; --tfw: 640; --tfi: 540; --tfvs: "opsz" 72; --tfit: italic; }
+    .t-sourceserif { --tf: "Source Serif 4", Georgia, serif; --tfw: 640; --tfi: 560; --tfvs: "opsz" 60; --tfit: italic; }
+    .t-petrona { --tf: "Petrona", Georgia, serif; --tfw: 640; --tfi: 560; --tfvs: normal; --tfit: italic; }
+    .t-spectral { --tf: "Spectral", Georgia, serif; --tfw: 600; --tfi: 500; --tfvs: normal; --tfit: italic; }
+    .t-baskervville { --tf: "Baskervville", Georgia, serif; --tfw: 500; --tfi: 500; --tfvs: normal; --tfit: italic; }
+
+    .round3 {
+      margin: 4px 0 2px;
+      padding: clamp(18px, 2.4vw, 30px) clamp(18px, 2.6vw, 34px);
+      border-radius: 18px;
+      background: var(--bosque);
+      color: var(--crema);
+      scroll-margin-top: 74px;
+    }
+
+    .round3 .overline {
+      color: var(--oro-claro);
+      margin-bottom: 8px;
+    }
+
+    .round3 h2 {
+      margin: 0 0 8px;
+      font-family: var(--fd);
+      font-weight: 540;
+      font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 1;
+      font-size: clamp(28px, 3.2vw, 46px);
+      line-height: 1.02;
+      letter-spacing: -0.018em;
+    }
+
+    .round3 h2 em {
+      font-style: italic;
+      color: var(--oro-claro);
+    }
+
+    .round3 p {
+      margin: 0;
+      max-width: 70ch;
+      font-size: 15px;
+      line-height: 1.58;
+      color: rgba(245, 237, 221, 0.86);
+    }
+
+    .round3 a {
+      color: var(--oro-claro);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
 
     .tf-display {
       font-family: var(--tf);
@@ -721,7 +769,7 @@
       <p class="overline">Fase 2 · Ronda 2 · Sesión Continua</p>
       <div class="intro__grid">
         <h1>Seis serif <em>para GolfDeck.</em></h1>
-        <p class="lead">La dirección gusta, pero la tipografía actual (Fraunces) no termina de convencer. Aquí van <strong>cinco alternativas y la actual</strong>, todas OFL y autoalojadas. Cada una se prueba en contexto real: titular sobre cielo dorado, subtítulo sobre verde bosque, palabra y glifos. <strong>Cada tarjeta tiene un botón para verla aplicada a la página de muestra entera.</strong> El logotipo del remolque y del food truck sigue en Fraunces hasta que elijas: el cambio de familia afecta a titulares y textos; el logotipo se rehace después.</p>
+        <p class="lead">La dirección gusta, pero la tipografía actual (Fraunces) no termina de convencer. Aquí van <strong>once candidatas</strong>, todas OFL y autoalojadas: seis primeras (A–F) y <strong>cinco más del estilo de la B (Newsreader)</strong> en la segunda parte. Cada una se prueba en contexto real: titular sobre cielo dorado, subtítulo sobre verde bosque, palabra y glifos. <strong>Cada tarjeta tiene un botón para verla aplicada a la página de muestra entera.</strong> El logotipo del remolque y del food truck sigue en Fraunces hasta que elijas.</p>
       </div>
       <ul class="jump" aria-label="Ir a cada candidata">
         <li><a href="#fraunces"><i>A</i> Fraunces <span>· actual</span></a></li>
@@ -730,6 +778,7 @@
         <li><a href="#dmserif"><i>D</i> DM Serif Display</a></li>
         <li><a href="#bodoni"><i>E</i> Bodoni Moda 760</a></li>
         <li><a href="#gloock"><i>F</i> Gloock</a></li>
+        <li><a href="#estilo-b"><i>+</i> Estilo B: G–K</a></li>
       </ul>
     </div>
   </section>
@@ -945,20 +994,198 @@
           <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=gloock&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
         </footer>
       </article>
+
+      <div class="round3" id="estilo-b">
+        <p class="overline">Ronda 3 · Más ejemplos del estilo B</p>
+        <h2>Serif editorial, <em>de revista.</em></h2>
+        <p>La B (<a href="#newsreader">Newsreader</a>) gusta por su familia: serif de revista, sobria, con cursiva auténtica y buena tanto sobre cielo claro como sobre verde bosque. Estas cinco van en esa misma línea, cada una con su matiz: más robusta, más corporativa, más compacta, más literaria o más clásica.</p>
+      </div>
+
+      <article class="opt t-literata" id="literata">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">G</span>
+          <div>
+            <h2 class="opt__name">Literata</h2>
+            <p class="opt__meta">Variable (peso 200–900, óptica 7–72) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">La serif de lectura de Google Play Libros, diseñada para pantalla. Cálida, robusta y muy legible; parece una revista bien impresa. Su cursiva es suave y nada afectada.</p>
+          <span class="opt__tag">Editorial robusta</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Legibilidad excelente en todos los tamaños, también sobre verde oscuro y en móvil. Cursiva auténtica y rango completo de pesos.</p>
+          <p class="verdict no"><b>En contra</b>Algo más robusta y «de libro»: menos aire de lujo que Newsreader.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=literata&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <article class="opt t-sourceserif" id="sourceserif">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">H</span>
+          <div>
+            <h2 class="opt__name">Source Serif 4</h2>
+            <p class="opt__meta">Variable (peso 200–900, óptica 8–60) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Serif contemporánea de Adobe, de transición. Sobria, precisa y muy profesional; aire editorial suizo sin frialdad. La opción más corporativa-elegante.</p>
+          <span class="opt__tag">Sobria y precisa</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Muy equilibrada en titulares y textos; transmite solidez y criterio. Cursiva genuina y óptica variable.</p>
+          <p class="verdict no"><b>En contra</b>Tiene menos «momento cartel»: es elegante, no espectacular.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=sourceserif&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <article class="opt t-petrona" id="petrona">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">I</span>
+          <div>
+            <h2 class="opt__name">Petrona</h2>
+            <p class="opt__meta">Variable (peso 100–900) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Editorial compacta con carácter. Diseñada para pantalla, con proporciones estrechas y un punto artesanal que la hace cercana y distinguida.</p>
+          <span class="opt__tag">Compacta con carácter</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Ahorra espacio sin apretar; muy buena en titulares de varias líneas y en móvil. Cursiva con personalidad.</p>
+          <p class="verdict no"><b>En contra</b>Su estrechez pide tamaños algo mayores para el titular de héroe.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=petrona&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <article class="opt t-spectral" id="spectral">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">J</span>
+          <div>
+            <h2 class="opt__name">Spectral</h2>
+            <p class="opt__meta">Pesos 500 y 600 · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Serif literaria y refinada, de proporciones amplias y remates delicados. Tiene aire de revista de cultura y de novela clásica; elegante y serena.</p>
+          <span class="opt__tag">Literaria y fina</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Muy distinguida sobre cielo claro; cursiva preciosa. Aporta calma y clase sin esfuerzo.</p>
+          <p class="verdict no"><b>En contra</b>Algunos filetes son finos en móvil; conviene usar 600 en tamaños pequeños.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=spectral&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
+
+      <article class="opt t-baskervville" id="baskervville">
+        <header class="opt__head">
+          <span class="opt__letter" aria-hidden="true">K</span>
+          <div>
+            <h2 class="opt__name">Baskervville</h2>
+            <p class="opt__meta">Variable (peso 400–700) · redonda y cursiva · OFL</p>
+          </div>
+          <p class="opt__vibe">Baskerville moderna: alto contraste, remates afilados y mucha elegancia clásica. Es la más «de club inglés» de las editoriales, sin llegar a didone.</p>
+          <span class="opt__tag">Clásica de club</span>
+        </header>
+        <div class="mock">
+          <p class="mock__kicker">GolfDeck presenta <i aria-hidden="true"></i> 01 / 06</p>
+          <p class="mock__title tf-display">Golf <em>Anywhere.</em></p>
+          <p class="mock__sub">Un simulador profesional llega en camión a tu evento. Se abre. Y ya nadie quiere irse a casa.</p>
+          <div class="mock__row"><span class="mock__btn">Pide GolfDeck para tu evento</span><span class="mock__ghost">Ver cómo se abre ↓</span></div>
+        </div>
+        <div class="opt__body">
+          <div class="mock-dark">
+            <p class="mock__kicker"><span>04 / 06</span> El golpe</p>
+            <p class="mock-dark__line tf-display">Golpeas. La bola vuela. <em>Los datos salen solos.</em></p>
+            <p class="mock-dark__note">Máximo 20 caracteres por línea.</p>
+          </div>
+          <div class="opt__side">
+            <p class="wm-mock" aria-label="GolfDeck">Golf<em>Deck</em><i aria-hidden="true"></i></p>
+            <p class="glyphs"><small>Glifos</small><b>Aa Gg Rr Qq &amp; 0123</b> áéíóú ñ ¿? «» — <b>Anywhere.</b></p>
+          </div>
+        </div>
+        <footer class="opt__foot">
+          <p class="verdict"><b>A favor</b>Distinción inmediata; el logotipo en Baskervville gana presencia. Cursiva auténtica y elegante.</p>
+          <p class="verdict no"><b>En contra</b>Más clásica y formal que Newsreader; pierde cuerpo en tamaños pequeños.</p>
+          <a class="opt__cta" href="../../pilots/04-sesion-continua/web.html?tipo=baskervville&amp;intro=0" target="_blank" rel="noopener">Probar en la página →</a>
+        </footer>
+      </article>
     </div>
 
     <section class="pick" aria-labelledby="pick-title">
       <div>
-        <p class="overline">Mi lectura</p>
-        <h2 id="pick-title">Tres finalistas <em>y una recomendación.</em></h2>
-        <p>Si el objetivo es <strong>seriedad y gusto sin parecer una web de moda</strong>, la apuesta más segura es <strong>Libre Caslon Display</strong> para titulares, con Instrument Sans para todo lo demás y el énfasis resuelto en color. Es la que mejor encaja con un público de golf e inversores exigente.</p>
-        <p>Si quieres mantener la <strong>cursiva con emoción</strong> y un aire más de cine, la mejor relación riesgo/premio es <strong>DM Serif Display</strong>: rotunda, legible y con una cursiva preciosa. <strong>Bodoni Moda 760</strong> es la opción más lujosa si te gusta el contraste didone y aceptas pesos altos. <strong>Newsreader</strong> es la más elegante en contexto oscuro.</p>
+        <p class="overline">Mi lectura tras la ronda 3</p>
+        <h2 id="pick-title">Si te gusta la B, <em>estas son sus hermanas.</em></h2>
+        <p>Dentro del estilo editorial de <strong>Newsreader (B)</strong>, la que más aporta sin salirse del tono es <strong>Source Serif 4 (H)</strong>: algo más sobria y corporativa, muy sólida en titulares y textos. <strong>Literata (G)</strong> es la más robusta y legible en móvil; <strong>Spectral (J)</strong>, la más fina y literaria; <strong>Baskervville (K)</strong> añade un punto de club inglés; <strong>Petrona (I)</strong> es la más compacta y con más carácter.</p>
+        <p>Entre las seis de esta familia, mi orden para GolfDeck sería: <strong>Newsreader</strong>, <strong>Source Serif 4</strong>, <strong>Literata</strong>, <strong>Spectral</strong>, <strong>Baskervville</strong> y <strong>Petrona</strong>. Si prefieres salir del estilo editorial, siguen en pie <strong>Libre Caslon Display (C)</strong> como opción más clásica y seria y <strong>DM Serif Display (D)</strong> como la más cinematográfica.</p>
       </div>
       <ul>
-        <li><b>Si eliges Caslon:</b> GD y palabra se rehacen en Caslon; los énfasis pasan a color oro/bronce sin cursiva.</li>
-        <li><b>Si eliges DM Serif:</b> el logotipo en cursiva gana mucho; el sistema queda en un solo peso.</li>
-        <li><b>Si eliges Bodoni 760 o Newsreader:</b> casi todo el sistema actual se mantiene cambiando familia y pesos.</li>
-        <li><b>Si eliges Gloock:</b> úsala solo en titulares grandes; el resto del sistema no cambia.</li>
+        <li><b>Newsreader (B):</b> referente de la familia. Elegante, sobria y con cursiva fina.</li>
+        <li><b>Source Serif 4 (H):</b> la alternativa más directa si quieres algo más corporativo.</li>
+        <li><b>Literata (G):</b> la más legible en tamaños pequeños y móvil.</li>
+        <li><b>Spectral (J):</b> la más literaria; usa 600 en tamaños pequeños.</li>
+        <li><b>Baskervville (K):</b> la más clásica de club, sin ser didone.</li>
+        <li><b>Petrona (I):</b> compacta y con carácter; sube un punto el tamaño del héroe.</li>
         <li>Sea cual sea, actualizo logotipo, hoja de marca, guía y tokens, y borro las fuentes descartadas.</li>
       </ul>
     </section>
