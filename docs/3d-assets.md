@@ -1,6 +1,6 @@
 # 3D assets and licences
 
-## Current state (Phase 2, round 6 — refined Sesión Continua pilot)
+## Current state (Phase 2, round 7 — refined Sesión Continua pilot)
 
 The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js geometry and generated canvas textures. No external 3D models, textures or HDRIs are used yet. No paid 3D generator was used. Phase 2 added: a truck cab + wheel/axle/fender rig that fades out after arrival (`intro: "truck"`), a generated mowed-lawn texture (`fx.turf`), a real ground plane added to the world (it was missing in Phase 1), rebuilt tapered-limb golfer and crowd figures with hair, dresses, sleeves and drinks, the golf-course dressing (`fx.course`, round 5), and the Escenarios showcase (`config.places`, round 6) with its own partner ad spaces, female host and five venue sets.
 
@@ -35,6 +35,24 @@ The shared scene (`pilots/shared/scene.js`) is still 100% procedural Three.js ge
 | `host_golfer_girl` (04, places mode) | Procedural female golfer on the hitting mat: visor, ponytail, cream polo, forest skort and golf shoes, standing over a ball on a tee with both hands on the club; gentle sway in the update loop | Clean stylised figure or licensed CC0 model |
 | `venue_sets` (04, places mode) | Five sliding venue sets in 32-unit slots: company golf course (striped turf, greens and red flags, bunkers, pond, instanced trees, hills, guests, cocktail table); championship city square (stone paving, seven facade buildings, street lamps, bollards, players, stand golf bags); festival meadow and mountains (low-poly peaks with snow caps, pine belt, tents, rocks, festivalgoers); celebration estate garden (manor house with lit windows, clipped hedges, cypresses, festoon bulbs, lanterns, round table, guests); advertising act airport terminal (glazed facade with runway, control tower and aircraft silhouettes, ceiling and light strips, columns, SALIDAS sign, stanchions, suitcases, travellers) | Blender venue kits or licensed CC0 assets |
 
+## Blender-generated models (Phase 2, round 7 — Escenarios showcase)
+
+The five venue sets in `#escenarios` now load GLB models generated procedurally in Blender 5.3.1 (headless Python, no external models, textures or fonts except Blender's built-in font converted to mesh for the SALIDAS sign). The `.blend` files are not stored: `tools/blender/` holds the source scripts and `tools/blender/build_all.sh` rebuilds every GLB. Previews are look-dev only and are ignored by git.
+
+| Model (`pilots/shared/models/`) | Source script | Use in the scene | Runtime fallback |
+|---|---|---|---|
+| `trailer_open.glb` (531 KB) | `build_trailer.py` | Hero open trailer: chassis, stabiliser jacks, drawbar and jockey wheel, beveled shell, gold belt, LED strips, awning with struts, downlights, deck, lit steps with handrails, impact and side screens (runtime canvas materials), hitting mat, launch monitor, projector, two tour bags, plants, AC unit. Logo anchors `livery_panel`, `livery_wall`, `livery_bag_l`, `livery_bag_r` get runtime SVG materials | Procedural trailer in `scene.js` |
+| `golfer_girl.glb` (242 KB) | `build_golfer.py` | Female host on the hitting mat: lofted body, cream polo, pleated forest skort, visor, ponytail, glove, putter and ball | Procedural girl |
+| `partner_kit.glb` (281 KB) | `build_partner_kit.py` | Partner ad spaces: box-truss banner frame with spotlights, two framed hoardings with goosenecks, two curved tall flags, two A-frame signs; unit logo anchors `livery_*` get runtime SVG materials | Procedural `ads` group |
+| `trees.glb` (69 KB) | `build_trees.py` | Three 1 m normalised tree types (pine, cypress, broadleaf) split into trunk / foliage / highlight meshes, instanced across course, city, festival and estate sets | Procedural instanced trees |
+| `venue_city.glb` (800 KB) | `build_venue_city.py` | Championship city square: seven detailed facades (shopfronts, awnings, lit windows, mullions, balconies, cornices, mansard roofs, clock tower), three street lamps, seven bollards | Procedural boxes and facade canvases |
+| `venue_estate.glb` (687 KB) | `build_venue_estate.py` | Celebrations manor: plinth, quoins, pediment with gold medallion, portico columns, balustrade, entrance steps, lit mullioned windows, slate gable roof, dormers, chimneys, wall lanterns and four sculpted hedges | Procedural house and hedges |
+| `venue_airport.glb` (404 KB) | `build_venue_airport.py` | Airport terminal: curtain wall mullions, separate `airport_glass` pane, exterior apron/runway/tower/aircraft/sun/packed sky gradient, coffered ceiling with light panels and pendants, paneled columns with brass band, hanging SALIDAS sign with 3D text | Procedural canvas wall, boxes and sign |
+| `venue_festival.glb` (301 KB) | `build_venue_festival.py` | Two sculpted snow-capped mountain ridges with per-face rock/snow materials, two glamping tents with guy ropes, meadow boulders | Procedural cones, tents and rocks |
+| `people.glb` (707 KB) | `build_people.py` | Seven crowd figures (four women, three men) as multi-material meshes `person_<variant>`, cloned per venue with slight scale variation | Procedural `makePerson` crowd |
+
+Runtime notes: models load in parallel when the section approaches the viewport; each element falls back to its procedural version if its GLB fails. Logo anchors and screens use runtime SVG/canvas textures, so their glTF UVs are flipped vertically once after loading. The Escenarios camera uses a wider fog range than the scroll film so the far backdrops read clearly. Escenarios renders roughly 180k–220k triangles and 320–390 draw calls per frame including shadows on desktop.
+
 No model files were downloaded, so no third-party 3D asset licence applies at this stage. If Phase 3 adds any CC0 model, its source URL, author and licence will be recorded here before use.
 
 ## Software licences
@@ -43,6 +61,7 @@ No model files were downloaded, so no third-party 3D asset licence applies at th
 |---|---|---|---|---|
 | Three.js | 0.188.0 | MIT | npm `three` | `pilots/shared/vendor/three/` (`LICENSE` included) |
 | RoundedBoxGeometry addon | 0.188.0 | MIT | npm `three` examples | `pilots/shared/vendor/three/RoundedBoxGeometry.js` |
+| GLTFLoader addon + BufferGeometryUtils + SkeletonUtils | 0.188.0 | MIT | npm `three` examples | `pilots/shared/vendor/three/addons/` |
 
 ## Font licences (self-hosted, SIL Open Font License 1.1)
 

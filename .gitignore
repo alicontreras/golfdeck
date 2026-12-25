@@ -4,3 +4,6 @@ dist/
 .DS_Store
 *.log
 .verify/
+
+# Blender look-dev previews (regenerate with GD_PREVIEW_DIR)
+tools/blender/previews/

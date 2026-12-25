@@ -21,7 +21,7 @@ Audience: golf tournaments, companies, brands, sports events, festivals, trade f
 The work runs in three phases with a human reviewer.
 
 - **Phase 1 (done):** four identity directions as pilots in `pilots/`. Each pilot has a one-screen brand sheet and a sample page driven by a shared greybox scroll trailer.
-- **Phase 2 (round 6 done, awaiting reviewer feedback and the display typeface choice):** chosen direction **Sesión Continua** refined for a premium golf audience. The brand guide lives in `docs/brand/brand-guide.md` (text) and `docs/brand/index.html` (visual).
+- **Phase 2 (round 7 done, awaiting reviewer feedback and the display typeface choice):** chosen direction **Sesión Continua** refined for a premium golf audience. The brand guide lives in `docs/brand/brand-guide.md` (text) and `docs/brand/index.html` (visual).
 - **Phase 3 (not started; requires "guía aprobada"):** build the full static site (Astro planned) with the realistic 3D scene, contact form simulation and legal drafts.
 
 **Chosen direction: Sesión Continua.** *GolfDeck es cine al atardecer.* A truck arrives, sheds cab, wheels and axles, the box stays and opens into a golf course. Palette: Verde bosque, Crema marfil, Oro viejo, Bronce, Verde campo. Type: Fraunces + Instrument Sans. The near-black, gold and green styling in the original pitch deck is not the brand.
@@ -47,9 +47,11 @@ docs/
   3d-assets.md         3D assets, fonts and software licences
   brand/               brand guide (brand-guide.md + visual index.html)
   reference/           pitch-deck renders (reference only, never publish)
+tools/
+  blender/             headless Blender builders that regenerate pilots/shared/models/*.glb
 pilots/
   index.html           comparison of the four directions
-  shared/              shared scroll trailer scene, Escenarios showcase driver, fonts, vendor Three.js
+  shared/              shared scroll trailer scene, Escenarios driver and GLB models, fonts, vendor Three.js
   01-despliegue/       El Despliegue: brand sheet, sample page, logo SVGs
   02-hora-dorada/      Hora Dorada
   03-club-de-barrio/   Club de Barrio

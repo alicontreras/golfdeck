@@ -2,13 +2,13 @@
 
 ## Current phase
 
-Phase 2 — refine the chosen direction. **Round 6 complete, committed locally. Still waiting for the reviewer's feedback, the typography choice (casting has 11 candidates) and "guía aprobada".** Phase 3 must not start until then.
+Phase 2 — refine the chosen direction. **Round 7 complete, committed locally. Still waiting for the reviewer's feedback, the typography choice (casting has 11 candidates) and "guía aprobada".** Phase 3 must not start until then.
 
 Chosen direction: **Sesión Continua (04)**, refined for a premium golf audience.
 
 ## Last update
 
-2026-12-25 (round 6)
+2026-12-25 (round 7)
 
 ## Working rules (short)
 
@@ -185,6 +185,34 @@ Reviewer feedback (with a reference screenshot of a horizontal card gallery): ad
 - Visual review at 390×844 and 320×700: all five venues, long titles (Eventos de empresa, Actos publicitarios), table/label bounds; 768×1024 live view. Three weakest points fixed after looking: overlapping ad boards, illegible index over scenes, low-contrast tag over bright indoor floor.
 - Not verified: Safari/Firefox, real mid-range phones (two WebGL contexts over a long session, frame rate), per-pixel contrast over 3D.
 
+## Phase 2, round 7 — Escenarios models rebuilt in Blender for realism
+
+Reviewer feedback: "Vamos a iterar esa idea, ponte con los modelos en blender para hacer que los modelos sean mas realistas". Work focused on the Escenarios showcase models; copy, layout, scroll driver, film scene and typography remain as in round 6.
+
+- **Blender pipeline** (`tools/blender/`): headless Blender 5.3.1 Python builders with shared `common.py` (Three-style authoring coordinates mapped to Blender, sRGB-to-linear PBR materials, beveled boxes, cylinders, spheres, tori, lathe surfaces, smooth tubes, elliptical lofts, rods, text meshes, UV anchor planes, GLB export, EEVEE preview rendering), nine builder scripts, `build_all.sh` and a README. Outputs live in `pilots/shared/models/` (~4.0 MB total). Previews are look-dev only and ignored.
+- **Models built**:
+  - `trailer_open.glb` (531 KB, ~20k tris): fully deployed open trailer with stabiliser jacks, drawbar and jockey wheel, beveled shell, gold belt, LED strips, hydraulic-strut awning with downlights, deck and lit steps with handrails, impact and side screen frames (runtime canvas materials), hitting mat, launch monitor, projector, two detailed tour bags, potted plants, AC unit and vents; logo anchors for awning, end wall and bags.
+  - `golfer_girl.glb` (242 KB, ~12k tris): smooth lofted female host on the mat (cream polo, pleated forest skort, visor, ponytail, glove, putter, ball), replacing the segmented procedural figure.
+  - `partner_kit.glb` (281 KB, ~11k tris): box-truss banner frame with spotlights, two framed hoardings with gooseneck lamps, two billowing curved tall flags, two A-frame signs; unit anchors get runtime GolfDeck SVG logos.
+  - `trees.glb` (69 KB, ~3.1k tris across three 1 m templates): pine, cypress and broadleaf with trunks, branches and layered foliage; instanced across the outdoor venues.
+  - `venue_city.glb` (800 KB, ~27k tris): seven detailed facades (shopfronts, awnings, doors, lit and dark windows with frames, mullions, sills, lintels, balconies, string courses, cornices, mansard roofs and dormers, clock tower with spire), three cast-iron street lamps and seven bollards.
+  - `venue_estate.glb` (687 KB, ~23k tris): manor with plinth, quoins, pediment and gold medallion, portico columns, balustrade, steps, tall lit mullioned windows, wall lanterns, slate gable roof, dormers, chimneys and four sculpted clipped hedges.
+  - `venue_airport.glb` (404 KB, ~8k tris): curtain wall mullions, separate transparent glass pane, exterior apron/runway lights/tower/aircraft/sun/packed sky gradient, coffered ceiling with light panels and slim pendants, paneled columns with brass band and a hanging 3D SALIDAS sign.
+  - `venue_festival.glb` (301 KB, ~8k tris): two sculpted heightfield mountain ridges with rock/snow materials, two glamping tents with doors, guy ropes and pegs, meadow boulders.
+  - `people.glb` (707 KB, ~40k tris across 7 templates, ~5.7k each): four women and three men with smooth bodies, varied outfits (dresses, skirt, casual, suit), hair styles and cups; cloned per venue with slight scale variation.
+- **Runtime integration** (`pilots/shared/scene.js`): vendored Three.js 0.188.0 `GLTFLoader`, `BufferGeometryUtils` and `SkeletonUtils` (MIT) under `pilots/shared/vendor/three/addons/`. In `places` mode all models load in parallel; each element independently falls back to its previous procedural version if its GLB is missing or fails. Runtime canvas/SVG materials and logos are assigned by mesh name after a one-time vertical UV flip (glTF vs Three texture orientation). The `airport_glass` material is made transparent by name. Crowd calls clone `person_<variant>` templates following per-venue cast lists. `dispose()` releases GLB geometries, materials and maps.
+- **Scene tuning**: Escenarios camera uses a wider fog range (`d + 12` to `d + 110`) so distant mountains, skyline and apron stay readable through the golden haze. Person variants are mixed per venue (company, city, festival, estate, airport).
+- **Issues found and fixed during the work**: stray vertical roof trim fins on the first trailer build; upside-down screens and logos on GLB planes (UV flip); boxy flags rebuilt as curved billowing fabric; golfer cheek/hair/sleeve/skirt-fitting issues (skirt flared and thighs trimmed); huge merged festival mountains reduced and snow lines tuned; estate flank ground-floor windows added; airport tail fin orientation and sign arrow fixed; model weight then roughly halved (bevel segments 1, fewer loft/sphere segments, lighter tree clusters, 7 crowd templates) while keeping previews visually equivalent.
+
+### Verification (round 7)
+
+- `places-test.mjs`: live at 320, 390, 768 and 1440 px across all five categories: no overflow, copy/legend/index inside bounds, active states and counter correct, index jumps 04/02, reduced motion and no-WebGL static fallbacks, intro completes, lazy loading, full scroll and return. **0 problems.**
+- `verify.mjs`: 11 pages × 320/390/768/1440: **0 problems** (links, images, console errors, failed requests, fallbacks, scroll forward/back).
+- No console errors, failed requests or missing GLBs on any run.
+- Scene weight on desktop during the showcase: ~180k–220k triangles and ~320–390 draw calls per frame including shadows; models load in parallel and the section becomes live in ~0.9 s local (plus ~0.5 s page ready) at all tested widths.
+- Visual review at 1440×900 and 390×844 of all five venues, mobile and desktop; Blender EEVEE look-dev previews of trailer, golfer, partner kit, trees, city, estate, airport, festival and people.
+- Not verified: Safari/Firefox, real mid-range phones (frame rate, memory with two WebGL scenes), per-pixel contrast over 3D.
+
 ## Next action
 
-Wait for the reviewer's feedback on the Escenarios showcase and for the display typeface choice from the eleven candidates in `docs/brand/tipografias.html` (or ask for more). When a face is chosen: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again. Phase 3 only starts after the reviewer writes "guía aprobada".
+Wait for the reviewer's feedback on the Blender-rebuilt Escenarios models and for the display typeface choice from the eleven candidates in `docs/brand/tipografias.html` (or ask for more). When a face is chosen: regenerate the GD monogram, wordmark, lockups and favicon; update `--font-display` and weights across the sample page, brand sheet and brand guide; remove unused candidate fonts; update docs; commit and stop. The sitemap proposal and the single request for contact data, domain and hosting were already sent in round 1; do not ask again. Phase 3 only starts after the reviewer writes "guía aprobada".

@@ -4,6 +4,7 @@
    4 golfer swings and ball flight, 5 event fills up, 6 finished festival. */
 
 import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/addons/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "./vendor/three/RoundedBoxGeometry.js";
 
 export const STAGE_BOUNDS = [0, 0.13, 0.34, 0.54, 0.72, 0.92, 1];
@@ -2489,6 +2490,15 @@ export async function createScene({ canvas, root, config = {} }) {
   const placePeople = [];
   const placeTextures = [];
   let girl = null;
+  let glbTrailer = null;
+  let glbGirl = null;
+  let glbAds = null;
+  let glbCity = null;
+  let glbEstate = null;
+  let glbAirport = null;
+  let glbFestival = null;
+  let glbPeople = null;
+  let glbLights = null;
 
   if (PLACES) {
     const col = (hex) => new THREE.Color(hex);
@@ -2497,6 +2507,110 @@ export async function createScene({ canvas, root, config = {} }) {
     const vpP = new THREE.Vector3();
     const vsP = new THREE.Vector3();
     const eulP = new THREE.Euler();
+
+    const loadModel = async (file) => {
+      try {
+        const loader = new GLTFLoader();
+        const gltf = await loader.loadAsync(new URL(`./models/${file}`, import.meta.url).href);
+        return gltf.scene;
+      } catch (err) {
+        if (window.__GOLFDECK_DEBUG__) console.warn("[places] model unavailable", file, err);
+        return null;
+      }
+    };
+
+    // glTF UVs use the opposite vertical origin to the canvas/SVG textures used at runtime
+    const flipUvY = (mesh) => {
+      const uv = mesh.geometry && mesh.geometry.attributes && mesh.geometry.attributes.uv;
+      if (!uv) return;
+      for (let i = 0; i < uv.count; i += 1) uv.setY(i, 1 - uv.getY(i));
+      uv.needsUpdate = true;
+    };
+
+    // kick off every Blender model in parallel; each one degrades to its procedural fallback independently
+    const modelPromises = {
+      trees: loadModel("trees.glb"),
+      trailer: loadModel("trailer_open.glb"),
+      girl: loadModel("golfer_girl.glb"),
+      ads: loadModel("partner_kit.glb"),
+      city: loadModel("venue_city.glb"),
+      estate: loadModel("venue_estate.glb"),
+      airport: loadModel("venue_airport.glb"),
+      festival: loadModel("venue_festival.glb"),
+      people: loadModel("people.glb"),
+    };
+
+    /* --- Blender-built tree kit (instanced across the outdoor venue sets) --- */
+    let treeBits = null;
+    const treesGltf = await modelPromises.trees;
+    if (treesGltf) {
+      const bits = { pine: [], cypress: [], broad: [] };
+      treesGltf.traverse((o) => {
+        if (!o.isMesh) return;
+        const type = o.name.split("_")[0];
+        if (bits[type]) bits[type].push({ geo: o.geometry, mat: o.material });
+      });
+      if (bits.pine.length && bits.cypress.length && bits.broad.length) treeBits = bits;
+    }
+
+    /* --- Blender-built open trailer (falls back to the procedural trailer if it fails to load) --- */
+    const trailerGltf = await modelPromises.trailer;
+    if (trailerGltf) {
+      trailerGltf.traverse((o) => {
+        if (!o.isMesh) return;
+        const n = o.name;
+        const special = /^screen_|^livery_/.test(n);
+        if (special) flipUvY(o);
+        if (n === "screen_impact") o.material = screenMat;
+        else if (n === "screen_side_l") o.material = sideMatL;
+        else if (n === "screen_side_r") o.material = sideMatR;
+        else if (n === "livery_panel") {
+          o.material = lockupBasicMat;
+          if (liveryTex.lockup) fitLiveryPlane(o, liveryTex.lockup, LIVERY.panelMaxW, LIVERY.panelMaxH, 4.26);
+        } else if (n === "livery_wall") {
+          o.material = symbolMat;
+          if (liveryTex.symbol) fitLiveryPlane(o, liveryTex.symbol, LIVERY.wallMax, LIVERY.wallMax, 1);
+        } else if (n === "livery_bag_l" || n === "livery_bag_r") {
+          o.material = M.bagLogo || symbolMat;
+          if (liveryTex.symbol) fitLiveryPlane(o, liveryTex.symbol, LIVERY.bagSymbolMax, LIVERY.bagSymbolMax, 1);
+        }
+        o.castShadow = !special;
+        o.receiveShadow = !special;
+      });
+      trailerGltf.position.set(TRAILER_X, 0, 0);
+      world.add(trailerGltf);
+      glbTrailer = trailerGltf;
+      glbLights = new THREE.Group();
+      glbLights.position.set(TRAILER_X, 0, 0);
+      world.add(glbLights);
+      const gScreen = new THREE.PointLight(new THREE.Color(P.screenSkyMid), L.screen, 8, 2);
+      gScreen.position.set(0, 2.3, 0.1);
+      const gLedA = new THREE.PointLight(ledColor, L.led * 0.8, 11, 2);
+      gLedA.position.set(0, 2.95, 2.25);
+      const gLedB = new THREE.PointLight(ledColor, L.led * 0.3, 9, 2);
+      gLedB.position.set(0, 1.25, 4.0);
+      glbLights.add(gScreen, gLedA, gLedB);
+      glbLights.userData = { screen: gScreen, ledA: gLedA, ledB: gLedB };
+      for (const [gx, gy, gz, gsx, gsy] of [[-2.1, 0.17, 3.68, 1.3, 0.5], [-1.05, 0.17, 3.68, 1.3, 0.5], [0, 0.17, 3.68, 1.3, 0.5], [1.05, 0.17, 3.68, 1.3, 0.5], [2.1, 0.17, 3.68, 1.3, 0.5], [-1.9, 3.68, 2.3, 1.0, 0.55], [0, 3.68, 2.3, 1.0, 0.55], [1.9, 3.68, 2.3, 1.0, 0.55], [-2.73, 2.13, 1.08, 0.7, 1.5], [2.73, 2.13, 1.08, 0.7, 1.5]]) {
+        addGlow(glbLights, glowMats.led, gx, gy, gz, gsx, gsy);
+      }
+      addGlow(glbLights, glowMats.screen, 0, 2.3, -0.6, 5.2, 3.4);
+    }
+
+    /* --- Blender-built host golfer (replaces the procedural figure when present) --- */
+    const girlGltf = await modelPromises.girl;
+    if (girlGltf) {
+      girlGltf.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+        }
+      });
+      girlGltf.position.set(TRAILER_X + 0.18, 1.02, 0.8);
+      girlGltf.rotation.y = 0.14;
+      world.add(girlGltf);
+      glbGirl = girlGltf;
+    }
 
     /* --- partner ad spaces: top banner, side hoardings and small signs (all carry the GolfDeck placeholder logo) --- */
     const adTexMat = (tex) =>
@@ -2616,6 +2730,39 @@ export async function createScene({ canvas, root, config = {} }) {
     makeAFrame(-4.2, 4.55, 0.3);
     makeAFrame(2.78, 4.5, -0.22);
 
+    /* --- Blender-built partner kit (falls back to the procedural ads if it fails to load) --- */
+    const adsGltf = await modelPromises.ads;
+    if (adsGltf) {
+      const adMap = {
+        livery_banner: [adLockupDarkBg, liveryTex.lockup, 3.7, 0.72, 4.3],
+        livery_board_l: [adLockupDarkBg, liveryTex.lockup, 1.85, 0.74, 4.3],
+        livery_board_r: [adLockupLightBg, liveryTex.lockupLight || liveryTex.lockup, 1.85, 0.74, 4.3],
+        livery_flag_l: [adSymbolDarkBg, liveryTex.symbol, 0.56, 0.56, 1],
+        livery_flag_r: [adSymbolLightBg, liveryTex.symbolLight || liveryTex.symbol, 0.56, 0.56, 1],
+        livery_aframe_l: [adSymbolLightBg, liveryTex.symbolLight || liveryTex.symbol, 0.38, 0.38, 1],
+        livery_aframe_r: [adSymbolLightBg, liveryTex.symbolLight || liveryTex.symbol, 0.38, 0.38, 1],
+      };
+      adsGltf.traverse((o) => {
+        if (!o.isMesh) return;
+        const entry = adMap[o.name];
+        if (entry) {
+          const [matl, tex, mw, mh, asp] = entry;
+          flipUvY(o);
+          if (matl) o.material = matl;
+          if (tex) fitLiveryPlane(o, tex, mw, mh, asp);
+          o.castShadow = false;
+          o.receiveShadow = false;
+        } else {
+          o.castShadow = true;
+          o.receiveShadow = true;
+        }
+      });
+      adsGltf.position.set(PLACE_CX, 0, 0);
+      world.add(adsGltf);
+      glbAds = adsGltf;
+      ads.visible = false;
+    }
+
     /* --- host golfer (a girl) standing on the hitting mat --- */
     {
       const rootG = new THREE.Group();
@@ -2728,6 +2875,57 @@ export async function createScene({ canvas, root, config = {} }) {
         }
       });
       girl = { root: rootG, body, torso, head, tail, club, arms };
+    }
+
+    /* --- Blender-built venue models (each falls back to its procedural set if missing) --- */
+    const prepVenue = (gltf, receive = true, cast = false) => {
+      if (!gltf) return null;
+      gltf.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = cast;
+          o.receiveShadow = receive;
+        }
+      });
+      return gltf;
+    };
+    const peopleGltf = await modelPromises.people;
+    if (peopleGltf) {
+      const templates = {};
+      peopleGltf.traverse((o) => {
+        if (o.isMesh) {
+          o.castShadow = true;
+          o.receiveShadow = true;
+        }
+        if (o.name && o.name.startsWith("person_")) {
+          let nested = false;
+          let pp = o.parent;
+          while (pp) {
+            if (pp.name && pp.name.startsWith("person_")) nested = true;
+            pp = pp.parent;
+          }
+          if (!nested && !templates[o.name.slice(7)]) templates[o.name.slice(7)] = o;
+        }
+      });
+      if (Object.keys(templates).length) glbPeople = { templates };
+    }
+    glbCity = prepVenue(await modelPromises.city, true, false);
+    glbEstate = prepVenue(await modelPromises.estate, true, false);
+    glbAirport = prepVenue(await modelPromises.airport, true, false);
+    glbFestival = prepVenue(await modelPromises.festival, true, false);
+    if (glbAirport) {
+      glbAirport.traverse((o) => {
+        if (o.isMesh && ((o.material && o.material.name === "airport_glass") || /airport_glass/i.test(o.name))) {
+          o.castShadow = false;
+          o.receiveShadow = false;
+          o.material.transparent = true;
+          o.material.opacity = 0.16;
+          o.material.depthWrite = false;
+          o.material.metalness = 0.05;
+          o.material.roughness = 0.1;
+          o.material.needsUpdate = true;
+          o.renderOrder = 2;
+        }
+      });
     }
 
     /* --- ground textures for the five venues --- */
@@ -2884,7 +3082,12 @@ export async function createScene({ canvas, root, config = {} }) {
       const trunks = [];
       const pines = [];
       const blobs = [];
+      const trees = [];
       const addPine = (x, z, h, tone = 0) => {
+        if (treeBits) {
+          trees.push({ type: "pine", x, z, h, yaw: rng() * 6.28 });
+          return;
+        }
         const tr = 0.2 + h * 0.022;
         trunks.push({ x, y: h * 0.34, z, sx: tr, sy: h * 0.68, sz: tr, color: trunkCol });
         const tiers = h > 6 ? 4 : 3;
@@ -2896,11 +3099,19 @@ export async function createScene({ canvas, root, config = {} }) {
         }
       };
       const addCypress = (x, z, h) => {
+        if (treeBits) {
+          trees.push({ type: "cypress", x, z, h, yaw: rng() * 6.28 });
+          return;
+        }
         trunks.push({ x, y: h * 0.25, z, sx: 0.15, sy: h * 0.5, sz: 0.15, color: trunkCol });
         pines.push({ x, y: h * 0.6, z, sx: h * 0.105, sy: h * 0.39, sz: h * 0.105, color: folC });
         pines.push({ x, y: h * 0.8, z, sx: h * 0.075, sy: h * 0.24, sz: h * 0.075, color: folA });
       };
       const addBroad = (x, z, h) => {
+        if (treeBits) {
+          trees.push({ type: "broad", x, z, h, yaw: rng() * 6.28 });
+          return;
+        }
         const tr = 0.2 + h * 0.02;
         trunks.push({ x, y: h * 0.4, z, sx: tr, sy: h * 0.8, sz: tr, color: trunkCol });
         const r = h * 0.3;
@@ -2919,6 +3130,31 @@ export async function createScene({ canvas, root, config = {} }) {
         blobs.push({ x, y: r * 0.62, z, sx: r * 1.45, sy: r * 0.82, sz: r * 1.18, ry: rng() * 3, color: tone ? folB : folA });
       };
       const finish = (parent) => {
+        if (treeBits) {
+          for (const type of ["pine", "cypress", "broad"]) {
+            const list = trees.filter((t) => t.type === type);
+            if (!list.length) continue;
+            for (const part of treeBits[type]) {
+              const im = new THREE.InstancedMesh(part.geo, part.mat, list.length);
+              list.forEach((t, i) => {
+                eulP.set(0, t.yaw, 0);
+                qP.setFromEuler(eulP);
+                vpP.set(t.x, 0, t.z);
+                vsP.set(t.h, t.h, t.h);
+                m4P.compose(vpP, qP, vsP);
+                im.setMatrixAt(i, m4P);
+              });
+              im.instanceMatrix.needsUpdate = true;
+              im.castShadow = true;
+              im.receiveShadow = false;
+              im.frustumCulled = false;
+              parent.add(im);
+              meshes.push(im);
+            }
+          }
+          if (blobs.length) placeInstanced(parent, pBlobGeo, blobs);
+          return;
+        }
         placeInstanced(parent, pTrunkGeo, trunks);
         placeInstanced(parent, pPineGeo, pines);
         placeInstanced(parent, pBlobGeo, blobs);
@@ -3207,12 +3443,20 @@ export async function createScene({ canvas, root, config = {} }) {
     };
 
     const addPlacePerson = (parent, rng, x, z, yaw, opts = {}) => {
-      const p = makePerson(rng, {
-        drink: Boolean(opts.drink),
-        dress: Boolean(opts.dress),
-        top: opts.top || null,
-        bottom: opts.bottom || null,
-      });
+      let p = null;
+      const template = glbPeople && opts.variant ? glbPeople.templates[opts.variant] : null;
+      if (template) {
+        p = template.clone(true);
+        const sv = 0.97 + rng() * 0.06;
+        p.scale.set(sv, sv, sv);
+      } else {
+        p = makePerson(rng, {
+          drink: Boolean(opts.drink),
+          dress: Boolean(opts.dress),
+          top: opts.top || null,
+          bottom: opts.bottom || null,
+        });
+      }
       p.position.set(x, 0, z);
       p.rotation.y = yaw;
       p.userData.phase = rng() * 6.3;
@@ -3270,7 +3514,8 @@ export async function createScene({ canvas, root, config = {} }) {
         [-5.85, 4.35, Math.PI + 0.35, 1, 0],
         [-4.95, 5.1, Math.PI + 0.1, 1, 1],
       ];
-      guests.forEach(([px, pz, yaw, drink, dress]) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress }));
+      const cast0 = ["woman_terra_casual", "man_navy_suit", "woman_cream_dress", "man_olive_casual", "woman_navy_skirt", "man_cream_shirt", "woman_forest_dress"];
+      guests.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, variant: cast0[i % cast0.length] }));
     }
 
     /* ---------- 1 · Campeonatos: plaza de ciudad ---------- */
@@ -3280,43 +3525,48 @@ export async function createScene({ canvas, root, config = {} }) {
       placeSets.push(g);
       addGround(g, "paving");
       const rng = mulberry32(2002);
-      const buildings = [
-        [-11.6, 5.4, 3.2, 6.4, "#c9a983", 3, 5, 0.35],
-        [-8.1, 7.4, 3.4, 8.4, "#b98f6a", 3, 6, 0.5],
-        [-4.4, 5.8, 3.0, 5.4, "#d9c3a4", 3, 4, 0.3],
-        [-0.8, 8.8, 3.6, 9.6, "#a98565", 3, 7, 0.55],
-        [3.2, 6.4, 3.2, 6.2, "#d3b592", 3, 5, 0.45],
-        [6.9, 8.0, 3.2, 8.8, "#8f7b66", 3, 6, 0.5],
-        [10.6, 5.6, 3.0, 6.8, "#c2a17d", 2, 5, 0.35],
-      ];
-      buildings.forEach(([bx, bh, bw, bd, color, cols, rows, lit], i) => {
-        const z = -13.8 - (i % 2) * 2.2;
-        const body = mesh(rb(bw, bh, bd, 0.06), std(color, { roughness: 0.92 }), bx, bh / 2, z, false, false);
-        g.add(body);
-        const facTex = new THREE.CanvasTexture(makeFacadeCanvas(color, cols, rows, lit, 330 + i * 17));
-        facTex.colorSpace = THREE.SRGBColorSpace;
-        facTex.anisotropy = 4;
-        placeTextures.push(facTex);
-        const fac = mesh(new THREE.PlaneGeometry(bw - 0.12, bh - 0.16), new THREE.MeshStandardMaterial({ map: facTex, roughness: 0.9 }), bx, bh / 2, z + bd / 2 + 0.011, false, false);
-        g.add(fac);
-        g.add(mesh(rb(bw + 0.24, 0.22, bd + 0.24, 0.04), std("#8d7a63", { roughness: 0.9 }), bx, bh + 0.1, z, false, false));
-        g.add(mesh(rb(bw * 0.45, 0.7, bd * 0.55, 0.05), std(color, { roughness: 0.95 }), bx - bw * 0.15, bh + 0.55, z - 0.2, false, false));
-      });
+      if (glbCity) {
+        g.add(glbCity);
+        for (const [lx, lz] of [[-7.4, -7.2], [0.8, -8.4], [6.2, -7.0]]) addGlow(g, glowMats.lantern, lx, 3.42, lz + 0.56, 1.6, 1.6);
+      } else {
+        const buildings = [
+          [-11.6, 5.4, 3.2, 6.4, "#c9a983", 3, 5, 0.35],
+          [-8.1, 7.4, 3.4, 8.4, "#b98f6a", 3, 6, 0.5],
+          [-4.4, 5.8, 3.0, 5.4, "#d9c3a4", 3, 4, 0.3],
+          [-0.8, 8.8, 3.6, 9.6, "#a98565", 3, 7, 0.55],
+          [3.2, 6.4, 3.2, 6.2, "#d3b592", 3, 5, 0.45],
+          [6.9, 8.0, 3.2, 8.8, "#8f7b66", 3, 6, 0.5],
+          [10.6, 5.6, 3.0, 6.8, "#c2a17d", 2, 5, 0.35],
+        ];
+        buildings.forEach(([bx, bh, bw, bd, color, cols, rows, lit], i) => {
+          const z = -13.8 - (i % 2) * 2.2;
+          const body = mesh(rb(bw, bh, bd, 0.06), std(color, { roughness: 0.92 }), bx, bh / 2, z, false, false);
+          g.add(body);
+          const facTex = new THREE.CanvasTexture(makeFacadeCanvas(color, cols, rows, lit, 330 + i * 17));
+          facTex.colorSpace = THREE.SRGBColorSpace;
+          facTex.anisotropy = 4;
+          placeTextures.push(facTex);
+          const fac = mesh(new THREE.PlaneGeometry(bw - 0.12, bh - 0.16), new THREE.MeshStandardMaterial({ map: facTex, roughness: 0.9 }), bx, bh / 2, z + bd / 2 + 0.011, false, false);
+          g.add(fac);
+          g.add(mesh(rb(bw + 0.24, 0.22, bd + 0.24, 0.04), std("#8d7a63", { roughness: 0.9 }), bx, bh + 0.1, z, false, false));
+          g.add(mesh(rb(bw * 0.45, 0.7, bd * 0.55, 0.05), std(color, { roughness: 0.95 }), bx - bw * 0.15, bh + 0.55, z - 0.2, false, false));
+        });
+        for (const [lx, lz] of [[-7.4, -7.2], [0.8, -8.4], [6.2, -7.0]]) {
+          const lamp = new THREE.Group();
+          lamp.position.set(lx, 0, lz);
+          lamp.add(mesh(new THREE.CylinderGeometry(0.045, 0.07, 3.3, 8), M.shellTrim, 0, 1.65, 0));
+          lamp.add(mesh(new THREE.SphereGeometry(0.16, 12, 10), M.lantern, 0, 3.42, 0, false, false));
+          addGlow(lamp, glowMats.lantern, 0, 3.42, 0, 1.7, 1.7);
+          g.add(lamp);
+        }
+        for (let i = 0; i < 7; i += 1) g.add(mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.62, 8), M.shellTrim, -10.5 + i * 3.2, 0.31, -6.0, false));
+      }
       const tb = makeTreeBuilder(2102);
       tb.addBroad(-9.6, -5.2, 3.9);
       tb.addBroad(8.4, -5.0, 3.7);
       tb.addCypress(-11.2, -6.4, 4.6);
       tb.addBroad(11.2, -6.8, 3.5);
       tb.finish(g);
-      for (const [lx, lz] of [[-7.4, -7.2], [0.8, -8.4], [6.2, -7.0]]) {
-        const lamp = new THREE.Group();
-        lamp.position.set(lx, 0, lz);
-        lamp.add(mesh(new THREE.CylinderGeometry(0.045, 0.07, 3.3, 8), M.shellTrim, 0, 1.65, 0));
-        lamp.add(mesh(new THREE.SphereGeometry(0.16, 12, 10), M.lantern, 0, 3.42, 0, false, false));
-        addGlow(lamp, glowMats.lantern, 0, 3.42, 0, 1.7, 1.7);
-        g.add(lamp);
-      }
-      for (let i = 0; i < 7; i += 1) g.add(mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.62, 8), M.shellTrim, -10.5 + i * 3.2, 0.31, -6.0, false));
       const bag1 = makeStandBag(-6.9, 3.6, 0.3);
       g.add(bag1);
       const bag2 = makeStandBag(3.4, 3.3, -0.4);
@@ -3331,7 +3581,8 @@ export async function createScene({ canvas, root, config = {} }) {
         [-4.4, 5.75, Math.PI + 0.1, 0, 0],
         [0.9, 5.9, Math.PI - 0.15, 1, 0],
       ];
-      folks.forEach(([px, pz, yaw, drink, dress]) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress }));
+      const cast1 = ["man_navy_suit", "woman_navy_skirt", "man_cream_shirt", "woman_cream_dress", "man_olive_casual", "woman_forest_dress", "woman_terra_casual"];
+      folks.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, variant: cast1[i % cast1.length] }));
     }
 
     /* ---------- 2 · Festivales: pradera y montaña ---------- */
@@ -3341,27 +3592,31 @@ export async function createScene({ canvas, root, config = {} }) {
       placeSets.push(g);
       addGround(g, "meadow");
       const rng = mulberry32(3003);
-      const mountainGeo = new THREE.ConeGeometry(1, 2, 6);
-      const peaks = [
-        [-11.6, -23.5, 8.4, 5.7, "#7d877c"],
-        [-6.8, -26, 10.8, 6.7, "#67746b"],
-        [-1.6, -24.5, 9.0, 5.9, "#838f82"],
-        [3.4, -27, 11.6, 7.1, "#5f6c64"],
-        [8.6, -24.8, 9.2, 6.1, "#758277"],
-        [13.0, -23.5, 7.6, 5.3, "#6b7870"],
-      ];
-      peaks.forEach(([px, pz, ph, pr, c], i) => {
-        const m = mesh(mountainGeo, std(c, { roughness: 1, flatShading: true }), px, ph / 2 - 0.3, pz, false, false);
-        m.scale.set(pr, ph / 2, pr * 0.82);
-        m.rotation.y = i * 0.7;
-        g.add(m);
-        if (i === 1 || i === 3 || i === 4) {
-          const cap = mesh(mountainGeo, std("#f1e4cc", { roughness: 1, flatShading: true }), px, ph - 1.25, pz, false, false);
-          cap.scale.set(pr * 0.27, ph * 0.085, pr * 0.22);
-          cap.rotation.y = i * 0.7;
-          g.add(cap);
-        }
-      });
+      if (glbFestival) {
+        g.add(glbFestival);
+      } else {
+        const mountainGeo = new THREE.ConeGeometry(1, 2, 6);
+        const peaks = [
+          [-11.6, -23.5, 8.4, 5.7, "#7d877c"],
+          [-6.8, -26, 10.8, 6.7, "#67746b"],
+          [-1.6, -24.5, 9.0, 5.9, "#838f82"],
+          [3.4, -27, 11.6, 7.1, "#5f6c64"],
+          [8.6, -24.8, 9.2, 6.1, "#758277"],
+          [13.0, -23.5, 7.6, 5.3, "#6b7870"],
+        ];
+        peaks.forEach(([px, pz, ph, pr, c], i) => {
+          const m = mesh(mountainGeo, std(c, { roughness: 1, flatShading: true }), px, ph / 2 - 0.3, pz, false, false);
+          m.scale.set(pr, ph / 2, pr * 0.82);
+          m.rotation.y = i * 0.7;
+          g.add(m);
+          if (i === 1 || i === 3 || i === 4) {
+            const cap = mesh(mountainGeo, std("#f1e4cc", { roughness: 1, flatShading: true }), px, ph - 1.25, pz, false, false);
+            cap.scale.set(pr * 0.27, ph * 0.085, pr * 0.22);
+            cap.rotation.y = i * 0.7;
+            g.add(cap);
+          }
+        });
+      }
       const tb = makeTreeBuilder(3103);
       for (let i = 0; i < 16; i += 1) {
         const x = -12.4 + (i / 15) * 24.8 + (rng() - 0.5) * 1.2;
@@ -3372,18 +3627,20 @@ export async function createScene({ canvas, root, config = {} }) {
       tb.addBroad(8.6, -7.0, 3.4);
       for (const [bx, bz, br, tone] of [[-7.0, -5.0, 0.5, 0], [6.6, -5.4, 0.52, 1], [-9.6, -4.4, 0.46, 1], [9.4, -4.2, 0.44, 0]]) tb.addBush(bx, bz, br, tone);
       tb.finish(g);
-      for (const [tx, tz, roofCol] of [[-9.8, -8.2, "#e6dcc6"], [8.9, -8.6, "#c9a24a"]]) {
-        const tent = new THREE.Group();
-        tent.position.set(tx, 0, tz);
-        tent.add(mesh(new THREE.CylinderGeometry(0.85, 0.95, 1.35, 10), std("#efe2c8", { roughness: 0.9 }), 0, 0.68, 0, false));
-        tent.add(mesh(new THREE.ConeGeometry(1.15, 1.15, 10), std(roofCol, { roughness: 0.9 }), 0, 1.92, 0, false));
-        tent.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 6), M.shellTrim, 0, 1.3, 0, false));
-        g.add(tent);
-      }
-      for (const [rx, rz, rs] of [[-6.2, -2.0, 0.32], [6.4, -1.6, 0.28], [7.2, 5.6, 0.34], [-8.4, 2.4, 0.26]]) {
-        const rock = mesh(pBlobGeo, std("#b3a58e", { roughness: 1 }), rx, rs * 0.42, rz, false, true);
-        rock.scale.set(rs * 1.3, rs * 0.72, rs);
-        g.add(rock);
+      if (!glbFestival) {
+        for (const [tx, tz, roofCol] of [[-9.8, -8.2, "#e6dcc6"], [8.9, -8.6, "#c9a24a"]]) {
+          const tent = new THREE.Group();
+          tent.position.set(tx, 0, tz);
+          tent.add(mesh(new THREE.CylinderGeometry(0.85, 0.95, 1.35, 10), std("#efe2c8", { roughness: 0.9 }), 0, 0.68, 0, false));
+          tent.add(mesh(new THREE.ConeGeometry(1.15, 1.15, 10), std(roofCol, { roughness: 0.9 }), 0, 1.92, 0, false));
+          tent.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 6), M.shellTrim, 0, 1.3, 0, false));
+          g.add(tent);
+        }
+        for (const [rx, rz, rs] of [[-6.2, -2.0, 0.32], [6.4, -1.6, 0.28], [7.2, 5.6, 0.34], [-8.4, 2.4, 0.26]]) {
+          const rock = mesh(pBlobGeo, std("#b3a58e", { roughness: 1 }), rx, rs * 0.42, rz, false, true);
+          rock.scale.set(rs * 1.3, rs * 0.72, rs);
+          g.add(rock);
+        }
       }
       const festTops = [M.clothes[0], M.clothes[3], M.clothes[7], M.clothes[4], M.clothes[2], M.clothes[8], M.clothes[0]];
       const folks = [
@@ -3395,7 +3652,8 @@ export async function createScene({ canvas, root, config = {} }) {
         [-4.9, 5.9, Math.PI + 0.15, 0, 1],
         [1.45, 6.0, Math.PI - 0.1, 1, 0],
       ];
-      folks.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, top: festTops[i % festTops.length] }));
+      const cast2 = ["woman_cream_dress", "woman_terra_casual", "man_olive_casual", "woman_forest_dress", "man_cream_shirt", "woman_navy_skirt", "man_navy_suit"];
+      folks.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, top: festTops[i % festTops.length], variant: cast2[i % cast2.length] }));
     }
 
     /* ---------- 3 · Celebraciones: jardín de finca ---------- */
@@ -3405,29 +3663,33 @@ export async function createScene({ canvas, root, config = {} }) {
       placeSets.push(g);
       addGround(g, "terrace");
       const rng = mulberry32(4004);
-      const house = new THREE.Group();
-      house.position.set(-6.3, 0, -14.8);
-      const stone = std("#d8c4a6", { roughness: 0.92 });
-      const roofMat = std("#3b3d35", { roughness: 0.85 });
-      house.add(mesh(rb(10.6, 4.7, 3.2, 0.08), stone, 0, 2.35, 0, false));
-      house.add(mesh(rb(4.0, 6.0, 3.4, 0.08), stone, 1.4, 3.0, 0.15, false));
-      house.add(mesh(rb(11.1, 0.45, 3.7, 0.08), roofMat, 0, 4.82, 0, false));
-      const hip = mesh(new THREE.ConeGeometry(1, 1, 4), roofMat, 1.4, 7.0, 0.15, false);
-      hip.rotation.y = Math.PI / 4;
-      hip.scale.set(2.9, 1.8, 2.4);
-      house.add(hip);
-      house.add(mesh(rb(0.5, 1.4, 0.5, 0.04), stone, -3.8, 5.5, -0.8, false));
-      house.add(mesh(rb(0.5, 1.4, 0.5, 0.04), stone, 3.5, 5.5, -0.8, false));
-      for (const cx of [0.75, 2.05]) house.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 3.6, 10), M.cup, cx, 1.8, 1.85, false));
-      const facTex = new THREE.CanvasTexture(makeFacadeCanvas("#d8c4a6", 6, 3, 0.86, 4404));
-      facTex.colorSpace = THREE.SRGBColorSpace;
-      placeTextures.push(facTex);
-      const fac = mesh(new THREE.PlaneGeometry(10.3, 4.5), new THREE.MeshStandardMaterial({ map: facTex, roughness: 0.9, emissive: new THREE.Color("#c98f52"), emissiveMap: facTex, emissiveIntensity: 0.42 }), 0, 2.35, 1.615, false, false);
-      house.add(fac);
-      g.add(house);
-      for (const [hx, hz, hw] of [[-8.9, -9.2, 4.2], [7.6, -9.4, 4.6], [-11.4, -7.4, 2.6], [10.6, -7.2, 2.4]]) {
-        const hedge = mesh(rb(hw, 1.05, 0.85, 0.22), std("#24432f", { roughness: 1 }), hx, 0.52, hz, false);
-        g.add(hedge);
+      if (glbEstate) {
+        g.add(glbEstate);
+      } else {
+        const house = new THREE.Group();
+        house.position.set(-6.3, 0, -14.8);
+        const stone = std("#d8c4a6", { roughness: 0.92 });
+        const roofMat = std("#3b3d35", { roughness: 0.85 });
+        house.add(mesh(rb(10.6, 4.7, 3.2, 0.08), stone, 0, 2.35, 0, false));
+        house.add(mesh(rb(4.0, 6.0, 3.4, 0.08), stone, 1.4, 3.0, 0.15, false));
+        house.add(mesh(rb(11.1, 0.45, 3.7, 0.08), roofMat, 0, 4.82, 0, false));
+        const hip = mesh(new THREE.ConeGeometry(1, 1, 4), roofMat, 1.4, 7.0, 0.15, false);
+        hip.rotation.y = Math.PI / 4;
+        hip.scale.set(2.9, 1.8, 2.4);
+        house.add(hip);
+        house.add(mesh(rb(0.5, 1.4, 0.5, 0.04), stone, -3.8, 5.5, -0.8, false));
+        house.add(mesh(rb(0.5, 1.4, 0.5, 0.04), stone, 3.5, 5.5, -0.8, false));
+        for (const cx of [0.75, 2.05]) house.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 3.6, 10), M.cup, cx, 1.8, 1.85, false));
+        const facTex = new THREE.CanvasTexture(makeFacadeCanvas("#d8c4a6", 6, 3, 0.86, 4404));
+        facTex.colorSpace = THREE.SRGBColorSpace;
+        placeTextures.push(facTex);
+        const fac = mesh(new THREE.PlaneGeometry(10.3, 4.5), new THREE.MeshStandardMaterial({ map: facTex, roughness: 0.9, emissive: new THREE.Color("#c98f52"), emissiveMap: facTex, emissiveIntensity: 0.42 }), 0, 2.35, 1.615, false, false);
+        house.add(fac);
+        g.add(house);
+        for (const [hx, hz, hw] of [[-8.9, -9.2, 4.2], [7.6, -9.4, 4.6], [-11.4, -7.4, 2.6], [10.6, -7.2, 2.4]]) {
+          const hedge = mesh(rb(hw, 1.05, 0.85, 0.22), std("#24432f", { roughness: 1 }), hx, 0.52, hz, false);
+          g.add(hedge);
+        }
       }
       const tb = makeTreeBuilder(4104);
       tb.addCypress(-10.2, -10.0, 6.4);
@@ -3489,7 +3751,8 @@ export async function createScene({ canvas, root, config = {} }) {
         [1.15, 6.0, Math.PI - 0.1, 1, 1],
         [-4.5, 5.9, Math.PI + 0.1, 0, 0],
       ];
-      folks.forEach(([px, pz, yaw, drink, dress]) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress }));
+      const cast3 = ["woman_forest_dress", "man_navy_suit", "woman_cream_dress", "woman_navy_skirt", "man_cream_shirt", "woman_terra_casual"];
+      folks.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, variant: cast3[i % cast3.length] }));
     }
 
     /* ---------- 4 · Actos publicitarios: terminal interior ---------- */
@@ -3499,24 +3762,26 @@ export async function createScene({ canvas, root, config = {} }) {
       placeSets.push(g);
       addGround(g, "terminal");
       const rng = mulberry32(5005);
-      const wallTex = new THREE.CanvasTexture(makeTerminalCanvas());
-      wallTex.colorSpace = THREE.SRGBColorSpace;
-      wallTex.anisotropy = 4;
-      placeTextures.push(wallTex);
-      const wall = mesh(new THREE.PlaneGeometry(28, 17.5), new THREE.MeshBasicMaterial({ map: wallTex, toneMapped: false, fog: false }), 0, 8.75, -11.8, false, false);
-      g.add(wall);
-      const ceil = mesh(new THREE.PlaneGeometry(28, 27), std("#e8e0d2", { roughness: 0.9, side: THREE.DoubleSide }), 0, 8.9, -0.5, false, false);
-      ceil.rotation.x = Math.PI / 2;
-      g.add(ceil);
-      const stripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff4dc"), toneMapped: false });
-      for (const [lx, lz] of [[-6.2, -7], [-0.4, -7], [-6.2, -1.5], [-0.4, -1.5], [-6.2, 4], [-0.4, 4], [5.4, -7], [5.4, -1.5], [5.4, 4]]) g.add(mesh(rb(2.6, 0.06, 0.3, 0.02), stripMat, lx, 8.83, lz, false, false));
-      const colMat = std("#ddd3c2", { roughness: 0.75 });
-      for (const [cx, cz] of [[-9.5, -4.8], [2.95, -4.8]]) {
-        g.add(mesh(rb(0.56, 8.9, 0.56, 0.04), colMat, cx, 4.45, cz, false));
-        g.add(mesh(rb(0.6, 0.14, 0.6, 0.02), M.accent, cx, 2.7, cz, false, false));
-        g.add(mesh(rb(0.7, 0.12, 0.7, 0.02), M.shellTrim, cx, 0.06, cz, false));
-      }
-      {
+      if (glbAirport) {
+        g.add(glbAirport);
+      } else {
+        const wallTex = new THREE.CanvasTexture(makeTerminalCanvas());
+        wallTex.colorSpace = THREE.SRGBColorSpace;
+        wallTex.anisotropy = 4;
+        placeTextures.push(wallTex);
+        const wall = mesh(new THREE.PlaneGeometry(28, 17.5), new THREE.MeshBasicMaterial({ map: wallTex, toneMapped: false, fog: false }), 0, 8.75, -11.8, false, false);
+        g.add(wall);
+        const ceil = mesh(new THREE.PlaneGeometry(28, 27), std("#e8e0d2", { roughness: 0.9, side: THREE.DoubleSide }), 0, 8.9, -0.5, false, false);
+        ceil.rotation.x = Math.PI / 2;
+        g.add(ceil);
+        const stripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff4dc"), toneMapped: false });
+        for (const [lx, lz] of [[-6.2, -7], [-0.4, -7], [-6.2, -1.5], [-0.4, -1.5], [-6.2, 4], [-0.4, 4], [5.4, -7], [5.4, -1.5], [5.4, 4]]) g.add(mesh(rb(2.6, 0.06, 0.3, 0.02), stripMat, lx, 8.83, lz, false, false));
+        const colMat = std("#ddd3c2", { roughness: 0.75 });
+        for (const [cx, cz] of [[-9.5, -4.8], [2.95, -4.8]]) {
+          g.add(mesh(rb(0.56, 8.9, 0.56, 0.04), colMat, cx, 4.45, cz, false));
+          g.add(mesh(rb(0.6, 0.14, 0.6, 0.02), M.accent, cx, 2.7, cz, false, false));
+          g.add(mesh(rb(0.7, 0.12, 0.7, 0.02), M.shellTrim, cx, 0.06, cz, false));
+        }
         const sc = document.createElement("canvas");
         sc.width = 512;
         sc.height = 128;
@@ -3580,7 +3845,8 @@ export async function createScene({ canvas, root, config = {} }) {
         [1.0, 5.95, Math.PI - 0.1, 0, 1],
         [-4.4, 5.85, Math.PI + 0.15, 0, 0],
       ];
-      folks.forEach(([px, pz, yaw, drink, dress]) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress }));
+      const cast4 = ["man_navy_suit", "woman_terra_casual", "man_cream_shirt", "woman_navy_skirt", "man_olive_casual", "woman_cream_dress", "woman_forest_dress"];
+      folks.forEach(([px, pz, yaw, drink, dress], i) => addPlacePerson(g, rng, px, pz, yaw, { drink, dress, variant: cast4[i % cast4.length] }));
     }
   }
 
@@ -3638,8 +3904,9 @@ export async function createScene({ canvas, root, config = {} }) {
     camera.lookAt(k.lx, k.ly + k.aim, k.lz);
     camera.updateMatrixWorld();
     curDistance = d;
-    const fogNear = d + 3;
-    const fogFar = d + 30;
+    // the Escenarios venues have far backgrounds (mountains, apron, skyline): use a lighter, wider haze
+    const fogNear = PLACES ? d + 12 : d + 3;
+    const fogFar = PLACES ? d + 110 : d + 30;
     scene.fog.near = fogNear;
     scene.fog.far = fogFar;
   }
@@ -3655,6 +3922,7 @@ export async function createScene({ canvas, root, config = {} }) {
     }
 
     // trailer: always open, exactly like the last stage of the scroll film
+    trailer.visible = !glbTrailer;
     trailer.position.x = TRAILER_X;
     rigParts.visible = false;
     cab.visible = false;
@@ -3683,6 +3951,11 @@ export async function createScene({ canvas, root, config = {} }) {
     glowMats.led.opacity = 0.46 * flicker;
     ledLightA.intensity = L.led * 0.8 * flicker;
     ledLightB.intensity = L.led * 0.3 * flicker;
+    if (glbLights) {
+      glbLights.userData.screen.intensity = L.screen;
+      glbLights.userData.ledA.intensity = L.led * 0.8 * flicker;
+      glbLights.userData.ledB.intensity = L.led * 0.3 * flicker;
+    }
 
     impactGroup.visible = true;
     impactGroup.scale.set(1, 1, 1);
@@ -3721,12 +3994,16 @@ export async function createScene({ canvas, root, config = {} }) {
     glowMats.lantern.opacity = 0.58 + Math.sin(time * 1.3) * 0.03;
     glowMats.sun.opacity = 0;
 
-    if (girl) {
+    if (girl && !glbGirl) {
       girl.body.rotation.z = Math.sin(time * 0.55) * 0.008;
       girl.torso.rotation.x = 0.1 + Math.sin(time * 0.5 + 0.7) * 0.006;
       girl.head.rotation.y = 0.12 + Math.sin(time * 0.32) * 0.07;
       girl.head.rotation.x = 0.05 + Math.sin(time * 0.41 + 1) * 0.02;
       girl.tail.rotation.x = 0.22 + Math.sin(time * 0.9) * 0.05;
+    }
+    if (glbGirl) {
+      glbGirl.rotation.z = Math.sin(time * 0.5) * 0.007;
+      glbGirl.rotation.y = 0.14 + Math.sin(time * 0.3) * 0.025;
     }
     for (const f2 of flags) {
       f2.flag.rotation.y = f2.base + Math.sin(time * 1.6 + f2.phase) * 0.14 + Math.sin(time * 2.7 + f2.phase * 1.3) * 0.05;
@@ -4055,13 +4332,33 @@ export async function createScene({ canvas, root, config = {} }) {
     rigGlowMat.dispose();
     puffMat.dispose();
     Object.values(geoCache).forEach((g) => g && g.dispose && g.dispose());
+    // Blender GLB models
+    const gltfRoots = [glbTrailer, glbGirl, glbAds, glbCity, glbEstate, glbAirport, glbFestival].filter(Boolean);
+    if (glbPeople) gltfRoots.push(...Object.values(glbPeople.templates));
+    const seenGeo = new Set();
+    const seenMat = new Set();
+    for (const root of gltfRoots) {
+      root.traverse((o) => {
+        if (o.geometry && !seenGeo.has(o.geometry)) {
+          seenGeo.add(o.geometry);
+          o.geometry.dispose();
+        }
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of mats) {
+          if (!m || seenMat.has(m)) continue;
+          seenMat.add(m);
+          for (const key of ["map", "emissiveMap", "normalMap", "roughnessMap", "metalnessMap"]) if (m[key] && m[key].dispose) m[key].dispose();
+          if (m.dispose) m.dispose();
+        }
+      });
+    }
     renderer.dispose();
   }
 
   resize();
   update(0, 0);
   if (window.__GOLFDECK_DEBUG__) {
-    if (PLACES) window.__gdPlaces = { scene, camera, renderer, M, P, FX, placeSets, girl };
+    if (PLACES) window.__gdPlaces = { scene, camera, renderer, M, P, FX, placeSets, girl, glbTrailer, glbGirl, glbAds, glbCity, glbEstate, glbAirport, glbFestival, glbPeople };
     else window.__gdScene = { scene, camera, renderer, M, P, FX };
   }
 
